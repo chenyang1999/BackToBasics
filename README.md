@@ -142,6 +142,8 @@
 
 ## 离线阅读与勘误
 
+[下载分章 Markdown 笔记和图表 CSV](BackToBasics-Notes.zip) · [横版分享卡](media/social.jpg)
+
 下载并解压本仓库，打开 index.html 即可阅读正文和操作图表。三个独立实验在 labs 目录。使用支持 MathML 的新版浏览器阅读公式。阅读进度只保存在当前浏览器，清除本地存储会重置进度。
 
-项目有 AI 参与编写、绘图与复核。实验以题设和合成数据为主，不代表真实设备、市场或临床结果。欢迎在 [Issues](https://github.com/chenyang1999/BackToBasics/issues) 里附章节号、原句与可复算的反例。开篇为流传网络的两格梗图，[公开转载页](https://www.ananlin.com/fun/lXPQp1Y7y8Kdm4Z65kSkM)，原作者待考。
+项目有 AI 参与编写、绘图与复核。实验以题设和合成数据为主，不代表真实设备、市场或临床结果。欢迎在 [Issues](https://github.com/chenyang1999/BackToBasics/issues) 里附章节号、原句与可复算的反例。
