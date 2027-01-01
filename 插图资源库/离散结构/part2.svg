@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="314" viewBox="0 0 960 314" role="img"><title>概率</title><rect width="960" height="314" fill="#F0F6F6" rx="15"/>
+<rect x="17.0" y="12.5" width="294" height="51" fill="#102F45" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="164" y="46" text-anchor="middle" font-size="22" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">给事件赋概率</text>
+<rect x="17.0" y="72.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="51" y="105" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">13</text>
+<text x="179" y="105" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">说清抽法</text>
+<rect x="17.0" y="131.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="51" y="164" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">14</text>
+<text x="179" y="164" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">先缩小分母</text>
+<rect x="17.0" y="190.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="51" y="223" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">15</text>
+<text x="179" y="223" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">检查乘法式</text>
+<rect x="17.0" y="249.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="51" y="282" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">16</text>
+<text x="179" y="282" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">列出来源</text>
+<rect x="333.0" y="12.5" width="294" height="51" fill="#087669" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="480" y="46" text-anchor="middle" font-size="22" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">描述随机结果</text>
+<rect x="333.0" y="72.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="367" y="105" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">17</text>
+<text x="495" y="105" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">取出一个数</text>
+<rect x="333.0" y="131.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="367" y="164" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">18</text>
+<text x="495" y="164" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">一局输赢</text>
+<rect x="333.0" y="190.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="367" y="223" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">19</text>
+<text x="495" y="223" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">概率加权</text>
+<rect x="333.0" y="249.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="367" y="282" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">20</text>
+<text x="495" y="282" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">衡量离散</text>
+<rect x="649.0" y="12.5" width="294" height="51" fill="#AF4825" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="796" y="46" text-anchor="middle" font-size="22" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">从数据到过程</text>
+<rect x="649.0" y="72.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="683" y="105" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">21</text>
+<text x="811" y="105" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">时间分小格</text>
+<rect x="649.0" y="131.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="683" y="164" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">22</text>
+<text x="811" y="164" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">保住配对</text>
+<rect x="649.0" y="190.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="683" y="223" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">23</text>
+<text x="811" y="223" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">每批一个数</text>
+<rect x="649.0" y="249.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="683" y="282" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">24</text>
+<text x="811" y="282" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">抽取状态</text>
+</svg>

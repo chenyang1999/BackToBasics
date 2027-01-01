@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img"><title>第 9 章 · 顶点与边、度数、路径与距离、连通性</title>
+<rect x="5.00" y="5.00" width="588.00" height="319.00" fill="#CEE7F8" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(a)  9.1  顶点与边</text>
+<path d="M5 57 L593 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">跳转也算一步</text>
+<rect x="32.50" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="111.67" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">七个顶点</text>
+<rect x="219.83" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="299.00" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">六条相邻边</text>
+<path d="M192.83333333333331 185 L206.83333333333331 185.0" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M217.83333333333331 185L206.83333333333331 191.0L206.83333333333331 179.0Z" fill="#276393"/>
+<rect x="407.17" y="156.00" width="158.33" height="58.00" fill="#CEE7F8" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="486.33" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">再加两条边</text>
+<path d="M380.1666666666667 185 L394.1666666666667 185.0" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M405.1666666666667 185L394.1666666666667 191.0L394.1666666666667 179.0Z" fill="#276393"/>
+<rect x="14.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">编号相隔很远，图上仍可能相邻</text>
+<rect x="607.00" y="5.00" width="588.00" height="319.00" fill="#FFE4A3" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(b)  9.2  度数</text>
+<path d="M607 57 L1195 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">从 0 到 6 的度</text>
+<path d="M643 250 L1161 250" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="652.83" y="217.67" width="55.91" height="32.33" fill="#FFE4A3" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="680.79" y="208.67" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">1</text>
+<rect x="726.40" y="153.00" width="55.91" height="97.00" fill="#BB5725" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="754.36" y="144.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">3</text>
+<rect x="799.97" y="153.00" width="55.91" height="97.00" fill="#BB5725" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="827.93" y="144.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">3</text>
+<rect x="873.54" y="185.33" width="55.91" height="64.67" fill="#FFE4A3" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="901.50" y="176.33" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">2</text>
+<rect x="947.11" y="153.00" width="55.91" height="97.00" fill="#BB5725" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="975.07" y="144.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">3</text>
+<rect x="1020.69" y="153.00" width="55.91" height="97.00" fill="#BB5725" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="1048.64" y="144.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">3</text>
+<rect x="1094.26" y="217.67" width="55.91" height="32.33" fill="#FFE4A3" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="1122.21" y="208.67" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">1</text>
+<rect x="616.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">十六个端点，恰好八条边</text>
+<rect x="5.00" y="339.00" width="588.00" height="319.00" fill="#C1E9DD" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(c)  9.3  路径与距离</text>
+<path d="M5 391 L593 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">走一条四步最短路</text>
+<rect x="32.50" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="74.20" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">0</text>
+<rect x="144.90" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="186.60" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">1</text>
+<path d="M117.90000000000002 519 L131.90000000000003 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M142.90000000000003 519L131.90000000000003 525.0L131.90000000000003 513.0Z" fill="#007465"/>
+<rect x="257.30" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="299.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">4</text>
+<path d="M230.3 519 L244.3 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M255.3 519L244.3 525.0L244.3 513.0Z" fill="#007465"/>
+<rect x="369.70" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="411.40" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">5</text>
+<path d="M342.7 519 L356.70000000000005 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M367.70000000000005 519L356.70000000000005 525.0L356.70000000000005 513.0Z" fill="#007465"/>
+<rect x="482.10" y="490.00" width="83.40" height="58.00" fill="#C1E9DD" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="523.80" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">6</text>
+<path d="M455.09999999999997 519 L469.09999999999997 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M480.09999999999997 519L469.09999999999997 525.0L469.09999999999997 513.0Z" fill="#007465"/>
+<rect x="14.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">第一步和最后一步无法省略</text>
+<rect x="607.00" y="339.00" width="588.00" height="319.00" fill="#E1DAFA" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(d)  9.4  连通性</text>
+<path d="M607 391 L1195 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">断开两组</text>
+<rect x="630.50" y="485.00" width="213.00" height="68.00" fill="#E1DAFA" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="737.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">两侧通道</text>
+<path d="M844 519 L916.0195833281284 485.62507114062345" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M926 481L918.5423494048321 491.0689347798261L913.4968172514248 480.1812075014208Z" fill="#634FA1"/>
+<rect x="930.50" y="453.50" width="231.00" height="55.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="1046.00" y="489.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">沿 2 到 3</text>
+<path d="M844 519 L916.0195833281284 552.3749288593766" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M926 557L913.4968172514248 557.8187924985793L918.5423494048321 546.9310652201739Z" fill="#634FA1"/>
+<rect x="930.50" y="529.50" width="231.00" height="55.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="1046.00" y="565.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">两条额外跳转</text>
+<rect x="616.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">要同时切断三条跨组边</text>
+</svg>

@@ -2,7 +2,7 @@
 
 # 回归基本功 · Back to Basics
 
-**[打开在线读本](https://chenyang1999.github.io/BackToBasics/)　｜　[搜索课程](https://chenyang1999.github.io/BackToBasics/#catalog)　｜　[知识地图](BackToBasics-Map.pdf)**
+**[下载《回归基本功》520 页 PDF](BackToBasics.pdf)　｜　[打开在线读本](https://chenyang1999.github.io/BackToBasics/)　｜　[搜索课程](https://chenyang1999.github.io/BackToBasics/#catalog)　｜　[知识地图](BackToBasics-Map.pdf)**
 
 > “钻木取火一班”刚毕业，面试官掏出个打火机，说了句“按一下就着”。
 
@@ -14,7 +14,15 @@
 
 ## 数学基础 · 离散结构、概率与实验
 
-[先读第一章 · 18 页图解样章](Discrete-Sample.pdf)　明明停在青区，怎么没得分？用两次操作分清三种判分程序。
+[专题全卷 · 577 页](Discrete.pdf)　｜　[先读第一章 · 20 页图解样章](Discrete-Sample.pdf)　明明停在青区，怎么没得分？用两次操作分清三种判分程序。
+
+[四幅图，四个问题 · 4 页看图题](Illustrated-Atlas.pdf)　和戴学士帽的小猩猩一起选桥、抽签、试旋钮，最后让机械臂把方块放准。[插图与绘图指令](插图资源库/绘图提示词.md)
+
+从第 8 页的判分器、第 239 页的贝叶斯更新到第 550 页的随机对照实验，沿着一款旋钮游戏学完 36 章。每节都能从一张图读到具体推导和条件变化。
+
+[玩判分器](https://chenyang1999.github.io/BackToBasics/labs/judge.html) · [看分母怎样换](https://chenyang1999.github.io/BackToBasics/labs/bayes.html) · [光圈实验](https://chenyang1999.github.io/BackToBasics/labs/ab.html) · [用 Python 复算](labs/reproduce.py)
+
+[展开控制与系统导图](https://chenyang1999.github.io/BackToBasics/control.html#control)　从自动化与机器人找到对应的技术原理、短课和交互实验。
 
 ## 从这里开始
 
@@ -138,6 +146,12 @@
 
 </details>
 
+## 专题书架
+
+每个专题独立按 500–1000 页编排，通读本单独计算。首卷已形成可读全稿。其余分册列出课程顺序、预习材料、计算例题与计划实验。
+
+[数学与基础科学](01-数学与基础科学/README.md) · [计算机科学](02-计算机科学/README.md) · [现代控制论](03-现代控制论/README.md) · [人工智能](04-人工智能/README.md) · [电子与芯片](05-电子与芯片/README.md) · [机械与工业设计](06-机械与工业设计/README.md) · [游戏与图形学](07-游戏与图形学/README.md) · [量化金融](08-量化金融/README.md) · [认知与意识科学](09-认知与意识科学/README.md) · [其他交叉学科](10-其他交叉学科/README.md)
+
 ## 学科地图
 
 [项目介绍图](media/project.jpg) · [放大查看](media/framework.jpg) · [带章节链接的矢量 PDF](BackToBasics-Map.pdf)
@@ -148,9 +162,13 @@
 
 [下载分章 Markdown 笔记和图表 CSV](BackToBasics-Notes.zip) · [横版分享卡](media/social.jpg)
 
-下载并解压本仓库，打开 index.html 即可阅读正文和操作图表。三个独立实验在 labs 目录。使用支持 MathML 的新版浏览器阅读公式。阅读进度只保存在当前浏览器，清除本地存储会重置进度。
+下载并解压本仓库，打开 index.html 即可阅读正文和操作图表。六个独立实验在 labs 目录。使用支持 MathML 的新版浏览器阅读公式。阅读进度只保存在当前浏览器，清除本地存储会重置进度。
 
 项目有 AI 参与编写、绘图与复核。实验以题设和合成数据为主，不代表真实设备、市场或临床结果。欢迎在 [Issues](https://github.com/chenyang1999/BackToBasics/issues) 里附章节号、原句与可复算的反例。
+
+## 一起编书
+
+[编写约定](AGENTS.md) · [写作与审稿](教材编写规范/写作与审稿.md) · [源稿](src/discrete) · [绘图程序](tools) · [插图与 Mermaid](插图资源库) · [工作流](.agents/skills) · [编译说明](PDF编译系统) · [任务进度](项目进度管理/状态.md)
 
 ## 许可
 

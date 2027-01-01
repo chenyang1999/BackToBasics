@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img"><title>第 27 章 · 抽样分布、估计偏差、标准误、自助法</title>
+<rect x="5.00" y="5.00" width="588.00" height="319.00" fill="#CEE7F8" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(a)  27.1  抽样分布</text>
+<path d="M5 57 L593 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">四个新人，五种样本比例</text>
+<path d="M41 250 L559 250" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="54.36" y="233.83" width="78.28" height="16.17" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="93.50" y="224.83" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">1</text>
+<rect x="157.36" y="185.33" width="78.28" height="64.67" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="196.50" y="176.33" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">4</text>
+<rect x="260.36" y="153.00" width="78.28" height="97.00" fill="#276393" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="299.50" y="144.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">6</text>
+<rect x="363.36" y="185.33" width="78.28" height="64.67" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="402.50" y="176.33" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">4</text>
+<rect x="466.36" y="233.83" width="78.28" height="16.17" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="505.50" y="224.83" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">1</text>
+<rect x="14.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">胜率一半时，最中间占 6 / 16</text>
+<rect x="607.00" y="5.00" width="588.00" height="319.00" fill="#FFE4A3" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(b)  27.2  估计偏差</text>
+<path d="M607 57 L1195 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">把估计拉向一半</text>
+<rect x="634.50" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="713.67" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">实际成功 S</text>
+<rect x="821.83" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="901.00" y="193.00" font-size="22" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">添 1 胜 1 负</text>
+<path d="M794.8333333333333 185 L808.8333333333334 185.0" fill="none" stroke="#BB5725" stroke-width="2.2"/>
+<path d="M819.8333333333334 185L808.8333333333334 191.0L808.8333333333334 179.0Z" fill="#BB5725"/>
+<rect x="1009.17" y="156.00" width="158.33" height="58.00" fill="#FFE4A3" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="1088.33" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">除以 n + 2</text>
+<path d="M982.1666666666667 185 L996.1666666666669 185.0" fill="none" stroke="#BB5725" stroke-width="2.2"/>
+<path d="M1007.1666666666669 185L996.1666666666669 191.0L996.1666666666669 179.0Z" fill="#BB5725"/>
+<rect x="616.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">真实为八成，n 为八时均值为 0.74</text>
+<rect x="5.00" y="339.00" width="588.00" height="319.00" fill="#C1E9DD" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(c)  27.3  标准误</text>
+<path d="M5 391 L593 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">一百人和四百人的标准误</text>
+<path d="M41 584 L559 584" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="113.25" y="487.00" width="115.00" height="97.00" fill="#007465" stroke="#007465" stroke-width="1.4" rx="2"/>
+<text x="170.75" y="478.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">4.9</text>
+<rect x="370.75" y="535.50" width="115.00" height="48.50" fill="#C1E9DD" stroke="#007465" stroke-width="1.4" rx="2"/>
+<text x="428.25" y="526.50" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">2.45</text>
+<rect x="14.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">人数变四倍，标准误才减半</text>
+<rect x="607.00" y="339.00" width="588.00" height="319.00" fill="#E1DAFA" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(d)  27.4  自助法</text>
+<path d="M607 391 L1195 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">中位数为一、二、四的序列数</text>
+<path d="M643 584 L1161 584" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="672.33" y="531.77" width="115.00" height="52.23" fill="#E1DAFA" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="729.83" y="522.77" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">7</text>
+<rect x="844.00" y="487.00" width="115.00" height="97.00" fill="#634FA1" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="901.50" y="478.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">13</text>
+<rect x="1015.67" y="531.77" width="115.00" height="52.23" fill="#E1DAFA" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="1073.17" y="522.77" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">7</text>
+<rect x="616.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">有放回抽三次，共二十七种</text>
+</svg>

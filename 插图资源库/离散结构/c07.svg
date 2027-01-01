@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="207" viewBox="0 0 960 207" role="img"><title>只选不排序</title><rect width="960" height="207" fill="#F0F6F6" rx="15"/>
+<path d="M218 104 C299.5 104 299.5 54 375 54" fill="none" stroke="#087669" stroke-width="3"/><path d="M370 48L381 54L370 60Z" fill="#087669"/>
+<text x="299.5" y="47" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#087669">按包含拆分</text>
+<path d="M218 104 C299.5 104 299.5 153 375 153" fill="none" stroke="#AF4825" stroke-width="3"/><path d="M370 147L381 153L370 159Z" fill="#AF4825"/>
+<text x="299.5" y="172" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">数同类项</text>
+<path d="M579 54 C660.5 54 660.5 104 736 104" fill="none" stroke="#087669" stroke-width="3"/><path d="M731 98L742 104L731 110Z" fill="#087669"/>
+<text x="660.5" y="47" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#087669">数出格子</text>
+<path d="M579 153 C660.5 153 660.5 104 736 104" fill="none" stroke="#AF4825" stroke-width="3"/><path d="M731 98L742 104L731 110Z" fill="#AF4825"/>
+<text x="660.5" y="172" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">得到下界</text>
+<rect x="20.0" y="65.0" width="198" height="78" fill="#102F45" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="119" y="95" text-anchor="middle" font-size="17" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#E5FBFC">01</text>
+<text x="119" y="125" text-anchor="middle" font-size="21" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">组合</text>
+<rect x="381.0" y="15.0" width="198" height="78" fill="#087669" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="480" y="45" text-anchor="middle" font-size="17" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#E5FBFC">02</text>
+<text x="480" y="75" text-anchor="middle" font-size="21" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">递推恒等式</text>
+<rect x="381.0" y="114.0" width="198" height="78" fill="#AF4825" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="480" y="144" text-anchor="middle" font-size="17" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#E5FBFC">03</text>
+<text x="480" y="174" text-anchor="middle" font-size="21" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">二项式定理</text>
+<rect x="742.0" y="65.0" width="198" height="78" fill="#102F45" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="841" y="95" text-anchor="middle" font-size="17" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#E5FBFC">04</text>
+<text x="841" y="125" text-anchor="middle" font-size="21" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">抽屉原理</text>
+</svg>

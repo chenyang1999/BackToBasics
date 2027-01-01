@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img"><title>第 29 章 · 零假设、检验统计量、单双侧尾部、p 值解读</title>
+<rect x="5.00" y="5.00" width="588.00" height="319.00" fill="#CEE7F8" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(a)  29.1  零假设</text>
+<path d="M5 57 L593 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">假定个体成绩不变</text>
+<rect x="32.50" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="111.67" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">八人</text>
+<rect x="219.83" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="299.00" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">四人分给 B</text>
+<path d="M192.83333333333331 185 L206.83333333333331 185.0" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M217.83333333333331 185L206.83333333333331 191.0L206.83333333333331 179.0Z" fill="#276393"/>
+<rect x="407.17" y="156.00" width="158.33" height="58.00" fill="#CEE7F8" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="486.33" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">70 种分配</text>
+<path d="M380.1666666666667 185 L394.1666666666667 185.0" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M405.1666666666667 185L394.1666666666667 191.0L394.1666666666667 179.0Z" fill="#276393"/>
+<rect x="14.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">固定四胜四负，只重新分配</text>
+<rect x="607.00" y="5.00" width="588.00" height="319.00" fill="#FFE4A3" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(b)  29.2  检验统计量</text>
+<path d="M607 57 L1195 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">B 分到零至四个胜者</text>
+<path d="M643 250 L1161 250" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="656.36" y="247.31" width="78.28" height="2.69" fill="#FFE4A3" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="695.50" y="238.31" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">1</text>
+<rect x="759.36" y="206.89" width="78.28" height="43.11" fill="#FFE4A3" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="798.50" y="197.89" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">16</text>
+<rect x="862.36" y="153.00" width="78.28" height="97.00" fill="#BB5725" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="901.50" y="144.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">36</text>
+<rect x="965.36" y="206.89" width="78.28" height="43.11" fill="#FFE4A3" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="1004.50" y="197.89" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">16</text>
+<rect x="1068.36" y="247.31" width="78.28" height="2.69" fill="#FFE4A3" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="1107.50" y="238.31" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">1</text>
+<rect x="616.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">中间 36 种让两组恰好打平</text>
+<rect x="5.00" y="339.00" width="588.00" height="319.00" fill="#C1E9DD" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(c)  29.3  单双侧尾部</text>
+<path d="M5 391 L593 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">四比零的双侧尾部</text>
+<rect x="94.04" y="489.00" width="73.92" height="63.00" fill="#007465" stroke="#007465" stroke-width="1.65" rx="5"/>
+<text x="131.00" y="531.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="131.00" y="582.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">0</text>
+<rect x="178.04" y="489.00" width="73.92" height="63.00" fill="#EDF3F6" stroke="#CFDCE1" stroke-width="1.65" rx="5"/>
+<text x="215.00" y="531.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">0</text>
+<text x="215.00" y="582.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">1</text>
+<rect x="262.04" y="489.00" width="73.92" height="63.00" fill="#EDF3F6" stroke="#CFDCE1" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="531.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">0</text>
+<text x="299.00" y="582.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">2</text>
+<rect x="346.04" y="489.00" width="73.92" height="63.00" fill="#EDF3F6" stroke="#CFDCE1" stroke-width="1.65" rx="5"/>
+<text x="383.00" y="531.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">0</text>
+<text x="383.00" y="582.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">3</text>
+<rect x="430.04" y="489.00" width="73.92" height="63.00" fill="#007465" stroke="#007465" stroke-width="1.65" rx="5"/>
+<text x="467.00" y="531.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="467.00" y="582.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">4</text>
+<rect x="14.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">收两端共两种，除以七十</text>
+<rect x="607.00" y="339.00" width="588.00" height="319.00" fill="#E1DAFA" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(d)  29.4  p 值解读</text>
+<path d="M607 391 L1195 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">两种来源的红灯</text>
+<rect x="651.00" y="490.00" width="175.32" height="61.00" fill="#634FA1" stroke="none" stroke-width="1.65" rx="5"/>
+<rect x="826.32" y="490.00" width="324.68" height="61.00" fill="#E1DAFA" stroke="#634FA1" stroke-width="1.65" rx="5"/>
+<text x="738.66" y="530.00" font-size="30" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">27</text>
+<text x="988.66" y="530.00" font-size="30" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">50</text>
+<text x="901.00" y="583.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">27 + 50 = 77</text>
+<rect x="616.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">未改动占 27 / 77，和 3% 不同</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img"><title>第 28 章 · 覆盖率、正态近似区间、威尔逊区间、两组差值</title>
+<rect x="5.00" y="5.00" width="588.00" height="319.00" fill="#CEE7F8" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(a)  28.1  覆盖率</text>
+<path d="M5 57 L593 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">真值四分之一，四人各试一次</text>
+<rect x="94.04" y="155.00" width="73.92" height="63.00" fill="#276393" stroke="#276393" stroke-width="1.65" rx="5"/>
+<text x="131.00" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="131.00" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">0</text>
+<rect x="178.04" y="155.00" width="73.92" height="63.00" fill="#276393" stroke="#276393" stroke-width="1.65" rx="5"/>
+<text x="215.00" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="215.00" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">1</text>
+<rect x="262.04" y="155.00" width="73.92" height="63.00" fill="#276393" stroke="#276393" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="299.00" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">2</text>
+<rect x="346.04" y="155.00" width="73.92" height="63.00" fill="#276393" stroke="#276393" stroke-width="1.65" rx="5"/>
+<text x="383.00" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="383.00" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">3</text>
+<rect x="430.04" y="155.00" width="73.92" height="63.00" fill="#EDF3F6" stroke="#CFDCE1" stroke-width="1.65" rx="5"/>
+<text x="467.00" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">0</text>
+<text x="467.00" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">4</text>
+<rect x="14.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">五种胜数下，宽区间只漏四连胜</text>
+<rect x="607.00" y="5.00" width="588.00" height="319.00" fill="#FFE4A3" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(b)  28.2  正态近似区间</text>
+<path d="M607 57 L1195 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">一百人中六十人过关</text>
+<rect x="634.50" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="713.67" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">0.60</text>
+<rect x="821.83" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="901.00" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">加减 0.096</text>
+<path d="M794.8333333333333 185 L808.8333333333334 185.0" fill="none" stroke="#BB5725" stroke-width="2.2"/>
+<path d="M819.8333333333334 185L808.8333333333334 191.0L808.8333333333334 179.0Z" fill="#BB5725"/>
+<rect x="1009.17" y="156.00" width="158.33" height="58.00" fill="#FFE4A3" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="1088.33" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">上限 0.696</text>
+<path d="M982.1666666666667 185 L996.1666666666669 185.0" fill="none" stroke="#BB5725" stroke-width="2.2"/>
+<path d="M1007.1666666666669 185L996.1666666666669 191.0L996.1666666666669 179.0Z" fill="#BB5725"/>
+<rect x="616.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">下端是 0.504，包含两端</text>
+<rect x="5.00" y="339.00" width="588.00" height="319.00" fill="#C1E9DD" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(c)  28.3  威尔逊区间</text>
+<path d="M5 391 L593 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">边界处警惕零宽区间</text>
+<rect x="28.50" y="485.00" width="213.00" height="68.00" fill="#C1E9DD" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="135.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">四人全胜</text>
+<path d="M242 519 L314.0195833281284 485.62507114062345" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M324 481L316.5423494048321 491.0689347798261L311.4968172514247 480.1812075014208Z" fill="#007465"/>
+<rect x="328.50" y="453.50" width="231.00" height="55.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="444.00" y="489.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">代入下限 1</text>
+<path d="M242 519 L314.0195833281284 552.3749288593766" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M324 557L311.4968172514247 557.8187924985793L316.5423494048321 546.9310652201739Z" fill="#007465"/>
+<rect x="328.50" y="529.50" width="231.00" height="55.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="444.00" y="565.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">威尔逊 0.51</text>
+<rect x="14.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">四次成功不足以确信永不失败</text>
+<rect x="607.00" y="339.00" width="588.00" height="319.00" fill="#E1DAFA" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(d)  28.4  两组差值</text>
+<path d="M607 391 L1195 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">两组各一百人，通关率（%）</text>
+<path d="M643 584 L1161 584" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="715.25" y="509.38" width="115.00" height="74.62" fill="#E1DAFA" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="772.75" y="500.38" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">50</text>
+<rect x="972.75" y="487.00" width="115.00" height="97.00" fill="#634FA1" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="1030.25" y="478.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">65</text>
+<rect x="616.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">差值区间约为 1.46 到 28.54 个百分点</text>
+</svg>

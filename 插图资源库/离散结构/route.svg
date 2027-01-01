@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="634" viewBox="0 0 960 634" role="img"><title>从规则到证据</title><rect width="960" height="634" fill="#F0F6F6" rx="15"/>
+<rect x="18.0" y="19.0" width="224" height="166" fill="#102F45" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="130" y="69" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">01   /   一次回放</text>
+<text x="130" y="111" text-anchor="middle" font-size="28" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">写清规则</text>
+<text x="130" y="153" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">第 1 至 12 章</text>
+<path d="M242 102 C309.5 102 309.5 44 371 44" fill="none" stroke="#102F45" stroke-width="3"/><path d="M366 38L377 44L366 50Z" fill="#102F45"/>
+<rect x="378.0" y="19.0" width="294" height="50" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="525" y="51" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">格号与按键</text>
+<path d="M672 44 C706.5 44 706.5 102 735 102" fill="none" stroke="#102F45" stroke-width="3"/><path d="M730 96L741 102L730 108Z" fill="#102F45"/>
+<path d="M242 102 C309.5 102 309.5 102 371 102" fill="none" stroke="#102F45" stroke-width="3"/><path d="M366 96L377 102L366 108Z" fill="#102F45"/>
+<rect x="378.0" y="77.0" width="294" height="50" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="525" y="109" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">本来该不该发星</text>
+<path d="M672 102 C706.5 102 706.5 102 735 102" fill="none" stroke="#102F45" stroke-width="3"/><path d="M730 96L741 102L730 108Z" fill="#102F45"/>
+<path d="M242 102 C309.5 102 309.5 160 371 160" fill="none" stroke="#102F45" stroke-width="3"/><path d="M366 154L377 160L366 166Z" fill="#102F45"/>
+<rect x="378.0" y="135.0" width="294" height="50" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="525" y="167" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">逐行核对结果</text>
+<path d="M672 160 C706.5 160 706.5 102 735 102" fill="none" stroke="#102F45" stroke-width="3"/><path d="M730 96L741 102L730 108Z" fill="#102F45"/>
+<rect x="741.0" y="49.5" width="204" height="105" fill="#FFFFFF" rx="11" stroke="#102F45" stroke-width="1.8"/>
+<text x="843" y="92" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">你能交出</text>
+<text x="843" y="127" text-anchor="middle" font-size="21" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">一组测试用例</text>
+<text x="493" y="218" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#087669">把不同回放变成可抽取的样本点</text>
+<rect x="18.0" y="234.0" width="224" height="166" fill="#087669" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="130" y="284" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">02   /   一袋纸条</text>
+<text x="130" y="326" text-anchor="middle" font-size="28" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">指定抽法</text>
+<text x="130" y="368" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">第 13 至 24 章</text>
+<path d="M242 317 C309.5 317 309.5 259 371 259" fill="none" stroke="#087669" stroke-width="3"/><path d="M366 253L377 259L366 265Z" fill="#087669"/>
+<rect x="378.0" y="234.0" width="294" height="50" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="525" y="266" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">从哪里等概率抽取</text>
+<path d="M672 259 C706.5 259 706.5 317 735 317" fill="none" stroke="#087669" stroke-width="3"/><path d="M730 311L741 317L730 323Z" fill="#087669"/>
+<path d="M242 317 C309.5 317 309.5 317 371 317" fill="none" stroke="#087669" stroke-width="3"/><path d="M366 311L377 317L366 323Z" fill="#087669"/>
+<rect x="378.0" y="292.0" width="294" height="50" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="525" y="324" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">已知赢了换哪个分母</text>
+<path d="M672 317 C706.5 317 706.5 317 735 317" fill="none" stroke="#087669" stroke-width="3"/><path d="M730 311L741 317L730 323Z" fill="#087669"/>
+<path d="M242 317 C309.5 317 309.5 375 371 375" fill="none" stroke="#087669" stroke-width="3"/><path d="M366 369L377 375L366 381Z" fill="#087669"/>
+<rect x="378.0" y="350.0" width="294" height="50" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="525" y="382" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">算出等待与波动</text>
+<path d="M672 375 C706.5 375 706.5 317 735 317" fill="none" stroke="#087669" stroke-width="3"/><path d="M730 311L741 317L730 323Z" fill="#087669"/>
+<rect x="741.0" y="264.5" width="204" height="105" fill="#FFFFFF" rx="11" stroke="#087669" stroke-width="1.8"/>
+<text x="843" y="307" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#087669">你能交出</text>
+<text x="843" y="342" text-anchor="middle" font-size="21" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">一个概率模型</text>
+<text x="493" y="433" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#087669">把理论波动变成实验的误差尺度</text>
+<rect x="18.0" y="449.0" width="224" height="166" fill="#AF4825" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="130" y="499" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">03   /   两组玩家</text>
+<text x="130" y="541" text-anchor="middle" font-size="28" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">安排对照</text>
+<text x="130" y="583" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">第 25 至 36 章</text>
+<path d="M242 532 C309.5 532 309.5 474 371 474" fill="none" stroke="#AF4825" stroke-width="3"/><path d="M366 468L377 474L366 480Z" fill="#AF4825"/>
+<rect x="378.0" y="449.0" width="294" height="50" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="525" y="481" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">固定首次与失败口径</text>
+<path d="M672 474 C706.5 474 706.5 532 735 532" fill="none" stroke="#AF4825" stroke-width="3"/><path d="M730 526L741 532L730 538Z" fill="#AF4825"/>
+<path d="M242 532 C309.5 532 309.5 532 371 532" fill="none" stroke="#AF4825" stroke-width="3"/><path d="M366 526L377 532L366 538Z" fill="#AF4825"/>
+<rect x="378.0" y="507.0" width="294" height="50" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="525" y="539" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">比较两组通关率</text>
+<path d="M672 532 C706.5 532 706.5 532 735 532" fill="none" stroke="#AF4825" stroke-width="3"/><path d="M730 526L741 532L730 538Z" fill="#AF4825"/>
+<path d="M242 532 C309.5 532 309.5 590 371 590" fill="none" stroke="#AF4825" stroke-width="3"/><path d="M366 584L377 590L366 596Z" fill="#AF4825"/>
+<rect x="378.0" y="565.0" width="294" height="50" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="525" y="597" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">区分差异与收益</text>
+<path d="M672 590 C706.5 590 706.5 532 735 532" fill="none" stroke="#AF4825" stroke-width="3"/><path d="M730 526L741 532L730 538Z" fill="#AF4825"/>
+<rect x="741.0" y="479.5" width="204" height="105" fill="#FFFFFF" rx="11" stroke="#AF4825" stroke-width="1.8"/>
+<text x="843" y="522" text-anchor="middle" font-size="18" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">你能交出</text>
+<text x="843" y="557" text-anchor="middle" font-size="21" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">一份实验报告</text>
+</svg>

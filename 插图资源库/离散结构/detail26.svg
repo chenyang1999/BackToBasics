@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img"><title>第 26 章 · 均值与中位数、经验分布、直方图、箱线图</title>
+<rect x="5.00" y="5.00" width="588.00" height="319.00" fill="#CEE7F8" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(a)  26.1  均值与中位数</text>
+<path d="M5 57 L593 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">十次确认时间从快到慢</text>
+<path d="M41 250 L559 250" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="48.18" y="235.45" width="39.14" height="14.55" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="67.75" y="226.45" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">0.6</text>
+<rect x="99.68" y="230.60" width="39.14" height="19.40" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="119.25" y="221.60" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">0.8</text>
+<rect x="151.18" y="228.18" width="39.14" height="21.82" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="170.75" y="219.18" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">0.9</text>
+<rect x="202.68" y="225.75" width="39.14" height="24.25" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="222.25" y="216.75" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">1</text>
+<rect x="254.18" y="223.32" width="39.14" height="26.68" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="273.75" y="214.32" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">1.1</text>
+<rect x="305.68" y="220.90" width="39.14" height="29.10" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="325.25" y="211.90" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">1.2</text>
+<rect x="357.18" y="216.05" width="39.14" height="33.95" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="376.75" y="207.05" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">1.4</text>
+<rect x="408.68" y="211.20" width="39.14" height="38.80" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="428.25" y="202.20" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">1.6</text>
+<rect x="460.18" y="191.80" width="39.14" height="58.20" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="479.75" y="182.80" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">2.4</text>
+<rect x="511.68" y="153.00" width="39.14" height="97.00" fill="#276393" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="531.25" y="144.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">4</text>
+<rect x="14.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">均值 1.50 秒，中位数 1.15 秒</text>
+<rect x="607.00" y="5.00" width="588.00" height="319.00" fill="#FFE4A3" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(b)  26.2  经验分布</text>
+<path d="M607 57 L1195 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">十二人中八人两秒内确认</text>
+<rect x="651.00" y="156.00" width="333.33" height="61.00" fill="#BB5725" stroke="none" stroke-width="1.65" rx="5"/>
+<rect x="984.33" y="156.00" width="166.67" height="61.00" fill="#FFE4A3" stroke="#BB5725" stroke-width="1.65" rx="5"/>
+<text x="817.67" y="196.00" font-size="30" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="1067.67" y="196.00" font-size="30" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">4</text>
+<text x="901.00" y="249.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">8 + 4 = 12</text>
+<rect x="616.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">若只看十位确认者，则占八成</text>
+<rect x="5.00" y="339.00" width="588.00" height="319.00" fill="#C1E9DD" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(c)  26.3  直方图</text>
+<path d="M5 391 L593 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">三段所占百分比</text>
+<path d="M41 584 L559 584" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="70.33" y="525.80" width="115.00" height="58.20" fill="#C1E9DD" stroke="#007465" stroke-width="1.4" rx="2"/>
+<text x="127.83" y="516.80" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">30</text>
+<rect x="242.00" y="487.00" width="115.00" height="97.00" fill="#007465" stroke="#007465" stroke-width="1.4" rx="2"/>
+<text x="299.50" y="478.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">50</text>
+<rect x="413.67" y="545.20" width="115.00" height="38.80" fill="#C1E9DD" stroke="#007465" stroke-width="1.4" rx="2"/>
+<text x="471.17" y="536.20" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">20</text>
+<rect x="14.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">宽度不等的箱子要按面积读</text>
+<rect x="607.00" y="339.00" width="588.00" height="319.00" fill="#E1DAFA" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(d)  26.4  箱线图</text>
+<path d="M607 391 L1195 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">箱体从 0.9 到 1.6 秒</text>
+<rect x="634.50" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="676.20" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">0.6</text>
+<rect x="746.90" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="788.60" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">0.9</text>
+<path d="M719.9000000000001 519 L733.9 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M744.9 519L733.9 525.0L733.9 513.0Z" fill="#634FA1"/>
+<rect x="859.30" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="901.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">1.15</text>
+<path d="M832.3000000000001 519 L846.3 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M857.3 519L846.3 525.0L846.3 513.0Z" fill="#634FA1"/>
+<rect x="971.70" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="1013.40" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">1.6</text>
+<path d="M944.7000000000002 519 L958.7 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M969.7 519L958.7 525.0L958.7 513.0Z" fill="#634FA1"/>
+<rect x="1084.10" y="490.00" width="83.40" height="58.00" fill="#E1DAFA" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="1125.80" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">2.4</text>
+<path d="M1057.1 519 L1071.1 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M1082.1 519L1071.1 525.0L1071.1 513.0Z" fill="#634FA1"/>
+<rect x="616.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">上侧筛查线在 2.65，4 秒另查</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img"><title>第 20 章 · 方差、协方差、相关系数、平均数波动</title>
+<rect x="5.00" y="5.00" width="588.00" height="319.00" fill="#CEE7F8" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(a)  20.1  方差</text>
+<path d="M5 57 L593 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">十分或零分</text>
+<rect x="32.50" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="111.67" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">均值 4</text>
+<rect x="219.83" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="299.00" y="193.00" font-size="22" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">偏差 -4 或 6</text>
+<path d="M192.83333333333331 185 L206.83333333333331 185.0" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M217.83333333333331 185L206.83333333333331 191.0L206.83333333333331 179.0Z" fill="#276393"/>
+<rect x="407.17" y="156.00" width="158.33" height="58.00" fill="#CEE7F8" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="486.33" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">方差 24</text>
+<path d="M380.1666666666667 185 L394.1666666666667 185.0" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M405.1666666666667 185L394.1666666666667 191.0L394.1666666666667 179.0Z" fill="#276393"/>
+<rect x="14.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">先平方，再按 0.6 和 0.4 加权</text>
+<rect x="607.00" y="5.00" width="588.00" height="319.00" fill="#FFE4A3" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(b)  20.2  协方差</text>
+<path d="M607 57 L1195 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">加总时两次交叉相乘</text>
+<rect x="630.50" y="151.00" width="213.00" height="68.00" fill="#FFE4A3" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="737.00" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">一起波动</text>
+<path d="M844 185 L916.0195833281284 151.62507114062342" fill="none" stroke="#BB5725" stroke-width="2.2"/>
+<path d="M926 147L918.5423494048321 157.0689347798261L913.4968172514248 146.18120750142074Z" fill="#BB5725"/>
+<rect x="930.50" y="119.50" width="231.00" height="55.00" fill="#FFFFFF" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="1046.00" y="155.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">同向乘积正</text>
+<path d="M844 185 L916.0195833281284 218.37492885937658" fill="none" stroke="#BB5725" stroke-width="2.2"/>
+<path d="M926 223L913.4968172514248 223.81879249857926L918.5423494048321 212.9310652201739Z" fill="#BB5725"/>
+<rect x="930.50" y="195.50" width="231.00" height="55.00" fill="#FFFFFF" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="1046.00" y="231.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">反向乘积负</text>
+<rect x="616.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">总方差要加两倍协方差</text>
+<rect x="5.00" y="339.00" width="588.00" height="319.00" fill="#C1E9DD" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(c)  20.3  相关系数</text>
+<path d="M5 391 L593 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">线性相关的范围</text>
+<rect x="32.50" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="111.67" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">-1</text>
+<rect x="219.83" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="299.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">0</text>
+<path d="M192.83333333333331 519 L206.83333333333331 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M217.83333333333331 519L206.83333333333331 525.0L206.83333333333331 513.0Z" fill="#007465"/>
+<rect x="407.17" y="490.00" width="158.33" height="58.00" fill="#C1E9DD" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="486.33" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">1</text>
+<path d="M380.1666666666667 519 L394.1666666666667 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M405.1666666666667 519L394.1666666666667 525.0L394.1666666666667 513.0Z" fill="#007465"/>
+<rect x="14.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">标准差为零时相关系数没有定义</text>
+<rect x="607.00" y="339.00" width="588.00" height="319.00" fill="#E1DAFA" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(d)  20.4  平均数波动</text>
+<path d="M607 391 L1195 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">百人平均数标准差</text>
+<path d="M643 584 L1161 584" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="715.25" y="574.30" width="115.00" height="9.70" fill="#E1DAFA" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="772.75" y="565.30" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">0.49</text>
+<rect x="972.75" y="487.00" width="115.00" height="97.00" fill="#634FA1" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="1030.25" y="478.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">4.9</text>
+<rect x="616.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">独立为 0.49，完全同步仍为 4.90</text>
+</svg>

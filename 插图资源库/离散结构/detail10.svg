@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img"><title>第 10 章 · 树、广度优先、深度优先、生成树</title>
+<rect x="5.00" y="5.00" width="588.00" height="319.00" fill="#CEE7F8" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(a)  10.1  树</text>
+<path d="M5 57 L593 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">七个点，六条边</text>
+<rect x="32.50" y="156.00" width="51.29" height="58.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="58.14" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">0</text>
+<rect x="112.79" y="156.00" width="51.29" height="58.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="138.43" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">1</text>
+<path d="M85.7857142857143 185 L99.7857142857143 185.0" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M110.7857142857143 185L99.7857142857143 191.0L99.7857142857143 179.0Z" fill="#276393"/>
+<rect x="193.07" y="156.00" width="51.29" height="58.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="218.71" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">2</text>
+<path d="M166.07142857142858 185 L180.07142857142858 185.0" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M191.07142857142858 185L180.07142857142858 191.0L180.07142857142858 179.0Z" fill="#276393"/>
+<rect x="273.36" y="156.00" width="51.29" height="58.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="299.00" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">3</text>
+<path d="M246.35714285714286 185 L260.35714285714283 185.0" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M271.35714285714283 185L260.35714285714283 191.0L260.35714285714283 179.0Z" fill="#276393"/>
+<rect x="353.64" y="156.00" width="51.29" height="58.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="379.29" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">4</text>
+<path d="M326.6428571428572 185 L340.64285714285717 185.0" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M351.64285714285717 185L340.64285714285717 191.0L340.64285714285717 179.0Z" fill="#276393"/>
+<rect x="433.93" y="156.00" width="51.29" height="58.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="459.57" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">5</text>
+<path d="M406.9285714285715 185 L420.92857142857144 185.0" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M431.92857142857144 185L420.92857142857144 191.0L420.92857142857144 179.0Z" fill="#276393"/>
+<rect x="514.21" y="156.00" width="51.29" height="58.00" fill="#CEE7F8" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="539.86" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">6</text>
+<path d="M487.2142857142858 185 L501.2142857142858 185.0" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M512.2142857142858 185L501.2142857142858 191.0L501.2142857142858 179.0Z" fill="#276393"/>
+<rect x="14.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">一条直线也可以是一棵树</text>
+<rect x="607.00" y="5.00" width="588.00" height="319.00" fill="#FFE4A3" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(b)  10.2  广度优先</text>
+<path d="M607 57 L1195 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">队列先进先出</text>
+<rect x="634.50" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="713.67" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">取出 1</text>
+<rect x="821.83" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="901.00" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">加入 2 和 4</text>
+<path d="M794.8333333333333 185 L808.8333333333334 185.0" fill="none" stroke="#BB5725" stroke-width="2.2"/>
+<path d="M819.8333333333334 185L808.8333333333334 191.0L808.8333333333334 179.0Z" fill="#BB5725"/>
+<rect x="1009.17" y="156.00" width="158.33" height="58.00" fill="#FFE4A3" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="1088.33" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">先处理 2</text>
+<path d="M982.1666666666667 185 L996.1666666666669 185.0" fill="none" stroke="#BB5725" stroke-width="2.2"/>
+<path d="M1007.1666666666669 185L996.1666666666669 191.0L996.1666666666669 179.0Z" fill="#BB5725"/>
+<rect x="616.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">按首次到达的层数从近到远</text>
+<rect x="5.00" y="339.00" width="588.00" height="319.00" fill="#C1E9DD" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(c)  10.3  深度优先</text>
+<path d="M5 391 L593 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">先走编号大的邻居</text>
+<rect x="32.50" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="74.20" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">0</text>
+<rect x="144.90" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="186.60" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">1</text>
+<path d="M117.90000000000002 519 L131.90000000000003 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M142.90000000000003 519L131.90000000000003 525.0L131.90000000000003 513.0Z" fill="#007465"/>
+<rect x="257.30" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="299.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">4</text>
+<path d="M230.3 519 L244.3 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M255.3 519L244.3 525.0L244.3 513.0Z" fill="#007465"/>
+<rect x="369.70" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="411.40" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">5</text>
+<path d="M342.7 519 L356.70000000000005 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M367.70000000000005 519L356.70000000000005 525.0L356.70000000000005 513.0Z" fill="#007465"/>
+<rect x="482.10" y="490.00" width="83.40" height="58.00" fill="#C1E9DD" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="523.80" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">6</text>
+<path d="M455.09999999999997 519 L469.09999999999997 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M480.09999999999997 519L469.09999999999997 525.0L469.09999999999997 513.0Z" fill="#007465"/>
+<rect x="14.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">到了 6 就退回 5，换一条支路</text>
+<rect x="607.00" y="339.00" width="588.00" height="319.00" fill="#E1DAFA" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(d)  10.4  生成树</text>
+<path d="M607 391 L1195 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">连通且没有环</text>
+<rect x="634.50" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="713.67" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">7 个点</text>
+<rect x="821.83" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="901.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">6 条树边</text>
+<path d="M794.8333333333333 519 L808.8333333333334 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M819.8333333333334 519L808.8333333333334 525.0L808.8333333333334 513.0Z" fill="#634FA1"/>
+<rect x="1009.17" y="490.00" width="158.33" height="58.00" fill="#E1DAFA" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="1088.33" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">往返 12 步</text>
+<path d="M982.1666666666667 519 L996.1666666666669 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M1007.1666666666669 519L996.1666666666669 525.0L996.1666666666669 513.0Z" fill="#634FA1"/>
+<rect x="616.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">首次发现新点时只留一条来路</text>
+</svg>

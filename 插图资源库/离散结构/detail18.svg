@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img"><title>第 18 章 · 伯努利试验、二项分布、几何分布、泊松分布</title>
+<rect x="5.00" y="5.00" width="588.00" height="319.00" fill="#CEE7F8" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(a)  18.1  伯努利试验</text>
+<path d="M5 57 L593 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">一局的成功与失败</text>
+<rect x="49.00" y="156.00" width="200.00" height="61.00" fill="#276393" stroke="none" stroke-width="1.65" rx="5"/>
+<rect x="249.00" y="156.00" width="300.00" height="61.00" fill="#CEE7F8" stroke="#276393" stroke-width="1.65" rx="5"/>
+<text x="149.00" y="196.00" font-size="30" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="399.00" y="196.00" font-size="30" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">6</text>
+<text x="299.00" y="249.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">4 + 6 = 10</text>
+<rect x="14.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">给成功标 1，失败标 0</text>
+<rect x="607.00" y="5.00" width="588.00" height="319.00" fill="#FFE4A3" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(b)  18.2  二项分布</text>
+<path d="M607 57 L1195 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">另看四局公平试验</text>
+<path d="M643 250 L1161 250" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="656.36" y="233.83" width="78.28" height="16.17" fill="#FFE4A3" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="695.50" y="224.83" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">1</text>
+<rect x="759.36" y="185.33" width="78.28" height="64.67" fill="#FFE4A3" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="798.50" y="176.33" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">4</text>
+<rect x="862.36" y="153.00" width="78.28" height="97.00" fill="#BB5725" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="901.50" y="144.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">6</text>
+<rect x="965.36" y="185.33" width="78.28" height="64.67" fill="#FFE4A3" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="1004.50" y="176.33" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">4</text>
+<rect x="1068.36" y="233.83" width="78.28" height="16.17" fill="#FFE4A3" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="1107.50" y="224.83" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">1</text>
+<rect x="616.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">两胜有六种顺序，合计十六种</text>
+<rect x="5.00" y="339.00" width="588.00" height="319.00" fill="#C1E9DD" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(c)  18.3  几何分布</text>
+<path d="M5 391 L593 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">四成胜率，第一次赢在第几局</text>
+<path d="M41 584 L559 584" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="54.36" y="487.00" width="78.28" height="97.00" fill="#007465" stroke="#007465" stroke-width="1.4" rx="2"/>
+<text x="93.50" y="478.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">400</text>
+<rect x="157.36" y="525.80" width="78.28" height="58.20" fill="#C1E9DD" stroke="#007465" stroke-width="1.4" rx="2"/>
+<text x="196.50" y="516.80" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">240</text>
+<rect x="260.36" y="549.08" width="78.28" height="34.92" fill="#C1E9DD" stroke="#007465" stroke-width="1.4" rx="2"/>
+<text x="299.50" y="540.08" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">144</text>
+<rect x="363.36" y="563.14" width="78.28" height="20.86" fill="#C1E9DD" stroke="#007465" stroke-width="1.4" rx="2"/>
+<text x="402.50" y="554.14" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">86</text>
+<rect x="466.36" y="571.39" width="78.28" height="12.61" fill="#C1E9DD" stroke="#007465" stroke-width="1.4" rx="2"/>
+<text x="505.50" y="562.39" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">52</text>
+<rect x="14.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">前五项以千分数展示，末两项取整</text>
+<rect x="607.00" y="339.00" width="588.00" height="319.00" fill="#E1DAFA" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(d)  18.4  泊松分布</text>
+<path d="M607 391 L1195 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">平均两条，恰收零到四条</text>
+<path d="M643 584 L1161 584" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="656.36" y="535.68" width="78.28" height="48.32" fill="#E1DAFA" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="695.50" y="526.68" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">135</text>
+<rect x="759.36" y="487.00" width="78.28" height="97.00" fill="#634FA1" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="798.50" y="478.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">271</text>
+<rect x="862.36" y="487.00" width="78.28" height="97.00" fill="#634FA1" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="901.50" y="478.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">271</text>
+<rect x="965.36" y="519.57" width="78.28" height="64.43" fill="#E1DAFA" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="1004.50" y="510.57" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">180</text>
+<rect x="1068.36" y="551.79" width="78.28" height="32.21" fill="#E1DAFA" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="1107.50" y="542.79" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">90</text>
+<rect x="616.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">每根柱标千分数，五条以上仍可能</text>
+</svg>

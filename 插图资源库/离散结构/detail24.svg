@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img"><title>第 24 章 · 马尔可夫性、转移矩阵、平稳分布、首次到达</title>
+<rect x="5.00" y="5.00" width="588.00" height="319.00" fill="#CEE7F8" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(a)  24.1  马尔可夫性</text>
+<path d="M5 57 L593 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">本局状态给出下局分布</text>
+<rect x="28.50" y="151.00" width="213.00" height="68.00" fill="#CEE7F8" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="135.00" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">普通 N</text>
+<path d="M242 185 L314.0195833281284 151.62507114062342" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M324 147L316.5423494048321 157.0689347798261L311.4968172514247 146.18120750142074Z" fill="#276393"/>
+<rect x="328.50" y="119.50" width="231.00" height="55.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="444.00" y="155.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">胜 0.4 留 N</text>
+<path d="M242 185 L314.0195833281284 218.37492885937658" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M324 223L311.4968172514247 223.81879249857926L316.5423494048321 212.9310652201739Z" fill="#276393"/>
+<rect x="328.50" y="195.50" width="231.00" height="55.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="444.00" y="231.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">败 0.6 去 H</text>
+<rect x="14.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">进入 H 后成功率提高到 0.7</text>
+<rect x="607.00" y="5.00" width="588.00" height="319.00" fill="#FFE4A3" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(b)  24.2  转移矩阵</text>
+<path d="M607 57 L1195 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">首局从普通模式开始</text>
+<rect x="651.00" y="156.00" width="200.00" height="61.00" fill="#BB5725" stroke="none" stroke-width="1.65" rx="5"/>
+<rect x="851.00" y="156.00" width="300.00" height="61.00" fill="#FFE4A3" stroke="#BB5725" stroke-width="1.65" rx="5"/>
+<text x="751.00" y="196.00" font-size="30" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="1001.00" y="196.00" font-size="30" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">6</text>
+<text x="901.00" y="249.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">4 + 6 = 10</text>
+<rect x="616.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">第二局能赢的概率为 58%</text>
+<rect x="5.00" y="339.00" width="588.00" height="319.00" fill="#C1E9DD" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(c)  24.3  平稳分布</text>
+<path d="M5 391 L593 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">前后占比相同</text>
+<rect x="32.50" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="111.67" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">本局普通 x</text>
+<rect x="219.83" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="299.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">0.7-0.3x</text>
+<path d="M192.83333333333331 519 L206.83333333333331 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M217.83333333333331 519L206.83333333333331 525.0L206.83333333333331 513.0Z" fill="#007465"/>
+<rect x="407.17" y="490.00" width="158.33" height="58.00" fill="#C1E9DD" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="486.33" y="527.00" font-size="22" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">平衡 7 ÷ 13</text>
+<path d="M380.1666666666667 519 L394.1666666666667 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M405.1666666666667 519L394.1666666666667 525.0L394.1666666666667 513.0Z" fill="#007465"/>
+<rect x="14.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">个体仍在两个状态之间跳转</text>
+<rect x="607.00" y="339.00" width="588.00" height="319.00" fill="#E1DAFA" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(d)  24.4  首次到达</text>
+<path d="M607 391 L1195 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">第一次赢就结束</text>
+<rect x="634.50" y="490.00" width="111.50" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="690.25" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">N</text>
+<rect x="775.00" y="490.00" width="111.50" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="830.75" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">H</text>
+<path d="M748.0 519 L762.0 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M773.0 519L762.0 525.0L762.0 513.0Z" fill="#634FA1"/>
+<rect x="915.50" y="490.00" width="111.50" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="971.25" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">H</text>
+<path d="M888.5 519 L902.5 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M913.5 519L902.5 525.0L902.5 513.0Z" fill="#634FA1"/>
+<rect x="1056.00" y="490.00" width="111.50" height="58.00" fill="#E1DAFA" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="1111.75" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">胜</text>
+<path d="M1029.0 519 L1043.0 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M1054.0 519L1043.0 525.0L1043.0 513.0Z" fill="#634FA1"/>
+<rect x="616.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">从 N 出发平均还要玩 13 / 7 局</text>
+</svg>

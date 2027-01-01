@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img"><title>第 19 章 · 数学期望、线性性质、指示变量、尾和公式</title>
+<rect x="5.00" y="5.00" width="588.00" height="319.00" fill="#CEE7F8" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(a)  19.1  数学期望</text>
+<path d="M5 57 L593 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">六局零分，四局十分</text>
+<rect x="49.00" y="156.00" width="300.00" height="61.00" fill="#276393" stroke="none" stroke-width="1.65" rx="5"/>
+<rect x="349.00" y="156.00" width="200.00" height="61.00" fill="#CEE7F8" stroke="#276393" stroke-width="1.65" rx="5"/>
+<text x="199.00" y="196.00" font-size="30" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="449.00" y="196.00" font-size="30" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">4</text>
+<text x="299.00" y="249.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">6 + 4 = 10</text>
+<rect x="14.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">单局没拿过四分，平均却为四</text>
+<rect x="607.00" y="5.00" width="588.00" height="319.00" fill="#FFE4A3" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(b)  19.2  线性性质</text>
+<path d="M607 57 L1195 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">不独立也能加期望</text>
+<rect x="634.50" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="713.67" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">两局奖励</text>
+<rect x="821.83" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="901.00" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">4 + 5.8</text>
+<path d="M794.8333333333333 185 L808.8333333333334 185.0" fill="none" stroke="#BB5725" stroke-width="2.2"/>
+<path d="M819.8333333333334 185L808.8333333333334 191.0L808.8333333333334 179.0Z" fill="#BB5725"/>
+<rect x="1009.17" y="156.00" width="158.33" height="58.00" fill="#FFE4A3" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="1088.33" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">另送 3 分</text>
+<path d="M982.1666666666667 185 L996.1666666666669 185.0" fill="none" stroke="#BB5725" stroke-width="2.2"/>
+<path d="M1007.1666666666669 185L996.1666666666669 191.0L996.1666666666669 179.0Z" fill="#BB5725"/>
+<rect x="616.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">额外赠分后总期望为 12.8</text>
+<rect x="5.00" y="339.00" width="588.00" height="319.00" fill="#C1E9DD" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(c)  19.3  指示变量</text>
+<path d="M5 391 L593 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">四种徽章获得其中三种</text>
+<rect x="136.04" y="489.00" width="73.92" height="63.00" fill="#007465" stroke="#007465" stroke-width="1.65" rx="5"/>
+<text x="173.00" y="531.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="173.00" y="582.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">1</text>
+<rect x="220.04" y="489.00" width="73.92" height="63.00" fill="#EDF3F6" stroke="#CFDCE1" stroke-width="1.65" rx="5"/>
+<text x="257.00" y="531.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">0</text>
+<text x="257.00" y="582.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">2</text>
+<rect x="304.04" y="489.00" width="73.92" height="63.00" fill="#007465" stroke="#007465" stroke-width="1.65" rx="5"/>
+<text x="341.00" y="531.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="341.00" y="582.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">3</text>
+<rect x="388.04" y="489.00" width="73.92" height="63.00" fill="#007465" stroke="#007465" stroke-width="1.65" rx="5"/>
+<text x="425.00" y="531.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="425.00" y="582.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">4</text>
+<rect x="14.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">同种徽章只亮一个位置</text>
+<rect x="607.00" y="339.00" width="588.00" height="319.00" fill="#E1DAFA" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(d)  19.4  尾和公式</text>
+<path d="M607 391 L1195 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">至少要玩一至五局的概率</text>
+<path d="M643 584 L1161 584" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="656.36" y="487.00" width="78.28" height="97.00" fill="#634FA1" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="695.50" y="478.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">100</text>
+<rect x="759.36" y="525.80" width="78.28" height="58.20" fill="#E1DAFA" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="798.50" y="516.80" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">60</text>
+<rect x="862.36" y="549.08" width="78.28" height="34.92" fill="#E1DAFA" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="901.50" y="540.08" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">36</text>
+<rect x="965.36" y="562.66" width="78.28" height="21.34" fill="#E1DAFA" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="1004.50" y="553.66" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">22</text>
+<rect x="1068.36" y="571.39" width="78.28" height="12.61" fill="#E1DAFA" stroke="#634FA1" stroke-width="1.4" rx="2"/>
+<text x="1107.50" y="562.39" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">13</text>
+<rect x="616.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">百分数取整，尾部相加得平均等待</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="314" viewBox="0 0 960 314" role="img"><title>统计实验</title><rect width="960" height="314" fill="#F0F6F6" rx="15"/>
+<rect x="17.0" y="12.5" width="294" height="51" fill="#102F45" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="164" y="46" text-anchor="middle" font-size="22" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">样本怎样波动</text>
+<rect x="17.0" y="72.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="51" y="105" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">25</text>
+<text x="179" y="105" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">确定研究对象</text>
+<rect x="17.0" y="131.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="51" y="164" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">26</text>
+<text x="179" y="164" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">排序读记录</text>
+<rect x="17.0" y="190.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="51" y="223" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">27</text>
+<text x="179" y="223" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">重复取样</text>
+<rect x="17.0" y="249.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="51" y="282" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">28</text>
+<text x="179" y="282" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">设定置信水平</text>
+<rect x="333.0" y="12.5" width="294" height="51" fill="#087669" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="480" y="46" text-anchor="middle" font-size="22" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">怎样安排比较</text>
+<rect x="333.0" y="72.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="367" y="105" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">29</text>
+<text x="495" y="105" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">固定潜在结果</text>
+<rect x="333.0" y="131.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="367" y="164" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">30</text>
+<text x="495" y="164" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">规定误报线</text>
+<rect x="333.0" y="190.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="367" y="223" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">31</text>
+<text x="495" y="223" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">抛硬币分组</text>
+<rect x="333.0" y="249.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="367" y="282" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">32</text>
+<text x="495" y="282" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">选比较单位</text>
+<rect x="649.0" y="12.5" width="294" height="51" fill="#AF4825" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="796" y="46" text-anchor="middle" font-size="22" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#FFFFFF">如何作出判断</text>
+<rect x="649.0" y="72.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="683" y="105" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">33</text>
+<text x="811" y="105" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">画散点</text>
+<rect x="649.0" y="131.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="683" y="164" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">34</text>
+<text x="811" y="164" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">区分自选与指定</text>
+<rect x="649.0" y="190.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="683" y="223" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">35</text>
+<text x="811" y="223" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">识别多次机会</text>
+<rect x="649.0" y="249.0" width="294" height="52" fill="#FFFFFF" rx="11" stroke="none" stroke-width="1.8"/>
+<text x="683" y="282" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#AF4825">36</text>
+<text x="811" y="282" text-anchor="middle" font-size="20" font-family="SimHei,Noto Sans CJK SC,Arial Unicode MS,sans-serif" fill="#102F45">提前写明门槛</text>
+</svg>

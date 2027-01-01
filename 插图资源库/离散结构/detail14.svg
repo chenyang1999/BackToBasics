@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img"><title>第 14 章 · 条件概率、乘法公式、概率树、消息机制</title>
+<rect x="5.00" y="5.00" width="588.00" height="319.00" fill="#CEE7F8" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(a)  14.1  条件概率</text>
+<path d="M5 57 L593 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">左圈赢，右圈快，各自作分母</text>
+<ellipse cx="221" cy="187" rx="146" ry="69" stroke="#276393" fill="#CEE7F8" fill-opacity="0.55" stroke-width="2.5"/>
+<ellipse cx="377" cy="187" rx="146" ry="69" stroke="#276393" fill="#CEE7F8" fill-opacity="0.55" stroke-width="2.5"/>
+<text x="162.00" y="198.00" font-size="34" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">4</text>
+<text x="299.00" y="198.00" font-size="34" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">3</text>
+<text x="436.00" y="198.00" font-size="34" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">2</text>
+<rect x="14.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">共同三局除以七，或除以五</text>
+<rect x="607.00" y="5.00" width="588.00" height="319.00" fill="#FFE4A3" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(b)  14.2  乘法公式</text>
+<path d="M607 57 L1195 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">前一关的分子变成下一关分母</text>
+<rect x="634.50" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="713.67" y="193.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">1000 到 500</text>
+<rect x="821.83" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="901.00" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">500 到 300</text>
+<path d="M794.8333333333333 185 L808.8333333333334 185.0" fill="none" stroke="#BB5725" stroke-width="2.2"/>
+<path d="M819.8333333333334 185L808.8333333333334 191.0L808.8333333333334 179.0Z" fill="#BB5725"/>
+<rect x="1009.17" y="156.00" width="158.33" height="58.00" fill="#FFE4A3" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="1088.33" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">300 到 120</text>
+<path d="M982.1666666666667 185 L996.1666666666669 185.0" fill="none" stroke="#BB5725" stroke-width="2.2"/>
+<path d="M1007.1666666666669 185L996.1666666666669 191.0L996.1666666666669 179.0Z" fill="#BB5725"/>
+<rect x="616.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">0.5 × 0.6 × 0.4 = 0.12</text>
+<rect x="5.00" y="339.00" width="588.00" height="319.00" fill="#C1E9DD" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(c)  14.3  概率树</text>
+<path d="M5 391 L593 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">第二条路径有前提</text>
+<rect x="28.50" y="485.00" width="213.00" height="68.00" fill="#C1E9DD" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="135.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">首次挑战</text>
+<path d="M242 519 L314.0195833281284 485.62507114062345" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M324 481L316.5423494048321 491.0689347798261L311.4968172514247 480.1812075014208Z" fill="#007465"/>
+<rect x="328.50" y="453.50" width="231.00" height="55.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="444.00" y="489.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">直接过 40%</text>
+<path d="M242 519 L314.0195833281284 552.3749288593766" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M324 557L311.4968172514247 557.8187924985793L316.5423494048321 546.9310652201739Z" fill="#007465"/>
+<rect x="328.50" y="529.50" width="231.00" height="55.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="444.00" y="565.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">补考过 30%</text>
+<rect x="14.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">先输六成，再从中赢一半</text>
+<rect x="607.00" y="339.00" width="588.00" height="319.00" fill="#E1DAFA" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(d)  14.4  消息机制</text>
+<path d="M607 391 L1195 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">十一份报喜中有三份又快又赢</text>
+<rect x="651.00" y="490.00" width="363.64" height="61.00" fill="#634FA1" stroke="none" stroke-width="1.65" rx="5"/>
+<rect x="1014.64" y="490.00" width="136.36" height="61.00" fill="#E1DAFA" stroke="#634FA1" stroke-width="1.65" rx="5"/>
+<text x="832.82" y="530.00" font-size="30" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="1082.82" y="530.00" font-size="30" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">3</text>
+<text x="901.00" y="583.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">8 + 3 = 11</text>
+<rect x="616.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">知道主持人如何挑消息才好反推</text>
+</svg>

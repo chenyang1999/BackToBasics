@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img"><title>第 33 章 · 线性模型、最小二乘、残差诊断、外推风险</title>
+<rect x="5.00" y="5.00" width="588.00" height="319.00" fill="#CEE7F8" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(a)  33.1  线性模型</text>
+<path d="M5 57 L593 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">十度至二十度，每组一百人</text>
+<path d="M41 250 L559 250" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="54.36" y="200.90" width="78.28" height="49.10" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="93.50" y="191.90" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">41</text>
+<rect x="157.36" y="181.74" width="78.28" height="68.26" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="196.50" y="172.74" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">57</text>
+<rect x="260.36" y="167.37" width="78.28" height="82.63" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="299.50" y="158.37" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">69</text>
+<rect x="363.36" y="157.79" width="78.28" height="92.21" fill="#CEE7F8" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="402.50" y="148.79" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">77</text>
+<rect x="466.36" y="153.00" width="78.28" height="97.00" fill="#276393" stroke="#276393" stroke-width="1.4" rx="2"/>
+<text x="505.50" y="144.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">81</text>
+<rect x="14.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">连首尾推十五度，低估八人</text>
+<rect x="607.00" y="5.00" width="588.00" height="319.00" fill="#FFE4A3" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(b)  33.2  最小二乘</text>
+<path d="M607 57 L1195 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">每多一度的模型预测</text>
+<rect x="634.50" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="713.67" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">去掉均值</text>
+<rect x="821.83" y="156.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="901.00" y="193.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">2.5 ÷ 62.5</text>
+<path d="M794.8333333333333 185 L808.8333333333334 185.0" fill="none" stroke="#BB5725" stroke-width="2.2"/>
+<path d="M819.8333333333334 185L808.8333333333334 191.0L808.8333333333334 179.0Z" fill="#BB5725"/>
+<rect x="1009.17" y="156.00" width="158.33" height="58.00" fill="#FFE4A3" stroke="#BB5725" stroke-width="2" rx="7"/>
+<text x="1088.33" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">斜率 0.04</text>
+<path d="M982.1666666666667 185 L996.1666666666669 185.0" fill="none" stroke="#BB5725" stroke-width="2.2"/>
+<path d="M1007.1666666666669 185L996.1666666666669 191.0L996.1666666666669 179.0Z" fill="#BB5725"/>
+<rect x="616.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">在样本范围内增加四个百分点</text>
+<rect x="5.00" y="339.00" width="588.00" height="319.00" fill="#C1E9DD" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(c)  33.3  残差诊断</text>
+<path d="M5 391 L593 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">每组残差，单位为百分点</text>
+<rect x="32.50" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="74.20" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">-4</text>
+<rect x="144.90" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="186.60" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">+2</text>
+<path d="M117.90000000000002 519 L131.90000000000003 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M142.90000000000003 519L131.90000000000003 525.0L131.90000000000003 513.0Z" fill="#007465"/>
+<rect x="257.30" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="299.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">+4</text>
+<path d="M230.3 519 L244.3 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M255.3 519L244.3 525.0L244.3 513.0Z" fill="#007465"/>
+<rect x="369.70" y="490.00" width="83.40" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="411.40" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">+2</text>
+<path d="M342.7 519 L356.70000000000005 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M367.70000000000005 519L356.70000000000005 525.0L356.70000000000005 513.0Z" fill="#007465"/>
+<rect x="482.10" y="490.00" width="83.40" height="58.00" fill="#C1E9DD" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="523.80" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">-4</text>
+<path d="M455.09999999999997 519 L469.09999999999997 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M480.09999999999997 519L469.09999999999997 525.0L469.09999999999997 513.0Z" fill="#007465"/>
+<rect x="14.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">虽然加起来为零，中间却在弯曲</text>
+<rect x="607.00" y="339.00" width="588.00" height="319.00" fill="#E1DAFA" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(d)  33.4  外推风险</text>
+<path d="M607 391 L1195 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">直线在中间一处到达上限</text>
+<rect x="634.50" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="713.67" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">20 度</text>
+<rect x="821.83" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="901.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">23.75 度</text>
+<path d="M794.8333333333333 519 L808.8333333333334 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M819.8333333333334 519L808.8333333333334 525.0L808.8333333333334 513.0Z" fill="#634FA1"/>
+<rect x="1009.17" y="490.00" width="158.33" height="58.00" fill="#E1DAFA" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="1088.33" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">30 度</text>
+<path d="M982.1666666666667 519 L996.1666666666669 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M1007.1666666666669 519L996.1666666666669 525.0L996.1666666666669 513.0Z" fill="#634FA1"/>
+<rect x="616.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">继续外推出 125% 已不合理</text>
+</svg>

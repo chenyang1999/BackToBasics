@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img"><title>第 30 章 · 两类错误、统计功效、样本量、失访与预算</title>
+<rect x="5.00" y="5.00" width="588.00" height="319.00" fill="#CEE7F8" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(a)  30.1  两类错误</text>
+<path d="M5 57 L593 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">两类错误条件不同</text>
+<rect x="28.50" y="151.00" width="213.00" height="68.00" fill="#CEE7F8" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="135.00" y="193.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">判断有误</text>
+<path d="M242 185 L314.0195833281284 151.62507114062342" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M324 147L316.5423494048321 157.0689347798261L311.4968172514247 146.18120750142074Z" fill="#276393"/>
+<rect x="328.50" y="119.50" width="231.00" height="55.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="444.00" y="155.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">无效却报警</text>
+<path d="M242 185 L314.0195833281284 218.37492885937658" fill="none" stroke="#276393" stroke-width="2.2"/>
+<path d="M324 223L311.4968172514247 223.81879249857926L316.5423494048321 212.9310652201739Z" fill="#276393"/>
+<rect x="328.50" y="195.50" width="231.00" height="55.00" fill="#FFFFFF" stroke="#276393" stroke-width="2" rx="7"/>
+<text x="444.00" y="231.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">有效却漏掉</text>
+<rect x="14.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">事前同时关心误报率和功效</text>
+<rect x="607.00" y="5.00" width="588.00" height="319.00" fill="#FFE4A3" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(b)  30.2  统计功效</text>
+<path d="M607 57 L1195 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">八局至少七胜才报警</text>
+<path d="M643 250 L1161 250" fill="none" stroke="#355363" stroke-width="1.65"/>
+<rect x="715.25" y="243.22" width="115.00" height="6.78" fill="#FFE4A3" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="772.75" y="234.22" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">3.52</text>
+<rect x="972.75" y="153.00" width="115.00" height="97.00" fill="#BB5725" stroke="#BB5725" stroke-width="1.4" rx="2"/>
+<text x="1030.25" y="144.00" font-size="21" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">50.33</text>
+<rect x="616.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">真实五成和八成下的报警概率（%）</text>
+<rect x="5.00" y="339.00" width="588.00" height="319.00" fill="#C1E9DD" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(c)  30.3  样本量</text>
+<path d="M5 391 L593 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">先给定独立两组设计</text>
+<rect x="32.50" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="111.67" y="527.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">1.96 + 0.84</text>
+<rect x="219.83" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="299.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">目标差 0.10</text>
+<path d="M192.83333333333331 519 L206.83333333333331 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M217.83333333333331 519L206.83333333333331 525.0L206.83333333333331 513.0Z" fill="#007465"/>
+<rect x="407.17" y="490.00" width="158.33" height="58.00" fill="#C1E9DD" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="486.33" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">约 392 人</text>
+<path d="M380.1666666666667 519 L394.1666666666667 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M405.1666666666667 519L394.1666666666667 525.0L394.1666666666667 513.0Z" fill="#007465"/>
+<rect x="14.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">每组实际计划四百位新人</text>
+<rect x="607.00" y="339.00" width="588.00" height="319.00" fill="#E1DAFA" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(d)  30.4  失访与预算</text>
+<path d="M607 391 L1195 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">预计九成可用</text>
+<rect x="634.50" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="713.67" y="527.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">400 ÷ 0.90</text>
+<rect x="821.83" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="901.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">444.44…</text>
+<path d="M794.8333333333333 519 L808.8333333333334 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M819.8333333333334 519L808.8333333333334 525.0L808.8333333333334 513.0Z" fill="#634FA1"/>
+<rect x="1009.17" y="490.00" width="158.33" height="58.00" fill="#E1DAFA" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="1088.33" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">向上取 445</text>
+<path d="M982.1666666666667 519 L996.1666666666669 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M1007.1666666666669 519L996.1666666666669 525.0L996.1666666666669 513.0Z" fill="#634FA1"/>
+<rect x="616.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">预留损失不保证最后够数</text>
+</svg>

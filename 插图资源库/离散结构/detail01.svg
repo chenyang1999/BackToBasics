@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img" aria-labelledby="title desc">
+<title id="title">从第 17 行到整份回放，怎样检验发星规则？</title>
+<desc id="desc">第 17 行停在第 3 格且未确认，应得和实得均为零。真值表区分且与或。得分必在青区仅在得分且在区外时被推翻。另一份四行回放中，第三行多发、第四行漏发，总数仍然相同。</desc>
+<g font-family="SimHei,Noto Sans CJK SC,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1200" height="665" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<rect x="3" y="3" width="390" height="292" rx="10" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<path d="M3 40 v-27 q0 -10 10 -10 h370 q10 0 10 10 v27Z" stroke="none" stroke-width="0" fill="#D6ECFF"/>
+<rect x="3" y="3" width="390" height="292" rx="10" fill="none" stroke="#132D41" stroke-width="2"/>
+<path d="M3 40 L393 40" stroke="#132D41" stroke-width="1.5" fill="none"/>
+<text x="17" y="29" font-size="22px" fill="#132D41" text-anchor="start" font-weight="700">(a) 命题   第 17 行记录了什么？</text>
+<text x="198" y="66" font-size="19px" fill="#006960" text-anchor="middle" font-weight="700">青区含第 2、3、4 格</text>
+<path d="M124 80 V73 H272 V80" stroke="#006960" stroke-width="1.7" fill="none"/>
+<rect x="23" y="83" width="48" height="39" rx="4" fill="#EAF0F5" stroke="#A9BCCA" stroke-width="1.5"/>
+<text x="47" y="110" font-size="24px" fill="#132D41" text-anchor="middle" font-weight="700">0</text>
+<rect x="73" y="83" width="48" height="39" rx="4" fill="#EAF0F5" stroke="#A9BCCA" stroke-width="1.5"/>
+<text x="97" y="110" font-size="24px" fill="#132D41" text-anchor="middle" font-weight="700">1</text>
+<rect x="123" y="83" width="48" height="39" rx="4" fill="#DDF5EB" stroke="#006960" stroke-width="1.5"/>
+<text x="147" y="110" font-size="24px" fill="#006960" text-anchor="middle" font-weight="700">2</text>
+<rect x="173" y="83" width="48" height="39" rx="4" fill="#006960" stroke="#006960" stroke-width="1.5"/>
+<text x="197" y="110" font-size="24px" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+<rect x="223" y="83" width="48" height="39" rx="4" fill="#DDF5EB" stroke="#006960" stroke-width="1.5"/>
+<text x="247" y="110" font-size="24px" fill="#006960" text-anchor="middle" font-weight="700">4</text>
+<rect x="273" y="83" width="48" height="39" rx="4" fill="#EAF0F5" stroke="#A9BCCA" stroke-width="1.5"/>
+<text x="297" y="110" font-size="24px" fill="#132D41" text-anchor="middle" font-weight="700">5</text>
+<rect x="323" y="83" width="48" height="39" rx="4" fill="#EAF0F5" stroke="#A9BCCA" stroke-width="1.5"/>
+<text x="347" y="110" font-size="24px" fill="#132D41" text-anchor="middle" font-weight="700">6</text>
+<path d="M188 138 L197 125 L206 138Z" stroke="#C64A25" stroke-width="1" fill="#C64A25"/>
+<rect x="20" y="146" width="356" height="39" rx="6" fill="#DDF5EB" stroke="none" stroke-width="1.5"/>
+<circle cx="44" cy="165" r="15" fill="#006960" stroke="none" stroke-width="1.6"/>
+<text x="44" y="172" font-size="21px" fill="#FFFFFF" text-anchor="middle" font-weight="700">P</text>
+<text x="73" y="172" font-size="20px" fill="#132D41" text-anchor="start" font-weight="700">在青区</text>
+<text x="217" y="172" font-size="20px" fill="#365267" text-anchor="middle" font-weight="400">第 3 格</text>
+<path d="M265 165 L286 165" stroke="#415F72" stroke-width="1.7" fill="none"/>
+<path d="M284 160 L294 165 L284 170Z" stroke="#415F72" stroke-width="1" fill="#415F72"/>
+<text x="333" y="172" font-size="20px" fill="#006960" text-anchor="middle" font-weight="700">1 真</text>
+<rect x="20" y="192" width="356" height="39" rx="6" fill="#F3F6F9" stroke="none" stroke-width="1.5"/>
+<circle cx="44" cy="211" r="15" fill="#365267" stroke="none" stroke-width="1.6"/>
+<text x="44" y="218" font-size="21px" fill="#FFFFFF" text-anchor="middle" font-weight="700">C</text>
+<text x="73" y="218" font-size="20px" fill="#132D41" text-anchor="start" font-weight="700">按下确认</text>
+<text x="217" y="218" font-size="20px" fill="#365267" text-anchor="middle" font-weight="400">松开</text>
+<path d="M265 211 L286 211" stroke="#415F72" stroke-width="1.7" fill="none"/>
+<path d="M284 206 L294 211 L284 216Z" stroke="#415F72" stroke-width="1" fill="#415F72"/>
+<text x="333" y="218" font-size="20px" fill="#415F72" text-anchor="middle" font-weight="700">0 假</text>
+<rect x="20" y="238" width="356" height="39" rx="6" fill="#F3F6F9" stroke="none" stroke-width="1.5"/>
+<circle cx="44" cy="257" r="15" fill="#365267" stroke="none" stroke-width="1.6"/>
+<text x="44" y="264" font-size="21px" fill="#FFFFFF" text-anchor="middle" font-weight="700">D</text>
+<text x="73" y="264" font-size="20px" fill="#132D41" text-anchor="start" font-weight="700">实际得分</text>
+<text x="217" y="264" font-size="20px" fill="#365267" text-anchor="middle" font-weight="400">零颗星</text>
+<path d="M265 257 L286 257" stroke="#415F72" stroke-width="1.7" fill="none"/>
+<path d="M284 252 L294 257 L284 262Z" stroke="#415F72" stroke-width="1" fill="#415F72"/>
+<text x="333" y="264" font-size="20px" fill="#415F72" text-anchor="middle" font-weight="700">0 假</text>
+<rect x="407" y="3" width="790" height="292" rx="10" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<path d="M407 40 v-27 q0 -10 10 -10 h770 q10 0 10 10 v27Z" stroke="none" stroke-width="0" fill="#FFE39D"/>
+<rect x="407" y="3" width="790" height="292" rx="10" fill="none" stroke="#132D41" stroke-width="2"/>
+<path d="M407 40 L1197 40" stroke="#132D41" stroke-width="1.5" fill="none"/>
+<text x="421" y="29" font-size="22px" fill="#132D41" text-anchor="start" font-weight="700">(b) 组合逻辑   同一行，为什么只亮一盏灯？</text>
+<text x="1182" y="28" font-size="19px" fill="#365267" text-anchor="end" font-weight="400">浅绿行对应第 17 行</text>
+<rect x="423" y="60" width="351" height="80" rx="7" fill="#F8FBFE" stroke="#A4B5C0" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="459" y="89" font-size="21px" fill="#006960" text-anchor="middle" font-weight="700">P=1</text>
+<path d="M490 82 L510 82" stroke="#006960" stroke-width="2" fill="none"/>
+<path d="M510 82 L543 82" stroke="#006960" stroke-width="3.2" fill="none"/>
+<path d="M544 82 L570 82" stroke="#006960" stroke-width="2" fill="none"/>
+<circle cx="510" cy="82" r="3.7" fill="#FFFFFF" stroke="#006960" stroke-width="2"/>
+<circle cx="544" cy="82" r="3.7" fill="#FFFFFF" stroke="#006960" stroke-width="2"/>
+<text x="459" y="125" font-size="21px" fill="#415F72" text-anchor="middle" font-weight="700">C=0</text>
+<path d="M490 118 L510 118" stroke="#415F72" stroke-width="2" fill="none"/>
+<path d="M510 118 L543 104" stroke="#415F72" stroke-width="3.2" fill="none"/>
+<path d="M544 118 L570 118" stroke="#415F72" stroke-width="2" fill="none"/>
+<circle cx="510" cy="118" r="3.7" fill="#FFFFFF" stroke="#415F72" stroke-width="2"/>
+<circle cx="544" cy="118" r="3.7" fill="#FFFFFF" stroke="#415F72" stroke-width="2"/>
+<path d="M570 71 h33 a29 29 0 0 1 0 58 h-33 Z" stroke="#365267" stroke-width="2" fill="#D6ECFF"/>
+<text x="599" y="108" font-size="23px" fill="#132D41" text-anchor="middle" font-weight="700">且</text>
+<path d="M636 100 L655 100" stroke="#415F72" stroke-width="2.4" fill="none"/>
+<path d="M653 95 L663 100 L653 105Z" stroke="#415F72" stroke-width="1" fill="#415F72"/>
+<path d="M685 114 v-4 a15 15 0 1 1 14 0 v4Z" stroke="#415F72" stroke-width="2" fill="#EAF0F5"/>
+<path d="M687 95 l5 6 l5 -6 M692 101 v12" stroke="#415F72" stroke-width="1.8" fill="none"/>
+<path d="M686 118 L698 118" stroke="#415F72" stroke-width="2.4" fill="none"/>
+<path d="M688 122 L696 122" stroke="#415F72" stroke-width="2.4" fill="none"/>
+<text x="744" y="108" font-size="21px" fill="#415F72" text-anchor="middle" font-weight="700">S=0</text>
+<rect x="423" y="154" width="351" height="80" rx="7" fill="#FFFBED" stroke="#A4B5C0" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="459" y="183" font-size="21px" fill="#006960" text-anchor="middle" font-weight="700">P=1</text>
+<path d="M490 176 L510 176" stroke="#006960" stroke-width="2" fill="none"/>
+<path d="M510 176 L543 176" stroke="#006960" stroke-width="3.2" fill="none"/>
+<path d="M544 176 L570 176" stroke="#006960" stroke-width="2" fill="none"/>
+<circle cx="510" cy="176" r="3.7" fill="#FFFFFF" stroke="#006960" stroke-width="2"/>
+<circle cx="544" cy="176" r="3.7" fill="#FFFFFF" stroke="#006960" stroke-width="2"/>
+<text x="459" y="219" font-size="21px" fill="#415F72" text-anchor="middle" font-weight="700">C=0</text>
+<path d="M490 212 L510 212" stroke="#415F72" stroke-width="2" fill="none"/>
+<path d="M510 212 L543 198" stroke="#415F72" stroke-width="3.2" fill="none"/>
+<path d="M544 212 L570 212" stroke="#415F72" stroke-width="2" fill="none"/>
+<circle cx="510" cy="212" r="3.7" fill="#FFFFFF" stroke="#415F72" stroke-width="2"/>
+<circle cx="544" cy="212" r="3.7" fill="#FFFFFF" stroke="#415F72" stroke-width="2"/>
+<path d="M562 165 Q617 165 635 194 Q617 223 562 223 Q580 194 562 165 Z" stroke="#365267" stroke-width="2" fill="#FFEBB5"/>
+<text x="599" y="202" font-size="23px" fill="#132D41" text-anchor="middle" font-weight="700">或</text>
+<path d="M636 194 L655 194" stroke="#006960" stroke-width="2.4" fill="none"/>
+<path d="M653 189 L663 194 L653 199Z" stroke="#006960" stroke-width="1" fill="#006960"/>
+<path d="M672.0 192.0 L666.0 192.0" stroke="#CC8308" stroke-width="2.3" fill="none"/>
+<path d="M677.857864376269 177.85786437626905 L673.6152236891497 173.61522368914976" stroke="#CC8308" stroke-width="2.3" fill="none"/>
+<path d="M692.0 172.0 L692.0 166.0" stroke="#CC8308" stroke-width="2.3" fill="none"/>
+<path d="M706.142135623731 177.85786437626905 L710.3847763108503 173.61522368914976" stroke="#CC8308" stroke-width="2.3" fill="none"/>
+<path d="M712.0 192.0 L718.0 192.0" stroke="#CC8308" stroke-width="2.3" fill="none"/>
+<path d="M685 208 v-4 a15 15 0 1 1 14 0 v4Z" stroke="#955907" stroke-width="2" fill="#FFDF74"/>
+<path d="M687 189 l5 6 l5 -6 M692 195 v12" stroke="#955907" stroke-width="1.8" fill="none"/>
+<path d="M686 212 L698 212" stroke="#955907" stroke-width="2.4" fill="none"/>
+<path d="M688 216 L696 216" stroke="#955907" stroke-width="2.4" fill="none"/>
+<text x="744" y="202" font-size="21px" fill="#9E321B" text-anchor="middle" font-weight="700">H=1</text>
+<rect x="793" y="58" width="385" height="178" rx="6" fill="#F7FAFC" stroke="#809BAC" stroke-width="1.5"/>
+<rect x="793" y="58" width="385" height="36" rx="5" fill="#E2EDF5" stroke="none" stroke-width="1.5"/>
+<text x="817" y="83" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">P</text>
+<text x="863" y="83" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">C</text>
+<text x="940" y="83" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">S=P∧C</text>
+<text x="1048" y="83" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">H=P∨C</text>
+<text x="1140" y="83" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">¬S</text>
+<path d="M794 94 L1177 94" stroke="#9DB1BD" stroke-width="1" fill="none"/>
+<text x="817" y="119" font-size="22px" fill="#415F72" text-anchor="middle" font-weight="700">0</text>
+<text x="863" y="119" font-size="22px" fill="#415F72" text-anchor="middle" font-weight="700">0</text>
+<text x="940" y="119" font-size="22px" fill="#415F72" text-anchor="middle" font-weight="700">0</text>
+<text x="1048" y="119" font-size="22px" fill="#415F72" text-anchor="middle" font-weight="700">0</text>
+<text x="1140" y="119" font-size="22px" fill="#006960" text-anchor="middle" font-weight="700">1</text>
+<path d="M794 129 L1177 129" stroke="#9DB1BD" stroke-width="1" fill="none"/>
+<text x="817" y="154" font-size="22px" fill="#415F72" text-anchor="middle" font-weight="700">0</text>
+<text x="863" y="154" font-size="22px" fill="#006960" text-anchor="middle" font-weight="700">1</text>
+<text x="940" y="154" font-size="22px" fill="#415F72" text-anchor="middle" font-weight="700">0</text>
+<text x="1048" y="154" font-size="22px" fill="#006960" text-anchor="middle" font-weight="700">1</text>
+<text x="1140" y="154" font-size="22px" fill="#006960" text-anchor="middle" font-weight="700">1</text>
+<rect x="794" y="165" width="383" height="35" rx="0" fill="#DDF5EB" stroke="none" stroke-width="1.5"/>
+<path d="M794 164 L1177 164" stroke="#9DB1BD" stroke-width="1" fill="none"/>
+<text x="817" y="189" font-size="22px" fill="#006960" text-anchor="middle" font-weight="700">1</text>
+<text x="863" y="189" font-size="22px" fill="#415F72" text-anchor="middle" font-weight="700">0</text>
+<text x="940" y="189" font-size="22px" fill="#415F72" text-anchor="middle" font-weight="700">0</text>
+<text x="1048" y="189" font-size="22px" fill="#006960" text-anchor="middle" font-weight="700">1</text>
+<text x="1140" y="189" font-size="22px" fill="#006960" text-anchor="middle" font-weight="700">1</text>
+<path d="M794 199 L1177 199" stroke="#9DB1BD" stroke-width="1" fill="none"/>
+<text x="817" y="224" font-size="22px" fill="#006960" text-anchor="middle" font-weight="700">1</text>
+<text x="863" y="224" font-size="22px" fill="#006960" text-anchor="middle" font-weight="700">1</text>
+<text x="940" y="224" font-size="22px" fill="#006960" text-anchor="middle" font-weight="700">1</text>
+<text x="1048" y="224" font-size="22px" fill="#006960" text-anchor="middle" font-weight="700">1</text>
+<text x="1140" y="224" font-size="22px" fill="#415F72" text-anchor="middle" font-weight="700">0</text>
+<path d="M840 59 L840 235" stroke="#A5BAC7" stroke-width="1" fill="none"/>
+<path d="M886 59 L886 235" stroke="#A5BAC7" stroke-width="1" fill="none"/>
+<path d="M995 59 L995 235" stroke="#A5BAC7" stroke-width="1" fill="none"/>
+<path d="M1102 59 L1102 235" stroke="#A5BAC7" stroke-width="1" fill="none"/>
+<text x="601" y="272" font-size="20px" fill="#132D41" text-anchor="middle" font-weight="700">成功灯 S 灭，高亮灯 H 亮</text>
+<text x="985" y="272" font-size="20px" fill="#365267" text-anchor="middle" font-weight="400">¬S 表示未成功，少过一关就为真</text>
+<rect x="3" y="308" width="390" height="354" rx="10" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<path d="M3 345 v-27 q0 -10 10 -10 h370 q10 0 10 10 v27Z" stroke="none" stroke-width="0" fill="#FFCDBA"/>
+<rect x="3" y="308" width="390" height="354" rx="10" fill="none" stroke="#132D41" stroke-width="2"/>
+<path d="M3 345 L393 345" stroke="#132D41" stroke-width="1.5" fill="none"/>
+<text x="17" y="334" font-size="22px" fill="#132D41" text-anchor="start" font-weight="700">(c) 条件命题   哪种记录能推翻它？</text>
+<rect x="22" y="362" width="121" height="39" rx="5" fill="#EAF1FA" stroke="#365267" stroke-width="1.5"/>
+<rect x="240" y="362" width="133" height="39" rx="5" fill="#DDF5EB" stroke="#006960" stroke-width="1.5"/>
+<text x="82" y="389" font-size="22px" fill="#132D41" text-anchor="middle" font-weight="700">D 得分</text>
+<text x="306" y="389" font-size="22px" fill="#006960" text-anchor="middle" font-weight="700">P 在青区</text>
+<path d="M151 383 L225 383" stroke="#132D41" stroke-width="2.5" fill="none"/>
+<path d="M223 378 L233 383 L223 388Z" stroke="#132D41" stroke-width="1" fill="#132D41"/>
+<text x="191" y="374" font-size="19px" fill="#132D41" text-anchor="middle" font-weight="400">必定</text>
+<text x="61" y="437" font-size="22px" fill="#132D41" text-anchor="middle" font-weight="700">D ⇒ P</text>
+<text x="171" y="437" font-size="21px" fill="#365267" text-anchor="middle" font-weight="700">P = 1</text>
+<text x="307" y="437" font-size="21px" fill="#365267" text-anchor="middle" font-weight="700">P = 0</text>
+<text x="60" y="479" font-size="21px" fill="#365267" text-anchor="middle" font-weight="700">D = 1</text>
+<rect x="107" y="449" width="128" height="46" rx="5" fill="#F1F7F7" stroke="#ADCAC8" stroke-width="1.1"/>
+<path d="M117 472 l5 5 l10 -12" stroke="#006960" stroke-width="3" fill="none"/>
+<text x="181" y="479" font-size="20px" fill="#006960" text-anchor="middle" font-weight="700">真</text>
+<rect x="243" y="449" width="128" height="46" rx="5" fill="#FFE9DE" stroke="#9E321B" stroke-width="2"/>
+<path d="M254 466 l12 12 M254 478 l12 -12" stroke="#9E321B" stroke-width="3" fill="none"/>
+<text x="317" y="479" font-size="20px" fill="#9E321B" text-anchor="middle" font-weight="700">唯一反例</text>
+<text x="60" y="531" font-size="21px" fill="#365267" text-anchor="middle" font-weight="700">D = 0</text>
+<rect x="107" y="501" width="128" height="46" rx="5" fill="#DDF5EB" stroke="#006960" stroke-width="2"/>
+<path d="M117 524 l5 5 l10 -12" stroke="#006960" stroke-width="3" fill="none"/>
+<text x="181" y="531" font-size="20px" fill="#006960" text-anchor="middle" font-weight="700">第17行</text>
+<rect x="243" y="501" width="128" height="46" rx="5" fill="#F1F7F7" stroke="#ADCAC8" stroke-width="1.1"/>
+<path d="M253 524 l5 5 l10 -12" stroke="#006960" stroke-width="3" fill="none"/>
+<text x="317" y="531" font-size="20px" fill="#006960" text-anchor="middle" font-weight="700">真</text>
+<path d="M20 562 L376 562" stroke="#B8C9D4" stroke-width="1.4" fill="none"/>
+<text x="198" y="592" font-size="21px" fill="#9E321B" text-anchor="middle" font-weight="700">得分却在青区外，才是反例。</text>
+<text x="198" y="630" font-size="20px" fill="#365267" text-anchor="middle" font-weight="400">第 17 行没得分，符合这句承诺。</text>
+<rect x="407" y="308" width="790" height="354" rx="10" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<path d="M407 345 v-27 q0 -10 10 -10 h770 q10 0 10 10 v27Z" stroke="none" stroke-width="0" fill="#DCD3FA"/>
+<rect x="407" y="308" width="790" height="354" rx="10" fill="none" stroke="#132D41" stroke-width="2"/>
+<path d="M407 345 L1197 345" stroke="#132D41" stroke-width="1.5" fill="none"/>
+<text x="421" y="334" font-size="22px" fill="#132D41" text-anchor="start" font-weight="700">(d) 充要条件   总分对得上，逐行也对吗？</text>
+<text x="1182" y="333" font-size="19px" fill="#365267" text-anchor="end" font-weight="400">操作成功 S 与实际得分 D</text>
+<rect x="424" y="363" width="432" height="208" rx="5" fill="#FFFFFF" stroke="#365267" stroke-width="1.5"/>
+<rect x="425" y="364" width="430" height="39" rx="4" fill="#EDE9FB" stroke="none" stroke-width="1.5"/>
+<text x="458" y="390" font-size="19px" fill="#132D41" text-anchor="middle" font-weight="700">次序</text>
+<text x="515" y="390" font-size="19px" fill="#132D41" text-anchor="middle" font-weight="700">P</text>
+<text x="564" y="390" font-size="19px" fill="#132D41" text-anchor="middle" font-weight="700">C</text>
+<text x="627" y="390" font-size="19px" fill="#132D41" text-anchor="middle" font-weight="700">应得 S</text>
+<text x="708" y="390" font-size="19px" fill="#132D41" text-anchor="middle" font-weight="700">实得 D</text>
+<text x="796" y="390" font-size="19px" fill="#132D41" text-anchor="middle" font-weight="700">检查</text>
+<rect x="425" y="404" width="430" height="40" rx="2" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<path d="M425 403 L855 403" stroke="#ADC1CE" stroke-width="1" fill="none"/>
+<text x="458" y="431" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">1</text>
+<rect x="500" y="410" width="30" height="28" rx="5" fill="#006960" stroke="none" stroke-width="1.5"/>
+<text x="515" y="431" font-size="21px" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<rect x="549" y="410" width="30" height="28" rx="5" fill="#006960" stroke="none" stroke-width="1.5"/>
+<text x="564" y="431" font-size="21px" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<path d="M616.00 413.00 L619.00 419.87 L626.46 420.60 L620.85 425.58 L622.47 432.90 L616.00 429.10 L609.53 432.90 L611.15 425.58 L605.54 420.60 L613.00 419.87Z" stroke="#985C0C" stroke-width="1.6" fill="#FFD364"/>
+<text x="639" y="431" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">1</text>
+<path d="M697.00 413.00 L700.00 419.87 L707.46 420.60 L701.85 425.58 L703.47 432.90 L697.00 429.10 L690.53 432.90 L692.15 425.58 L686.54 420.60 L694.00 419.87Z" stroke="#985C0C" stroke-width="1.6" fill="#FFD364"/>
+<text x="720" y="431" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">1</text>
+<text x="796" y="431" font-size="20px" fill="#006960" text-anchor="middle" font-weight="700">相符</text>
+<rect x="425" y="446" width="430" height="40" rx="2" fill="#F4F8FA" stroke="none" stroke-width="1.5"/>
+<path d="M425 445 L855 445" stroke="#ADC1CE" stroke-width="1" fill="none"/>
+<text x="458" y="473" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">2</text>
+<rect x="500" y="452" width="30" height="28" rx="5" fill="#006960" stroke="none" stroke-width="1.5"/>
+<text x="515" y="473" font-size="21px" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<rect x="549" y="452" width="30" height="28" rx="5" fill="#EAF0F5" stroke="none" stroke-width="1.5"/>
+<text x="564" y="473" font-size="21px" fill="#415F72" text-anchor="middle" font-weight="700">0</text>
+<path d="M616.00 455.00 L619.00 461.87 L626.46 462.60 L620.85 467.58 L622.47 474.90 L616.00 471.10 L609.53 474.90 L611.15 467.58 L605.54 462.60 L613.00 461.87Z" stroke="#8BA0AE" stroke-width="1.6" fill="#FFFFFF"/>
+<text x="639" y="473" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">0</text>
+<path d="M697.00 455.00 L700.00 461.87 L707.46 462.60 L701.85 467.58 L703.47 474.90 L697.00 471.10 L690.53 474.90 L692.15 467.58 L686.54 462.60 L694.00 461.87Z" stroke="#8BA0AE" stroke-width="1.6" fill="#FFFFFF"/>
+<text x="720" y="473" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">0</text>
+<text x="796" y="473" font-size="20px" fill="#006960" text-anchor="middle" font-weight="700">相符</text>
+<rect x="425" y="488" width="430" height="40" rx="2" fill="#FFE9DE" stroke="none" stroke-width="1.5"/>
+<path d="M425 487 L855 487" stroke="#ADC1CE" stroke-width="1" fill="none"/>
+<text x="458" y="515" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">3</text>
+<rect x="500" y="494" width="30" height="28" rx="5" fill="#EAF0F5" stroke="none" stroke-width="1.5"/>
+<text x="515" y="515" font-size="21px" fill="#415F72" text-anchor="middle" font-weight="700">0</text>
+<rect x="549" y="494" width="30" height="28" rx="5" fill="#006960" stroke="none" stroke-width="1.5"/>
+<text x="564" y="515" font-size="21px" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<path d="M616.00 497.00 L619.00 503.87 L626.46 504.60 L620.85 509.58 L622.47 516.90 L616.00 513.10 L609.53 516.90 L611.15 509.58 L605.54 504.60 L613.00 503.87Z" stroke="#8BA0AE" stroke-width="1.6" fill="#FFFFFF"/>
+<text x="639" y="515" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">0</text>
+<path d="M697.00 497.00 L700.00 503.87 L707.46 504.60 L701.85 509.58 L703.47 516.90 L697.00 513.10 L690.53 516.90 L692.15 509.58 L686.54 504.60 L694.00 503.87Z" stroke="#985C0C" stroke-width="1.6" fill="#FFD364"/>
+<text x="720" y="515" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">1</text>
+<text x="796" y="515" font-size="20px" fill="#9E321B" text-anchor="middle" font-weight="700">多发</text>
+<rect x="425" y="530" width="430" height="40" rx="2" fill="#F0E9FF" stroke="none" stroke-width="1.5"/>
+<path d="M425 529 L855 529" stroke="#ADC1CE" stroke-width="1" fill="none"/>
+<text x="458" y="557" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">4</text>
+<rect x="500" y="536" width="30" height="28" rx="5" fill="#006960" stroke="none" stroke-width="1.5"/>
+<text x="515" y="557" font-size="21px" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<rect x="549" y="536" width="30" height="28" rx="5" fill="#006960" stroke="none" stroke-width="1.5"/>
+<text x="564" y="557" font-size="21px" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<path d="M616.00 539.00 L619.00 545.87 L626.46 546.60 L620.85 551.58 L622.47 558.90 L616.00 555.10 L609.53 558.90 L611.15 551.58 L605.54 546.60 L613.00 545.87Z" stroke="#985C0C" stroke-width="1.6" fill="#FFD364"/>
+<text x="639" y="557" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">1</text>
+<path d="M697.00 539.00 L700.00 545.87 L707.46 546.60 L701.85 551.58 L703.47 558.90 L697.00 555.10 L690.53 558.90 L692.15 551.58 L686.54 546.60 L694.00 545.87Z" stroke="#8BA0AE" stroke-width="1.6" fill="#FFFFFF"/>
+<text x="720" y="557" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="700">0</text>
+<text x="796" y="557" font-size="20px" fill="#5C4293" text-anchor="middle" font-weight="700">漏发</text>
+<path d="M490 365 L490 568" stroke="#B6C7D0" stroke-width="1" fill="none"/>
+<path d="M539 365 L539 568" stroke="#B6C7D0" stroke-width="1" fill="none"/>
+<path d="M587 365 L587 568" stroke="#B6C7D0" stroke-width="1" fill="none"/>
+<path d="M668 365 L668 568" stroke="#B6C7D0" stroke-width="1" fill="none"/>
+<path d="M749 365 L749 568" stroke="#B6C7D0" stroke-width="1" fill="none"/>
+<rect x="876" y="363" width="304" height="99" rx="7" fill="#FFE9DE" stroke="#9E321B" stroke-width="1.4"/>
+<text x="940" y="397" font-size="21px" fill="#9E321B" text-anchor="middle" font-weight="700">必要条件</text>
+<circle cx="1025" cy="390" r="18" fill="#FFFFFF" stroke="#9E321B" stroke-width="1.6"/>
+<text x="1025" y="397" font-size="22px" fill="#9E321B" text-anchor="middle" font-weight="700">D</text>
+<circle cx="1146" cy="390" r="18" fill="#FFFFFF" stroke="#9E321B" stroke-width="1.6"/>
+<text x="1146" y="397" font-size="22px" fill="#9E321B" text-anchor="middle" font-weight="700">S</text>
+<path d="M1050 390 L1113 390" stroke="#9E321B" stroke-width="2.6" fill="none"/>
+<path d="M1111 385 L1121 390 L1111 395Z" stroke="#9E321B" stroke-width="1" fill="#9E321B"/>
+<text x="1028" y="441" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="400">第 3 次得分，却没成功</text>
+<rect x="876" y="472" width="304" height="99" rx="7" fill="#F0E9FF" stroke="#5C4293" stroke-width="1.4"/>
+<text x="940" y="506" font-size="21px" fill="#5C4293" text-anchor="middle" font-weight="700">充分条件</text>
+<circle cx="1025" cy="499" r="18" fill="#FFFFFF" stroke="#5C4293" stroke-width="1.6"/>
+<text x="1025" y="506" font-size="22px" fill="#5C4293" text-anchor="middle" font-weight="700">S</text>
+<circle cx="1146" cy="499" r="18" fill="#FFFFFF" stroke="#5C4293" stroke-width="1.6"/>
+<text x="1146" y="506" font-size="22px" fill="#5C4293" text-anchor="middle" font-weight="700">D</text>
+<path d="M1050 499 L1113 499" stroke="#5C4293" stroke-width="2.6" fill="none"/>
+<path d="M1111 494 L1121 499 L1111 504Z" stroke="#5C4293" stroke-width="1" fill="#5C4293"/>
+<text x="1028" y="550" font-size="21px" fill="#132D41" text-anchor="middle" font-weight="400">第 4 次成功，却没得分</text>
+<rect x="424" y="587" width="756" height="57" rx="7" fill="#EDF3F9" stroke="none" stroke-width="1.5"/>
+<text x="461" y="623" font-size="20px" fill="#365267" text-anchor="middle" font-weight="700">应得</text>
+<text x="620" y="623" font-size="20px" fill="#365267" text-anchor="middle" font-weight="700">实得</text>
+<path d="M499.00 604.00 L502.00 610.87 L509.46 611.60 L503.85 616.58 L505.47 623.90 L499.00 620.10 L492.53 623.90 L494.15 616.58 L488.54 611.60 L496.00 610.87Z" stroke="#985C0C" stroke-width="1.6" fill="#FFD364"/>
+<path d="M530.00 604.00 L533.00 610.87 L540.46 611.60 L534.85 616.58 L536.47 623.90 L530.00 620.10 L523.53 623.90 L525.15 616.58 L519.54 611.60 L527.00 610.87Z" stroke="#985C0C" stroke-width="1.6" fill="#FFD364"/>
+<path d="M657.00 604.00 L660.00 610.87 L667.46 611.60 L661.85 616.58 L663.47 623.90 L657.00 620.10 L650.53 623.90 L652.15 616.58 L646.54 611.60 L654.00 610.87Z" stroke="#985C0C" stroke-width="1.6" fill="#FFD364"/>
+<path d="M688.00 604.00 L691.00 610.87 L698.46 611.60 L692.85 616.58 L694.47 623.90 L688.00 620.10 L681.53 623.90 L683.15 616.58 L677.54 611.60 L685.00 610.87Z" stroke="#985C0C" stroke-width="1.6" fill="#FFD364"/>
+<text x="575" y="624" font-size="25px" fill="#365267" text-anchor="middle" font-weight="700">=</text>
+<path d="M723 596 L723 635" stroke="#9DB3C2" stroke-width="1.5" fill="none"/>
+<text x="953" y="623" font-size="20px" fill="#132D41" text-anchor="middle" font-weight="700">逐行核对 S ⇔ D，发现一次多发、一次漏发</text>
+</g></svg>

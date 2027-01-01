@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665" role="img"><title>第 3 章 · 集合、交、并、补、两集容斥、多集容斥</title>
+<rect x="5.00" y="5.00" width="588.00" height="319.00" fill="#CEE7F8" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(a)  3.1  集合</text>
+<path d="M5 57 L593 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">L 的 5 个局号</text>
+<rect x="34.17" y="155.00" width="39.23" height="63.00" fill="#EDF3F6" stroke="#CFDCE1" stroke-width="1.65" rx="5"/>
+<text x="53.79" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">0</text>
+<text x="53.79" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">1</text>
+<rect x="78.76" y="155.00" width="39.23" height="63.00" fill="#276393" stroke="#276393" stroke-width="1.65" rx="5"/>
+<text x="98.38" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="98.38" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">2</text>
+<rect x="123.34" y="155.00" width="39.23" height="63.00" fill="#EDF3F6" stroke="#CFDCE1" stroke-width="1.65" rx="5"/>
+<text x="142.96" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">0</text>
+<text x="142.96" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">3</text>
+<rect x="167.92" y="155.00" width="39.23" height="63.00" fill="#276393" stroke="#276393" stroke-width="1.65" rx="5"/>
+<text x="187.54" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="187.54" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">4</text>
+<rect x="212.51" y="155.00" width="39.23" height="63.00" fill="#EDF3F6" stroke="#CFDCE1" stroke-width="1.65" rx="5"/>
+<text x="232.12" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">0</text>
+<text x="232.12" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">5</text>
+<rect x="257.09" y="155.00" width="39.23" height="63.00" fill="#EDF3F6" stroke="#CFDCE1" stroke-width="1.65" rx="5"/>
+<text x="276.71" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">0</text>
+<text x="276.71" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">6</text>
+<rect x="301.67" y="155.00" width="39.23" height="63.00" fill="#276393" stroke="#276393" stroke-width="1.65" rx="5"/>
+<text x="321.29" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="321.29" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">7</text>
+<rect x="346.26" y="155.00" width="39.23" height="63.00" fill="#EDF3F6" stroke="#CFDCE1" stroke-width="1.65" rx="5"/>
+<text x="365.88" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">0</text>
+<text x="365.88" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">8</text>
+<rect x="390.84" y="155.00" width="39.23" height="63.00" fill="#EDF3F6" stroke="#CFDCE1" stroke-width="1.65" rx="5"/>
+<text x="410.46" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">0</text>
+<text x="410.46" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">9</text>
+<rect x="435.42" y="155.00" width="39.23" height="63.00" fill="#276393" stroke="#276393" stroke-width="1.65" rx="5"/>
+<text x="455.04" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="455.04" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">10</text>
+<rect x="480.01" y="155.00" width="39.23" height="63.00" fill="#EDF3F6" stroke="#CFDCE1" stroke-width="1.65" rx="5"/>
+<text x="499.62" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">0</text>
+<text x="499.62" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">11</text>
+<rect x="524.59" y="155.00" width="39.23" height="63.00" fill="#276393" stroke="#276393" stroke-width="1.65" rx="5"/>
+<text x="544.21" y="197.00" font-size="33" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="544.21" y="248.00" font-size="19" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">12</text>
+<rect x="14.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#276393" text-anchor="middle">从左往右读，第一格是局号 1</text>
+<rect x="607.00" y="5.00" width="588.00" height="319.00" fill="#FFE4A3" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="57.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="41.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(b)  3.2  交、并、补</text>
+<path d="M607 57 L1195 57" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="98.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">只在 L、共同、只在 M</text>
+<ellipse cx="823" cy="187" rx="146" ry="69" stroke="#BB5725" fill="#FFE4A3" fill-opacity="0.55" stroke-width="2.5"/>
+<ellipse cx="979" cy="187" rx="146" ry="69" stroke="#BB5725" fill="#FFE4A3" fill-opacity="0.55" stroke-width="2.5"/>
+<text x="764.00" y="198.00" font-size="34" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">2</text>
+<text x="901.00" y="198.00" font-size="34" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">3</text>
+<text x="1038.00" y="198.00" font-size="34" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">3</text>
+<rect x="616.00" y="268.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="300.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#BB5725" text-anchor="middle">交集是中间 3 个，并集有 8 个</text>
+<rect x="5.00" y="339.00" width="588.00" height="319.00" fill="#C1E9DD" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="6.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="22.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(c)  3.3  两集容斥</text>
+<path d="M5 391 L593 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="299.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">同一局只看一次</text>
+<rect x="32.50" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="111.67" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">5 + 6</text>
+<rect x="219.83" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="299.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">减去重复 3</text>
+<path d="M192.83333333333331 519 L206.83333333333331 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M217.83333333333331 519L206.83333333333331 525.0L206.83333333333331 513.0Z" fill="#007465"/>
+<rect x="407.17" y="490.00" width="158.33" height="58.00" fill="#C1E9DD" stroke="#007465" stroke-width="2" rx="7"/>
+<text x="486.33" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">得到 8</text>
+<path d="M380.1666666666667 519 L394.1666666666667 519.0" fill="none" stroke="#007465" stroke-width="2.2"/>
+<path d="M405.1666666666667 519L394.1666666666667 525.0L394.1666666666667 513.0Z" fill="#007465"/>
+<rect x="14.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="299.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#007465" text-anchor="middle">十二局里还剩四局不在两表</text>
+<rect x="607.00" y="339.00" width="588.00" height="319.00" fill="#E1DAFA" stroke="#162F45" stroke-width="2.4" rx="10"/>
+<rect x="608.50" y="391.00" width="585.00" height="265.00" fill="#FFFFFF" stroke="none" stroke-width="1.65" rx="8"/>
+<text x="624.00" y="375.00" font-size="28" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="start">(d)  3.4  多集容斥</text>
+<path d="M607 391 L1195 391" fill="none" stroke="#162F45" stroke-width="1.8"/>
+<text x="901.00" y="432.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#355363" text-anchor="middle">三张清单共有的两条</text>
+<rect x="634.50" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="713.67" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">17 条标签</text>
+<rect x="821.83" y="490.00" width="158.33" height="58.00" fill="#FFFFFF" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="901.00" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">扣 9 补 2</text>
+<path d="M794.8333333333333 519 L808.8333333333334 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M819.8333333333334 519L808.8333333333334 525.0L808.8333333333334 513.0Z" fill="#634FA1"/>
+<rect x="1009.17" y="490.00" width="158.33" height="58.00" fill="#E1DAFA" stroke="#634FA1" stroke-width="2" rx="7"/>
+<text x="1088.33" y="527.00" font-size="24" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#162F45" text-anchor="middle">10 个编号</text>
+<path d="M982.1666666666667 519 L996.1666666666669 519.0" fill="none" stroke="#634FA1" stroke-width="2.2"/>
+<path d="M1007.1666666666669 519L996.1666666666669 525.0L996.1666666666669 513.0Z" fill="#634FA1"/>
+<rect x="616.00" y="602.00" width="570.00" height="47.00" fill="#F1F5F8" stroke="none" stroke-width="1.65" rx="5"/>
+<text x="901.00" y="634.00" font-size="23" font-family="SimHei,Noto Sans CJK SC,sans-serif" fill="#634FA1" text-anchor="middle">先加三次再扣三次，还差一次</text>
+</svg>
