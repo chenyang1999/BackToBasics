@@ -1,0 +1,4 @@
+interface:
+  display_name: "教学绘图"
+  short_description: "把章节关系和关键计算画成可核对的 SVG 与 Mermaid 图"
+  default_prompt: "请使用 $textbook-illustrator 处理当前专题，并说明完成情况。"

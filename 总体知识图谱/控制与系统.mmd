@@ -1,0 +1,177 @@
+%% 回归基本功 · 控制与系统
+%% 通读本编号可直接拼接到 https://chenyang1999.github.io/BackToBasics/# 后。
+%% 实验与短课用实线归入原理。虚线指向应用方向。
+flowchart TB
+    math["数学与逻辑"] --> foundation["工程基础"]
+    science["物理化学"] --> foundation["工程基础"]
+    cs["计算机科学"] --> foundation["工程基础"]
+    foundation --> electronics["电子与信息"]
+    electronics --> chip["芯片与通信"]
+    chip --> systems["跨学科系统设计"]
+    foundation --> materials["机械与材料"]
+    materials --> design["工业设计与制造"]
+    design --> systems["跨学科系统设计"]
+    foundation --> control["控制与系统"]
+    control --> robots["机器人与自动化"]
+    robots --> systems["跨学科系统设计"]
+    foundation --> computing["计算与智能"]
+    computing --> game["AI与游戏引擎"]
+    game --> systems["跨学科系统设计"]
+    systems --> research["科学发现与技术创新"]
+    control --> auto["自动化"]
+    control --> robot["机器人"]
+    auto -.-> robots
+    robot -.-> robots
+    auto --> sampling["采样与滤波"]
+    sampling --- sampling_chap["短课 B05-7 · B06-1"]
+    sampling_chap --- sampling_lab["实验 B06-2 · U08-7"]
+    sampling --> feedback["负反馈与稳定性"]
+    feedback --- feedback_chap["短课 B06-5 · U03-3"]
+    feedback_chap --- feedback_lab["实验 B06-6 · U03-7"]
+    feedback --> discrete["连续模型的离散化"]
+    discrete --- discrete_chap["短课 U03-4 · U49-2"]
+    discrete_chap --- discrete_lab["实验 B04-8 · U01-7"]
+    discrete --> estimate["状态与估计"]
+    estimate --- estimate_chap["短课 U03-1 · U03-2 · U26-2"]
+    estimate_chap --- estimate_lab["实验 U46-5"]
+    estimate --> motor["电机与执行器"]
+    motor --- motor_chap["短课 U45-1 · U45-2 · U41-3"]
+    motor_chap --- motor_lab["实验 U45-5"]
+    motor --> mpc["滚动规划与控制"]
+    mpc --- mpc_chap["短课 U03-5 · U03-6 · B08-7"]
+    mpc_chap --- mpc_lab["实验 U03-7"]
+    robot --> coordinates["坐标与运动学"]
+    coordinates --- coordinates_chap["短课 B01-3 · U34-3 · U08-6"]
+    coordinates_chap --- coordinates_lab["实验 B01-4"]
+    coordinates --> drive["轮式底盘与传动"]
+    drive --- drive_chap["短课 U41-1 · U41-3 · B03-5"]
+    drive_chap --- drive_lab["实验 U41-5"]
+    drive --> vision["双目视觉与测距"]
+    vision --- vision_chap["短课 U08-3 · U08-4 · U47-1"]
+    vision_chap --- vision_lab["实验 U38-5"]
+    vision --> imu["惯性测量与定位"]
+    imu --- imu_chap["短课 U46-1 · U21-4 · U03-2"]
+    imu_chap --- imu_lab["实验 U46-5"]
+    imu --> simulation["仿真与碰撞"]
+    simulation --- simulation_chap["短课 U34-1 · U34-2 · U49-1"]
+    simulation_chap --- simulation_lab["实验 U34-5"]
+    simulation --> embodied["感知、预测与行动"]
+    embodied --- embodied_chap["短课 U08-6 · U07-6 · U03-6"]
+    embodied_chap --- embodied_lab["实验 U03-7"]
+    classDef stem fill:#14283d,stroke:#6688a5,color:#e2ecf7,stroke-width:1px
+    classDef focus fill:#10312f,stroke:#69d7c3,color:#bcf3e8,stroke-width:1px
+    classDef learn fill:#13202e,stroke:#5a708a,color:#e2ecf7,stroke-width:1px
+    classDef lab fill:#2a2424,stroke:#c48b6c,color:#ffd2b9,stroke-width:1px
+    class math,science,cs,foundation,electronics,materials,computing,chip,design,game,systems stem
+    class control,robots,auto,robot focus
+    class sampling,feedback,discrete,estimate,motor,mpc,coordinates,drive,vision,imu,simulation,embodied,sampling_chap,feedback_chap,discrete_chap,estimate_chap,motor_chap,mpc_chap,coordinates_chap,drive_chap,vision_chap,imu_chap,simulation_chap,embodied_chap learn
+    class research,sampling_lab,feedback_lab,discrete_lab,estimate_lab,motor_lab,mpc_lab,coordinates_lab,drive_lab,vision_lab,imu_lab,simulation_lab,embodied_lab lab
+
+%% 各方向的原理与课程。相同编号复用同一份通读课。
+%% 数学与逻辑　向量 · 证明 · 概率　U01-1 U55-1 B02-3 B02-4
+%% 物理化学　力学 · 能量 · 材料　B03-1 B04-1 B04-5 B04-6
+%% 计算机科学　程序 · 存储 · 并发　B07-3 B07-5 U02-3 B07-8
+%% 工程基础　测量 · 建模 · 验证　U21-1 U21-4 B01-5 U21-7
+%% 电子与信息　采样 · 信号 · 电路　B05-3 B05-7 B06-1 B05-8
+%% 机械与材料　传动 · 结构 · 热学　B03-5 B03-7 U25-1 B03-6
+%% 计算与智能　学习 · 推理 · 决策　B08-3 U04-3 U05-2 U05-7
+%% 芯片与通信　时序 · 带宽 · 传输　U10-2 U10-3 U22-2 U22-7
+%% 工业设计与制造　人因 · 公差 · 质量　U36-1 U36-2 U24-3 U24-7
+%% AI与游戏引擎　模拟 · 图形 · 决策　U34-1 U34-2 U08-6 U34-5
+%% 跨学科系统设计　需求 · 接口 · 验收　B12-3 U50-1 U29-3 B12-4
+%% 科学发现与技术创新　假设 · 对照 · 复现　U56-1 U01-5 U50-4 B02-8
+%% 采样与滤波　采样间隔 · 卷积 · 滞后　B05-7 B06-1 B06-2 U08-7
+%% 负反馈与稳定性　误差 · 增益 · 迟延　B06-5 U03-3 B06-6 U03-7
+%% 连续模型的离散化　时间常数 · 步长 · 数值误差　U03-4 U49-2 B04-8 U01-7
+%% 状态与估计　可观测性 · 卡尔曼滤波　U03-1 U03-2 U26-2 U46-5
+%% 电机与执行器　反电动势 · 功率 · 限幅　U45-1 U45-2 U41-3 U45-5
+%% 滚动规划与控制　可控制性 · 约束 · MPC　U03-5 U03-6 B08-7 U03-7
+%% 坐标与运动学　坐标变换 · 关节 · 可达性　B01-3 U34-3 U08-6 B01-4
+%% 轮式底盘与传动　转向 · 轮径 · 里程　U41-1 U41-3 B03-5 U41-5
+%% 双目视觉与测距　焦距 · 基线 · 视差　U08-3 U08-4 U47-1 U38-5
+%% 惯性测量与定位　零偏 · 积分 · 观测校正　U46-1 U21-4 U03-2 U46-5
+%% 仿真与碰撞　固定步长 · 检测 · 计算预算　U34-1 U34-2 U49-1 U34-5
+%% 感知、预测与行动　世界模型 · 决策 · 闭环　U08-6 U07-6 U03-6 U03-7
+
+%% 课名与原文深链
+%% B01-3　把小地图贴到旋转的屏幕上　https://chenyang1999.github.io/BackToBasics/#b01-3
+%% B01-4　推着摇杆转半圈　https://chenyang1999.github.io/BackToBasics/#b01-4
+%% B01-5　用直线追一条弯曲的亮度曲线　https://chenyang1999.github.io/BackToBasics/#b01-5
+%% B02-3　连续两次投中要等几轮　https://chenyang1999.github.io/BackToBasics/#b02-3
+%% B02-4　投中两球，连中要多等多久　https://chenyang1999.github.io/BackToBasics/#b02-4
+%% B02-8　一道提示怎样改变总体成绩　https://chenyang1999.github.io/BackToBasics/#b02-8
+%% B03-1　旋钮做大，转起来一定更轻吗　https://chenyang1999.github.io/BackToBasics/#b03-1
+%% B03-5　旋钮反转时，指针为何先不动　https://chenyang1999.github.io/BackToBasics/#b03-5
+%% B03-6　细调一格，指针能跟上吗　https://chenyang1999.github.io/BackToBasics/#b03-6
+%% B03-7　按钮回弹为什么会多响一下　https://chenyang1999.github.io/BackToBasics/#b03-7
+%% B04-1　同样大小的旋钮，材料能直接换吗　https://chenyang1999.github.io/BackToBasics/#b04-1
+%% B04-5　热量从芯片到空气要过几道关　https://chenyang1999.github.io/BackToBasics/#b04-5
+%% B04-6　散热面积翻倍，温升能减半吗　https://chenyang1999.github.io/BackToBasics/#b04-6
+%% B04-8　温度差消失之前会不会翻转　https://chenyang1999.github.io/BackToBasics/#b04-8
+%% B05-3　旋钮拧在中间，电压为何偏低？　https://chenyang1999.github.io/BackToBasics/#b05-3
+%% B05-7　两个方向的读数真的来自同一刻吗？　https://chenyang1999.github.io/BackToBasics/#b05-7
+%% B05-8　测量慢一点，坐标会错开多少　https://chenyang1999.github.io/BackToBasics/#b05-8
+%% B06-1　一颗尖峰怎么变成三小段？　https://chenyang1999.github.io/BackToBasics/#b06-1
+%% B06-2　一次短按会在屏幕上停多久？　https://chenyang1999.github.io/BackToBasics/#b06-2
+%% B06-5　自动回中的指针会来回摆吗？　https://chenyang1999.github.io/BackToBasics/#b06-5
+%% B06-6　两根指针谁先回到中心？　https://chenyang1999.github.io/BackToBasics/#b06-6
+%% B07-3　换个访问次序，缓存突然够用了　https://chenyang1999.github.io/BackToBasics/#b07-3
+%% B07-5　两台设备同时保存，谁的星星丢了？　https://chenyang1999.github.io/BackToBasics/#b07-5
+%% B07-8　并行之后，灯光还值得优化吗？　https://chenyang1999.github.io/BackToBasics/#b07-8
+%% B08-3　模型真的比沿用上一帧更聪明吗？　https://chenyang1999.github.io/BackToBasics/#b08-3
+%% B08-7　立刻拿分，还是先练一次？　https://chenyang1999.github.io/BackToBasics/#b08-7
+%% B12-3　旋钮准到一度，究竟验收哪一项　https://chenyang1999.github.io/BackToBasics/#b12-3
+%% B12-4　读数位数越多，旋钮就越准吗　https://chenyang1999.github.io/BackToBasics/#b12-4
+%% U01-1　投影为何能分离运动和抖动　https://chenyang1999.github.io/BackToBasics/#u01-1
+%% U01-5　一条误差线到底承诺什么　https://chenyang1999.github.io/BackToBasics/#u01-5
+%% U01-7　多走小步，还是中途看一眼　https://chenyang1999.github.io/BackToBasics/#u01-7
+%% U02-3　八个工人为何只快不到三倍　https://chenyang1999.github.io/BackToBasics/#u02-3
+%% U03-1　只记位置，暂停后还能继续吗　https://chenyang1999.github.io/BackToBasics/#u03-1
+%% U03-2　只有位置读数，能不能算出速度　https://chenyang1999.github.io/BackToBasics/#u03-2
+%% U03-3　纠偏太积极为什么会来回摆　https://chenyang1999.github.io/BackToBasics/#u03-3
+%% U03-4　把连续的散热写成一行更新　https://chenyang1999.github.io/BackToBasics/#u03-4
+%% U03-5　两脚油门能否把车停准　https://chenyang1999.github.io/BackToBasics/#u03-5
+%% U03-6　预测两步为何只执行第一步　https://chenyang1999.github.io/BackToBasics/#u03-6
+%% U03-7　晚听一句指令，小车就会越界　https://chenyang1999.github.io/BackToBasics/#u03-7
+%% U04-3　选择性记忆为什么要看输入　https://chenyang1999.github.io/BackToBasics/#u04-3
+%% U05-2　缓存里的位置和轮次别混了　https://chenyang1999.github.io/BackToBasics/#u05-2
+%% U05-7　一次猜几个词最划算　https://chenyang1999.github.io/BackToBasics/#u05-7
+%% U07-6　世界模型为什么越想越偏　https://chenyang1999.github.io/BackToBasics/#u07-6
+%% U08-3　两幅图怎样量出距离　https://chenyang1999.github.io/BackToBasics/#u08-3
+%% U08-4　镜头一动，近处为什么跑得快　https://chenyang1999.github.io/BackToBasics/#u08-4
+%% U08-6　手柄向右推，画面该怎么变　https://chenyang1999.github.io/BackToBasics/#u08-6
+%% U08-7　轮子为什么在视频里倒转　https://chenyang1999.github.io/BackToBasics/#u08-7
+%% U10-2　一拍能否按时送到　https://chenyang1999.github.io/BackToBasics/#u10-2
+%% U10-3　慢一级的模块怎样叫停上游　https://chenyang1999.github.io/BackToBasics/#u10-3
+%% U21-1　十次读数为什么一起偏高？　https://chenyang1999.github.io/BackToBasics/#u21-1
+%% U21-4　从传感器读数倒推真实刻度　https://chenyang1999.github.io/BackToBasics/#u21-4
+%% U21-7　重复测量什么时候收益变小？　https://chenyang1999.github.io/BackToBasics/#u21-7
+%% U22-2　带宽增至十倍，为什么还有延迟？　https://chenyang1999.github.io/BackToBasics/#u22-2
+%% U22-7　传图片还是传特征？　https://chenyang1999.github.io/BackToBasics/#u22-7
+%% U24-3　生产线为什么要单独看波动？　https://chenyang1999.github.io/BackToBasics/#u24-3
+%% U24-7　工件吃掉了多少公差？　https://chenyang1999.github.io/BackToBasics/#u24-7
+%% U25-1　两根杆拉得一样长，材料一样吗？　https://chenyang1999.github.io/BackToBasics/#u25-1
+%% U26-2　观测和预报，为什么不能平分？　https://chenyang1999.github.io/BackToBasics/#u26-2
+%% U29-3　怎样分开界面效果和熟练效果？　https://chenyang1999.github.io/BackToBasics/#u29-3
+%% U34-1　渲染一帧，模拟走几步　https://chenyang1999.github.io/BackToBasics/#u34-1
+%% U34-2　高速小球为什么穿过薄墙　https://chenyang1999.github.io/BackToBasics/#u34-2
+%% U34-3　角色转身，手里的灯去哪儿　https://chenyang1999.github.io/BackToBasics/#u34-3
+%% U34-5　平均帧耗时怎样掩盖一次卡顿　https://chenyang1999.github.io/BackToBasics/#u34-5
+%% U36-1　调音台的旋钮应该隔多远　https://chenyang1999.github.io/BackToBasics/#u36-1
+%% U36-2　每个零件都合格，为何装不进　https://chenyang1999.github.io/BackToBasics/#u36-2
+%% U38-5　双眼视差如何感知前后　https://chenyang1999.github.io/BackToBasics/#u38-5
+%% U41-1　转弯时两个车轮为什么得分开转　https://chenyang1999.github.io/BackToBasics/#u41-1
+%% U41-3　换一对齿轮，车轮得到什么　https://chenyang1999.github.io/BackToBasics/#u41-3
+%% U41-5　车轮半径如何改变里程读数　https://chenyang1999.github.io/BackToBasics/#u41-5
+%% U45-1　电机转快后，电流为什么变小　https://chenyang1999.github.io/BackToBasics/#u45-1
+%% U45-2　占空比一半，功率剩下多少　https://chenyang1999.github.io/BackToBasics/#u45-2
+%% U45-5　转得最快时输出功率也最大吗　https://chenyang1999.github.io/BackToBasics/#u45-5
+%% U46-1　微小偏差怎样积成巨大的位置错误　https://chenyang1999.github.io/BackToBasics/#u46-1
+%% U46-5　多采几次，偏差就会消失吗　https://chenyang1999.github.io/BackToBasics/#u46-5
+%% U47-1　显微图里的一百个像素有多长　https://chenyang1999.github.io/BackToBasics/#u47-1
+%% U49-1　网格再细一倍，答案就可信了吗　https://chenyang1999.github.io/BackToBasics/#u49-1
+%% U49-2　热量扩散仿真为何越算越热　https://chenyang1999.github.io/BackToBasics/#u49-2
+%% U50-1　数字孪生中的幽灵误差　https://chenyang1999.github.io/BackToBasics/#u50-1
+%% U50-4　数字模型能拿校准数据自证吗　https://chenyang1999.github.io/BackToBasics/#u50-4
+%% U55-1　程序里的如果能倒过来读吗　https://chenyang1999.github.io/BackToBasics/#u55-1
+%% U56-1　怎样区分两个都能解释数据的理论　https://chenyang1999.github.io/BackToBasics/#u56-1

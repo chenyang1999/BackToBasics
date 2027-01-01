@@ -1,0 +1,31 @@
+01|NIST · Analysis of paired observations|https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm|逐项对照配对观测的差值、样本标准差和自由度，检查每一行是否来自同一对象。
+01|NIST · Confidence Limits for the Mean|https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm|从均值的双侧置信区间公式读起，说明样本量增加为何会缩小标准误。
+02|LLVM · Auto-Vectorization in LLVM|https://llvm.org/docs/Vectorizers.html|看循环向量化中的运行时指针检查与归约，比较剩余元素处理和浮点重排限制。
+03|MIT · Underactuated Robotics 第三章|https://underactuated.mit.edu/acrobot.html|查找可控性矩阵，核对输入矩阵及其左乘状态矩阵后得到的列怎样张成可达方向。
+03|MIT · Trajectory Optimization|https://underactuated.mit.edu/trajopt.html|沿着轨迹优化与滚动时域控制的讨论，区分规划整段轨迹和只执行第一步。
+04|RoFormer · 旋转位置编码|https://arxiv.org/abs/2104.09864|从二维旋转推导读起，检查相对位置如何进入点积，以及多频率如何组合。
+04|Root Mean Square Layer Normalization|https://arxiv.org/abs/1910.07467|检查均方根归一化和减均值的区别，分开讨论整体缩放与可学习的逐坐标系数。
+04|GLU Variants Improve Transformer|https://arxiv.org/abs/2002.05202|比较各种门控前馈层的定义，核对两次输入投影以及隐藏宽度的参数预算。
+04|Mamba · Selective State Spaces|https://arxiv.org/abs/2312.00752|读选择机制与离散化部分，看看真实架构中哪些参数依赖输入，哪些保留共享结构。
+05|Fast Inference from Transformers via Speculative Decoding|https://arxiv.org/abs/2211.17192|对照算法一核查接受概率、拒绝后的补偿分布与全部接受后的额外输出。
+05|LoopSpec · 循环模型的流水式自投机|https://arxiv.org/html/2609.17184v1|读实现中的键值缓存管理和附录 H，区分分支共享前缀、按轮缓存与拒绝后的回收。
+05|LoopCache · 长上下文自投机|https://arxiv.org/html/2611.24301v1|读第 4.2 和 4.3 节，检查轮次调度减少哪些读取，以及浅层缓存为何需要例外处理。
+05|LayerSkip · Early Exit and Self-Speculative Decoding|https://arxiv.org/abs/2404.16710|对比普通分层网络中的浅层起草与完整验证，辨认可以共享的中间激活和训练条件。
+06|ONNX · QuantizeLinear|https://onnx.ai/onnx/operators/onnx__QuantizeLinear.html|核对所用算子版本的零点、尺度形状、饱和边界及恰好半格时的取整规则。
+06|SmoothQuant · 训练后量化|https://arxiv.org/abs/2211.10438|跟踪等价缩放从激活到权重的转移，再检查哪些结论在量化舍入之后仍然成立。
+07|DeltaNet · Parallelizing Linear Transformers with the Delta Rule|https://arxiv.org/html/2406.06484v1|先看记忆矩阵的递推形式与错误修正，再读分块并行算法如何避免物化每个中间状态。
+08|NeRF · 三维辐射场与新视角合成|https://arxiv.org/pdf/2003.08934|读第四节的体渲染公式，核对密度、采样间隔、透射率和颜色权重各自的作用。
+09|KiCad · PCB Editor 9.0|https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html|查阅间距与约束的解析规则，在虚拟板上比较网络类别和局部规则生效后的变化。
+09|TI · High Speed Layout Guidelines|https://www.ti.com/lit/an/scaa082a/scaa082a.pdf|看第 1.6 节回流与环路面积、第 2.4 节去耦电容，留意布局图中的往返路径。
+10|YosysHQ · Formal extensions to Verilog|https://symbiyosys.readthedocs.io/en/latest/verilog.html|对照假设、断言与覆盖的语义，再检查上一拍取值函数在首拍为何需要额外判断。
+11|MIT 6.012 · CS Amplifier Frequency Response|https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-spring-2009/f02902b282fa9614edb6e7d9f9aac464_MIT6_012S09_rec22.pdf|从共源级小信号图出发，核对米勒近似如何把输入输出间的电容折算到输入端。
+12|NVIDIA · CUDA C++ Best Practices Guide|https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html|查合并访存与共享存储体冲突两节，对照转置矩阵的例子，检查结论适用的硬件条件。
+13|OpenROAD · Instructions for AutoTuner with Ray|https://openroad-flow-scripts.readthedocs.io/en/latest/user/InstructionsForAutoTuner.html|对照参数扫描与自动调优两种模式，检查设计名、工艺平台和配置文件是否固定。
+13|Frazier · A Tutorial on Bayesian Optimization|https://arxiv.org/abs/1807.02811|阅读期望改进的定义，留意文献若采用最大化目标，收益的符号应怎样调整。
+14|W. F. Sharpe · Portfolios of Two Assets|https://web.stanford.edu/~wfsharpe/mia/rr/mia_rr5.htm|从双资产组合的收益与风险看起，比较相关系数取不同值时标准差曲线的形状。
+14|Cvxportfolio · Cost models|https://www.cvxportfolio.com/en/stable/costs.html|看交易成本模型中半价差和成交金额的关系，再区分成交冲击、经纪费用与持仓成本。
+15|EPFL · Neuronal Dynamics 1.3|https://neuronaldynamics.epfl.ch/online/Ch1.S3.html|顺着泄漏积分发放模型检查膜电位、输入电流、触发条件与重置规则。
+15|EPFL · Neuronal Dynamics 7.2|https://neuronaldynamics.epfl.ch/online/Ch7.S2.html|读齐次泊松过程的例子，分清发放率、时间窗内计数、计数方差与 Fano 因子。
+16|Conscious Processing and the Global Neuronal Workspace Hypothesis|https://pmc.ncbi.nlm.nih.gov/articles/PMC8770991/|读网络点燃与全局访问的理论陈述，留意作者如何区分注意、工作记忆和意识加工。
+16|No-Report Paradigms · 无报告范式|https://pubmed.ncbi.nlm.nih.gov/26585549/|从摘要中的报告混淆问题出发，列出用代理信号替代行为报告时新引入的假设。
+16|Maniscalco 与 Lau · 以信号检测论估计元认知敏感度|https://pubmed.ncbi.nlm.nih.gov/22071269/|对照信心区分正确与错误试次的定义，理解简单分组差值与正式敏感度指标的区别。

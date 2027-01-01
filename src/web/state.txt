@@ -1,0 +1,33 @@
+<title>时间走一步，温度变多少？ · 回归基本功</title><h1>房间从 20 ℃ 升到 22 ℃，过一分钟会怎样？</h1>
+<p>把房间想成一个每帧调用 <code>update(dt)</code> 的对象。状态是此刻的温度 <i>x</i>，控制输入决定恒定条件下的平衡温度 <i>u</i>。先让时间常数 τ 等于 1 分钟。此刻还差两度，初始升温速度就是每分钟两度。照这个速度走一分钟，真能到 22 ℃ 吗？</p>
+<div class="panel"><div><label for="step">每隔 <b id="delta"></b> 分钟更新一次</label>　<input type="range" min="0.1" max="2.4" step="0.1" value="1" id="step"></div>
+<div class="viz-controls" id="preset"><button data-v=".2">密一点</button><button data-v="1">一步一分钟</button><button data-v="1.5">发生过冲</button><button data-v="2.2">发生发散</button></div>
+<svg viewBox="0 0 620 330" role="img" aria-label="室温解析曲线和欧拉近似的对照图" id="graph"></svg>
+<b style="color:#006f63">实线和圆点 · 精确响应</b>　<b style="color:#ab4914">虚线和方块 · 欧拉近似</b>
+<p id="obs" aria-live="polite"></p></div>
+<h2>第一步其实只到 21.264 ℃</h2><p>只要房间暖了一点，温差就小了一点，速度也随之变慢。用一分钟开始时的速度代表整分钟，正是前向欧拉的近似。模型假设加热与散热合起来满足每分钟的变化率等于 (u − x) / τ。把差值写成 e = u − x，它就以固定比例衰减。</p>
+<p>在每个采样区间保持输入不变，解出微分方程得到</p>
+<math display="block"><msub><mi>x</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>u</mi><mo>+</mo><mo>(</mo><msub><mi>x</mi><mi>k</mi></msub><mo>−</mo><mi>u</mi><mo>)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>Δt</mi><mo>/</mo><mi>τ</mi></mrow></msup></math>
+<p>这个式子里的 e 是自然常数。一步恰好经过一个时间常数时，差距只剩原来的 36.8%。从 22 度往回扣掉 2 × 0.368 度，就得到 21.264 度。若把步长减半，连续两步的剩余比例相乘，照样得到相同的温度。</p>
+<details><summary>为什么步长超过两分钟后，房间会忽冷忽热？</summary>在这个仿真里，欧拉法每次把温差乘以 1 − Δt/τ。步长刚过 τ 时乘数为负，图线交替越过目标。步长超过 2τ，乘数绝对值大于一，偏差逐步放大。物理模型仍然平稳，发散发生在数值方法中。图只画到 8 分钟，离散点之间的虚线用来辅助读图。</details>
+<h2>把这个公式搬到游戏里</h2><p>把 22 换成镜头要追的坐标，把分钟换成秒。若每帧前进剩余距离的 10%，60 帧后只剩 0.18%，30 帧后还剩 4.24%。想要不同帧率手感一致，就用实际帧间隔计算比例 1 − exp(−Δt/τ)。目标瞬移、碰撞、速度限幅都可能使这条规则需要分段处理。</p>
+<p><a href="dial.html">试着把指针停在青区 →</a></p></main>
+<script>
+const el=id=>document.getElementById(id), step=el('step')
+function draw(){
+let dt=+step.value, data=[[0,20,20]], y=20
+for(let i=1;i*dt<=8.0001;i++){y+=(22-y)*dt;data.push([dt*i,22-2*Math.exp(-dt*i),y])}
+let lo=Math.floor(Math.min(...data.map(a=>a[2]),19.9)),hi=Math.ceil(Math.max(...data.map(a=>a[2]),22.8)),X=v=>56+67*v,Y=v=>279-241*(v-lo)/(hi-lo)
+let s='<g fill="#496176" font-size="17"><text x="23" y="23">℃</text>'
+for(let i=lo;i<=hi;i+=Math.max(1,Math.ceil((hi-lo)/7)))s+='<path d="M56 '+Y(i)+'h536" stroke="#dde3e1"/><text x="18" y="'+(6+Y(i))+'">'+i+'</text>'
+for(let i=0;i<=8;i++)s+='<text text-anchor="middle" x="'+X(i)+'" y="302">'+i+'</text>'
+s+='<text x="530" y="326">分钟</text></g><path stroke="#8b979b" stroke-dasharray="3 5" d="M56 '+Y(22)+'h536"/>'
+let poly=(pts,c,dash='')=>'<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="3" stroke-dasharray="'+dash+'"/>'
+s+=poly(Array.from({length:161},(_,i)=>[X(i/20),Y(22-2*Math.exp(-i/20))]),'#007568')
+s+=poly(data.map(a=>[X(a[0]),Y(a[2])]),'#b9561d','6 5')
+data.forEach(([x,a,b])=>s+='<circle cx="'+X(x)+'" cy="'+Y(a)+'" r="3.8" fill="#007568"/><rect x="'+(X(x)-3.5)+'" y="'+(Y(b)-3.5)+'" width="7" height="7" fill="#bb511d"/>')
+el('graph').innerHTML=s; el('delta').textContent=dt.toFixed(1)
+el('obs').textContent='第一步，精确值 '+data[1][1].toFixed(3)+' ℃，欧拉法 '+data[1][2].toFixed(3)+' ℃。'+(dt>2?'步长超过两倍时间常数，数值误差越荡越大。':dt===2?'温差反复换号，幅度保持不变。':dt>1?'欧拉近似会越过目标再往回走。':dt===1?'欧拉近似一步跳到了平衡温度。':'两条曲线都在接近平衡温度。')
+document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===dt))}
+step.oninput=draw;document.querySelectorAll('button').forEach(b=>b.onclick=()=>{step.value=b.dataset.v;draw()});draw()
+</script></html>

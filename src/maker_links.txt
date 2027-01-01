@@ -1,0 +1,24 @@
+33|Machinations · Sinks|https://machinations.io/docs/drains|关注资源如何离开池子。画出建造动作前后的库存，区分系统回收和玩家间转账。
+34|Godot · Matrices and Transforms|https://docs.godotengine.org/en/stable/tutorials/math/matrices_and_transforms.html|读父节点与子节点的组合变换例子，检查坐标轴方向以及先旋转还是先平移。
+35|W3C · Compositing and Blending Level 1|https://www.w3.org/TR/compositing-1/|读简单透明度合成和源覆盖操作两节，核对颜色值是否已经乘过透明度。
+36|W3C · Understanding WCAG 2.2, 1.4.3|https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html|看普通文字与大号文字的门槛和例外条件，尤其留意临界比值不能四舍五入。
+37|Julius O. Smith · Decibels|https://www.dsprelated.com/freebooks/mdft/Decibels.html|从功率与振幅平方的关系推一遍两个分贝公式，先把参考量写在分母。
+38|OpenStax · Total Internal Reflection|https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_%28OpenStax%29/25%3A_Geometric_Optics/25.04%3A_Total_Internal_Reflection|看临界角图，判断两种介质的折射率次序，并分清角度是从哪条线量起。
+39|伊利诺伊大学 · Auditorium and Room Acoustics|https://courses.physics.illinois.edu/phys406/sp2017/Lecture_Notes/P406POM_Lecture_Notes/P406POM_Lect9.pdf#page=3|读萨宾公式附近的例子，核对吸声面积的含义以及公制和英制系数的差异。
+40|亚利桑那大学 · Deformation of Axial Members|https://wp.optics.arizona.edu/optomech/wp-content/uploads/sites/53/2016/10/OPTI_222_W5.pdf#page=1|先看第一页杆的轴向变形与刚度，再读分段杆，标出线弹性和等截面假设。
+41|NASA Glenn · Drag Equation|https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/|从阻力定义中找参考面积和相对气流速度，想想更换参考面积后阻力系数为何要重报。
+42|NASA Science · Orbits and Kepler’s Laws|https://science.nasa.gov/solar-system/orbits-and-keplers-laws/|逐条对照椭圆焦点、相等时间扫过相等面积及周期与半长轴的关系。
+43|Southard · Beaches, 第8.4节|https://geo.libretexts.org/Bookshelves/Geography_%28Physical%29/The_Environment_of_the_Earth%27s_Surface_%28Southard%29/08%3A_Coasts/8.04%3A_Beaches|搜索浅水波减速的段落，核对水深、波速与波长怎样关联，特别留意周期为何不变。
+44|OpenStax · The Carnot Cycle|https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_%28OpenStax%29/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_%28OpenStax%29/04%253A_The_Second_Law_of_Thermodynamics/4.06%253A_The_Carnot_Cycle|沿着热机循环追踪热量和功，核对热机效率上界所用的温标和可逆假设。
+45|Missouri S and T · Induction Machines|https://ece.mst.edu/media/academic/ece/documents/coursenotes/ee3501electromechanics-new/EE3501_7_8__Induction_Machines.pdf#page=2|读第二页转差率的等价写法，区分机械转速、同步转速与转子感应电流频率。
+46|NI · Measuring Strain with Strain Gages|https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html|先读应变片灵敏系数，再看四分之一桥。指出哪一片电阻变化以及输出极性。
+47|Nikon MicroscopyU · Lateral Resolution|https://www.microscopyu.com/glossary/lateral-resolution|核对瑞利判据的系数和点扩散函数的第一个暗环位置，再比较其他分辨判据。
+48|Chemistry LibreTexts · Molecular Weights of Polymers|https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_%28Organic_Chemistry%29/Polymers/Molecular_Weights_of_Polymers|找数均和重均两种分子量的定义，解释为什么同一批样品会有两个平均数。
+49|MIT OCW · Some Basic Concepts of Engineering Analysis|https://ocw.mit.edu/courses/res-2-002-finite-element-procedures-for-solids-and-structures-spring-2010/51792dbd8260ab1ed2838d5de20a7d3e_MITRES2_002S10_lec01.pdf#page=14|看第一讲的弹簧系统，逐项检查共享节点上的刚度贡献怎样装配进矩阵。
+50|scikit-learn · Common Pitfalls and Recommended Practices|https://scikit-learn.org/stable/common_pitfalls.html?highlight=kfold|读数据泄漏部分，检查归一化与参数拟合是否在划分测试集之后才发生。
+51|USGS · Denver Rainstorm, Report 83-4138|https://pubs.usgs.gov/wri/1983/4138/report.pdf#page=6|找泰森多边形法计算流域面雨量的段落，留意边界裁剪与面积权重。
+52|W3C · CSS Color Module Level 4|https://www.w3.org/TR/2025/CRD-css-color-4-20250424/|查颜色转换样例中标准红绿蓝编码的分段函数，分清线性亮度和文件里的码值。
+53|IBM Quantum · Multiple Systems, Quantum Information|https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information|读乘积态和贝尔态，写出四个联合振幅，检查能否分解成两个独立向量。
+54|NetworkX · Clustering|https://networkx.org/documentation/networkx-3.2/reference/algorithms/generated/networkx.algorithms.cluster.clustering.html|从无权无向图的局部聚类系数入手，核对低于两个邻居时软件采用的约定。
+55|夏威夷大学 · ICS 141, Nested Quantifiers|https://courses.ics.hawaii.edu/ics141f15/morea/predicate-logic/NestedQuantifiers-QA.pdf#page=1|读第一节量词次序的反例，再用一张二元关系表分别验证两种语句。
+56|Stanford Encyclopedia of Philosophy · Bayes’ Theorem|https://plato.stanford.edu/entries/bayes-theorem/|找贝叶斯定理的赔率形式，复算似然比怎样把先验赔率变成后验赔率。

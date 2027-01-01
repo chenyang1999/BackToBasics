@@ -1,0 +1,20 @@
+17|NIST SP 800-207 · Zero Trust Architecture|https://csrc.nist.gov/pubs/sp/800/207/final|读第 2 节的基本原则，区分主体身份、设备状态和面向具体资源的访问决定。
+18|NIST SP 800-57 Part 1 Rev. 5 · Key Management|https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf|查找签署私钥和验证公钥的使用期，核对两种用途的起止时间为何可以不同。
+18|Unicode UAX 15 · Unicode Normalization Forms|https://www.unicode.org/reports/tr15/|对照规范等价字符和 NFC 示例，区分字符组合、文本编码和原始文件字节。
+18|IETF RFC 3161 · Time-Stamp Protocol|https://www.rfc-editor.org/rfc/rfc3161|读第 2.4.2 节的生成时刻与精度字段，检查何时能给数据存在时间画上界。
+19|NIST SP 800-226 · Evaluating Differential Privacy Guarantees|https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-226.pdf|检索相邻数据、组合和后处理，先写下受保护的单位，再讨论多次发布。
+20|Google SRE Workbook · Implementing SLOs|https://sre.google/workbook/implementing-slos/|读服务水平指标与错误预算实例，检查成功分子和合格请求分母是否一致。
+20|Google SRE Workbook · Alerting on SLOs|https://sre.google/workbook/alerting-on-slos/|读第 4 种告警方法的消耗速率，再比较长短窗口如何影响一次告警的判断。
+21|NIST / SEMATECH · Instrument Calibration over a Regime|https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc36.htm|从第 2.3.6 节进入校准模型和拟合方法，辨明仪器响应及参考值对应哪条轴。
+22|Kurose & Ross · Queuing Delay|https://gaia.cs.umass.edu/kurose_ross/interactive/qdelay.php|在交互题中改变包长和平均到达率，检查流量强度是否使用了统一的时间单位。
+23|U.S. DOE · Best Practices Guide for Energy-Efficient Data Center Design|https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design_0.pdf|读第 8.1 节的年度 PUE 定义，逐项检查设备与整座机房的电表边界。
+24|NIST / SEMATECH · Proportions Control Charts|https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc332.htm|在第 6.3.3.2 节比较比例中心线和控制限，留意独立性与每组样本量。
+25|OpenStax · University Physics 1, Stress, Strain, and Elastic Modulus|https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus|读第 12.3 节的体积与剪切两组示意图，先分清力的方向，再选应变的分母。
+26|ECMWF · Verification of Probability Forecasts|https://www.ecmwf.int/sites/default/files/elibrary/2007/15489-verification-probability-forecasts.pdf|看布里尔评分分解的图例，分开检查可靠性、分辨率和事件本身的不确定性。
+27|scikit-learn · Metrics and Scoring|https://scikit-learn.org/stable/modules/model_evaluation.html|查阅 Jaccard 系数与 F1 分数的小节，核对交集、并集和多样本平均方式。
+28|Google OR-Tools · Assignment as a Minimum Cost Flow Problem|https://developers.google.com/optimization/flow/assignment_min_cost_flow|对照图中的源点、人员、任务和汇点，找出每条边的容量与单位成本。
+29|I. S. MacKenzie · Throughput|https://www.yorku.ca/mack/FittsLawSoftware/doc/Throughput.html|看有效距离、落点标准差和有效宽度的定义，检查二维落点投影的方向。
+30|Brynjolfsson, Li & Raymond · Generative AI at Work|https://www.nber.org/papers/w31161|读工作论文摘要的每小时解决量与经验分组，区分论文观察和本书虚构的课堂数字。
+31|Stanford · Introduction to Information Retrieval, Ch. 6|https://nlp.stanford.edu/IR-book/pdf/06vect.pdf|对照第 6.2 和 6.3 节的词频权重与向量模型，检查文档单位和长度归一化。
+32|OpenStax · Astronomy 2e, Surveying the Stars|https://openstax.org/books/astronomy-2e/pages/19-2-surveying-the-stars|读第 19.2 节的视差几何图，检查角秒、毫角秒与秒差距的转换。
+32|OpenStax · Astronomy 2e, The Brightness of Stars|https://openstax.org/books/astronomy-2e/pages/17-1-the-brightness-of-stars|读第 17.1 节的平方反比关系，比较恒星本身发光功率与观测者接收到的通量。

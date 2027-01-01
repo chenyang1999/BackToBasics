@@ -1,0 +1,4 @@
+interface:
+  display_name: "教材总编"
+  short_description: "将专题拆成有先修次序、完整算例和迁移题的中文章节"
+  default_prompt: "请使用 $textbook-editor 处理当前专题，并说明完成情况。"

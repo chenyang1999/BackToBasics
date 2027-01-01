@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立审稿"
+  short_description: "逐项检查章稿、算例、图表、实验和 PDF 页码跳转"
+  default_prompt: "请使用 $textbook-review 处理当前专题，并说明完成情况。"

@@ -1,0 +1,83 @@
+<div id="sd-poem-demo" role="group" aria-label="贪心解码的一轮并行验证">
+  <style>
+    #sd-poem-demo {display:grid;gap:calc(var(--font-size-base)*.8);color:var(--foreground)}
+    #sd-poem-demo .sd-line {display:grid;grid-template-columns:minmax(7em,1.65fr) minmax(2.3em,.68fr) minmax(3.3em,.8fr) minmax(4.5em,1fr);gap:4px;align-items:center;text-align:center}
+    #sd-poem-demo .sd-line > :first-child {text-align:left}
+    #sd-poem-demo .sd-lanes {display:grid;gap:5px}
+    #sd-poem-demo .sd-cell {display:block;padding:8px 0;border-radius:6px;background:var(--muted);color:var(--foreground);font-weight:500}
+    #sd-poem-demo .keep .sd-cell {background:color-mix(in srgb,var(--viz-series-1) 18%,transparent)}
+    #sd-poem-demo .fix .sd-cell,#sd-poem-demo .extra .sd-cell {background:color-mix(in srgb,var(--viz-series-2) 20%,transparent)}
+    #sd-poem-demo .skip,#sd-poem-demo .skip .sd-cell {color:var(--muted-foreground)}
+    #sd-poem-demo .skip .sd-cell {text-decoration:line-through}
+    #sd-poem-demo .sd-context {display:inline-block;white-space:nowrap}
+    #sd-poem-demo .sd-focus {font-weight:500;text-decoration:underline;text-underline-offset:4px}
+    #sd-poem-demo .sd-output {font-weight:500;letter-spacing:.08em}
+  </style>
+  <div class="viz-row"><h3>床前…</h3><span class="text-muted text-small">小模型的三种草稿</span></div>
+  <div class="viz-controls" role="group" aria-label="选择草稿">
+    <button type="button" class="btn" aria-pressed="true">明月亮，</button>
+    <button type="button" class="btn" aria-pressed="false">明月光，</button>
+    <button type="button" class="btn" aria-pressed="false">一盏灯，</button>
+  </div>
+  <div class="sd-lanes">
+    <div class="sd-line text-muted text-small"><span>可见前缀</span><span>草稿</span><span>大模型</span><span>处理</span></div>
+    <div id="sd-poem-rows" class="sd-lanes"></div>
+  </div>
+  <div class="viz-row" aria-live="polite">
+    <span>本轮新增</span><span class="sd-output" id="sd-poem-result"></span>
+    <span class="text-muted text-small tabular-nums" id="sd-poem-total"></span>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('sd-poem-demo');
+  const buttons = Array.from(root.querySelectorAll('button'));
+  const host = root.querySelector('#sd-poem-rows');
+  const check = ['明月光，照','明月光，疑','明盏灯，照'];
+  function render(index) {
+    buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i===index)));
+    const draft = buttons[index].textContent.trim();
+    const predictions = check[index];
+    let out = '', done = false;
+    host.replaceChildren();
+    for (let i=0; i<predictions.length; i++) {
+      const prefix = '床前'+draft.slice(0,i);
+      const token = predictions[i];
+      const state = done ? 'skip' : i === draft.length ? 'extra' : draft[i] === token ? 'keep' : 'fix';
+      if (!done) out += token;
+      if (state === 'fix') done = true;
+      const row = document.createElement('div');
+      row.className = 'sd-line '+state;
+      const context = document.createElement('span');
+      context.className = 'sd-context';
+      const focus = document.createElement('span');
+      focus.className = 'sd-focus';
+      focus.textContent = prefix.slice(-1);
+      context.append(prefix.slice(0,-1), focus);
+      const candidate = document.createElement('span');
+      candidate.textContent = draft[i] || '—';
+      const choice = document.createElement('span');
+      choice.className = 'sd-cell';
+      choice.textContent = token;
+      const status = document.createElement('span');
+      status.textContent = {keep:'接受',fix:'替换',skip:'舍弃',extra:'额外输出'}[state];
+      row.append(context,candidate,choice,status);
+      host.append(row);
+    }
+    root.querySelector('#sd-poem-result').textContent = out;
+    root.querySelector('#sd-poem-total').textContent = '大模型 1 次前向 · '+out.length+' 个 token';
+  }
+  const restore = (state) => {
+    const n = state?.privateContent?.example;
+    render(Number.isInteger(n) && n>=0 && n<buttons.length ? n : 0);
+  };
+  buttons.forEach((button,index) => button.addEventListener('click', () => {
+    render(index);
+    window.openai?.setWidgetState?.({modelContent:null,privateContent:{example:index}})?.catch(() => {});
+  }));
+  window.addEventListener('openai:set_globals', e => {
+    if (e.detail?.globals && 'widgetState' in e.detail.globals) restore(e.detail.globals.widgetState);
+  });
+  restore(window.openai?.widgetState);
+})();
+</script>
