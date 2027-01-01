@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--foreground:#142b3d;--muted-foreground:#657787;--muted:#f0f2f3;--viz-series-1:#008b76;--viz-series-2:#e77725;--font-size-base:17px}
+*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:var(--foreground);font:17px/1.9 system-ui,sans-serif}main{width:min(92%,760px);margin:2em auto 5em}a{color:#00736a;text-underline-offset:4px}h1,h2{line-height:1.45;letter-spacing:-.03em}h1{font-size:clamp(27px,5vw,41px)}.viz-controls,.viz-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:4px 0}.viz-row h3{margin:0}button{border-radius:6px;padding:.5em .8em;border:1px solid #b1c4c6;background:white;color:var(--foreground);font:inherit;cursor:pointer}button[aria-pressed=true]{background:#006f63;color:#fff}.panel{padding:1.2em;background:white;border:1px solid #e2e1d9;border-radius:16px}.text-muted{color:#576a78}.sd-output{font-size:1.2em;color:#00736a}.sd-line span{font-size:clamp(12px,3.5vw,17px)}details{padding:1em 1.3em;margin:1.3em 0;background:#e2efeb}summary{cursor:pointer;color:#005c56;font-weight:700}input[type=range]{min-width:50%;accent-color:#00776d}svg{width:100%}figure{margin:1em 0}code{color:#783617} @media(max-width:540px){.panel{padding:9px;font-size:14px}body{font-size:16px}#sd-poem-demo .sd-line{grid-template-columns:1.7fr .75fr 1.2fr 1fr!important}.sd-cell{padding:5px 0!important}}
+</style><main><nav><a href="../index.html">← 回归基本功</a>　 / 　 交互实验</nav>
+<title>猜对了几个字？ · 回归基本功</title><h1>“明月亮”里，哪个字得重写？</h1>
+<p>假设每个汉字和标点各占一个词元。小模型已经写了四个字，大模型可以一次算完五个位置。先猜猜它最终能交出几个字，再点下面三份草稿。</p><div class="panel"><div id="sd-poem-demo" role="group" aria-label="贪心解码的一轮并行验证">
+  <style>
+    #sd-poem-demo {display:grid;gap:calc(var(--font-size-base)*.8);color:var(--foreground)}
+    #sd-poem-demo .sd-line {display:grid;grid-template-columns:minmax(7em,1.65fr) minmax(2.3em,.68fr) minmax(3.3em,.8fr) minmax(4.5em,1fr);gap:4px;align-items:center;text-align:center}
+    #sd-poem-demo .sd-line > :first-child {text-align:left}
+    #sd-poem-demo .sd-lanes {display:grid;gap:5px}
+    #sd-poem-demo .sd-cell {display:block;padding:8px 0;border-radius:6px;background:var(--muted);color:var(--foreground);font-weight:500}
+    #sd-poem-demo .keep .sd-cell {background:color-mix(in srgb,var(--viz-series-1) 18%,transparent)}
+    #sd-poem-demo .fix .sd-cell,#sd-poem-demo .extra .sd-cell {background:color-mix(in srgb,var(--viz-series-2) 20%,transparent)}
+    #sd-poem-demo .skip,#sd-poem-demo .skip .sd-cell {color:var(--muted-foreground)}
+    #sd-poem-demo .skip .sd-cell {text-decoration:line-through}
+    #sd-poem-demo .sd-context {display:inline-block;white-space:nowrap}
+    #sd-poem-demo .sd-focus {font-weight:500;text-decoration:underline;text-underline-offset:4px}
+    #sd-poem-demo .sd-output {font-weight:500;letter-spacing:.08em}
+  </style>
+  <div class="viz-row"><h3>床前…</h3><span class="text-muted text-small">小模型的三种草稿</span></div>
+  <div class="viz-controls" role="group" aria-label="选择草稿">
+    <button type="button" class="btn" aria-pressed="true">明月亮，</button>
+    <button type="button" class="btn" aria-pressed="false">明月光，</button>
+    <button type="button" class="btn" aria-pressed="false">一盏灯，</button>
+  </div>
+  <div class="sd-lanes">
+    <div class="sd-line text-muted text-small"><span>可见前缀</span><span>草稿</span><span>大模型</span><span>处理</span></div>
+    <div id="sd-poem-rows" class="sd-lanes"></div>
+  </div>
+  <div class="viz-row" aria-live="polite">
+    <span>本轮新增</span><span class="sd-output" id="sd-poem-result"></span>
+    <span class="text-muted text-small tabular-nums" id="sd-poem-total"></span>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('sd-poem-demo');
+  const buttons = Array.from(root.querySelectorAll('button'));
+  const host = root.querySelector('#sd-poem-rows');
+  const check = ['明月光，照','明月光，疑','明盏灯，照'];
+  function render(index) {
+    buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i===index)));
+    const draft = buttons[index].textContent.trim();
+    const predictions = check[index];
+    let out = '', done = false;
+    host.replaceChildren();
+    for (let i=0; i<predictions.length; i++) {
+      const prefix = '床前'+draft.slice(0,i);
+      const token = predictions[i];
+      const state = done ? 'skip' : i === draft.length ? 'extra' : draft[i] === token ? 'keep' : 'fix';
+      if (!done) out += token;
+      if (state === 'fix') done = true;
+      const row = document.createElement('div');
+      row.className = 'sd-line '+state;
+      const context = document.createElement('span');
+      context.className = 'sd-context';
+      const focus = document.createElement('span');
+      focus.className = 'sd-focus';
+      focus.textContent = prefix.slice(-1);
+      context.append(prefix.slice(0,-1), focus);
+      const candidate = document.createElement('span');
+      candidate.textContent = draft[i] || '—';
+      const choice = document.createElement('span');
+      choice.className = 'sd-cell';
+      choice.textContent = token;
+      const status = document.createElement('span');
+      status.textContent = {keep:'接受',fix:'替换',skip:'舍弃',extra:'额外输出'}[state];
+      row.append(context,candidate,choice,status);
+      host.append(row);
+    }
+    root.querySelector('#sd-poem-result').textContent = out;
+    root.querySelector('#sd-poem-total').textContent = '大模型 1 次前向 · '+out.length+' 个 token';
+  }
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>render(i)));render(0)})();</script></div>
+<h2>为什么明明猜对了逗号，还要丢掉？</h2><p>第三个字把“亮”纠正成“光”以后，下一行看到的还是“床前明月亮”。那个逗号回答的是另一个问题。即便它恰好相同，也不能沿用这行的计算结果。正确做法是在第一次分歧处停下，下一轮用纠正后的前缀接着算。</p>
+<details><summary>如果全猜对，怎么多了一个“疑”？</summary><p>最后一行的输入含整个草稿，它已经预测了下一个字。前四行全部被接受，最后一行看到的就是正确前缀，结果自然也能拿走。实现中别忘了终止符和剩余长度。</p></details>
+<h2>能否用前几轮循环起草，后几轮补算？</h2><p>先看计算图。假设一个共享块要执行六轮，第二轮接一个草稿头。如果前两轮的输入、位置、掩码、缓存版本、精度和更新规则都与全深度路径相同，而且后面几轮不反过来改变它们，就能保存第二轮的状态和相应各轮的键值，再从第三轮继续。若草稿走了不同的跨轮捷径，复用前就得逐位置核对。</p>
+<p>代价也要算。候选字仍要依次提出，存状态、处理回滚和搬运缓存都花时间。上面只模拟贪心验证，查表结果是教学设定。随机采样要做接受概率与剩余分布校正，不能直接照抄这个比较字符的规则。</p><a href="../AI-Five-Tracks.pdf#page=8">细读投机解码推导</a> · <a href="speculative_decoding.py">查看 Python 例程</a></main></html>
