@@ -1,0 +1,12 @@
+01–12	MIT · Mathematics for Computer Science	https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/	从命题、归纳证明读到图和计数。对着第 9 章画一张邻接表，再尝试教材中的图论习题。
+13–24	H. Pishro-Nik · Probability, Statistics and Random Processes	https://www.probabilitycourse.com/	复习随机试验、离散变量、连续变量和马尔可夫链。读联合分布时，给每一次条件化重写分母。
+13–24	MIT · Probabilistic Systems Analysis and Applied Probability	https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/	比较课程里的条件概率、随机过程与极限定理。先写出样本空间，再核对题解。
+14–23	Brown University · Seeing Theory	https://seeing-theory.brown.edu/	适合第一次接触分布时动手看图。固定一条曲线，分开改变区间宽度和所在位置。
+22	ProbabilityCourse · Conditional Expectation	https://www.probabilitycourse.com/chapter5/5_1_5_conditional_expectation.php	把本书四十局的表格写成一对变量。检查两层期望的加权过程。
+25–36	OpenIntro Statistics	https://www.openintro.org/book/os/	按数据收集、推断和回归三个部分反复练习。先解释比较对象，再看计算公式。
+28	NIST · Confidence Intervals	https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm	比较比例区间在小样本和边界附近的表现。留意每一种构造的适用条件。
+29–36	ASA · Statement on Statistical Significance and P-Values	https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf	用第 36 章报告逐句检查。证据强弱、效应大小、是否值得投入分别写。
+30–32	NIST · Process Improvement	https://www.itl.nist.gov/div898/handbook/pri/pri.htm	按实验目的、因素和水平查对应设计。先试着把光圈与青区宽度放进同一张设计表。
+33	James 等 · An Introduction to Statistical Learning	https://www.statlearning.com/	对照线性回归章节，检查残差和预测范围。对边界受限的结果继续读分类模型。
+35	NIST · Bonferroni’s Method	https://www.itl.nist.gov/div898/handbook/prc/section4/prc463.htm	从同时覆盖的角度理解错误预算。想一想哪些推断被放在了同一组。
+36	Center for Open Science · Preregistration	https://www.cos.io/initiatives/prereg	把研究对象、停止时间、排除规则、统计检验写在看数据之前，再检查有没有临时改变主问题。

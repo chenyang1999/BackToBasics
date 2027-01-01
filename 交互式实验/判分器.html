@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两次测试，认出判分器 · 回归基本功</title>
+<style>
+:root{--ink:#122d44;--ink2:#355064;--faint:#526777;--paper:#f9f6ef;--brick:#ab4021;--green:#00675d;--mint:#d8f3e9;--line:#d9dfdb;--white:#fffefa;--focus:#1766b9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main,header>div,footer{width:min(1040px,92%);margin:auto}
+header{background:var(--ink);color:#fff}
+header>div,.spread,.bar,.pad,.choices,.actions,.topline{display:flex;align-items:center;gap:10px}
+header>div{min-height:54px;justify-content:space-between;font-size:.91rem}
+.brand{font-weight:800;letter-spacing:.07em}
+.brand::before{content:"";display:inline-block;width:9px;height:15px;background:#ff9867;transform:skew(-18deg);margin-right:.6em;vertical-align:-2px}
+header span:last-child{color:#bfe0de}
+main{padding:2rem 0 1rem}
+h1,h2,h3,p,fieldset{margin:0}
+h1{font-size:clamp(1.65rem,4.2vw,2.5rem);letter-spacing:.01em;line-height:1.25}
+h2{font-size:1.15rem}
+h3{font-size:1rem}
+.intro{margin:.69rem 0 1.35rem;max-width:52em;color:var(--ink2)}
+strong,.accent{color:var(--brick)}
+.green{color:var(--green)}
+.small,small{font-size:.88rem;color:var(--faint)}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:1.2rem 1.4rem;min-width:0}
+.layout{display:grid;grid-template-columns:1fr 1.06fr;gap:16px;align-items:start}
+.spread,.topline{justify-content:space-between}
+.topline{margin-bottom:.38em}
+.step{color:var(--brick);font-size:.86rem;letter-spacing:.09em;font-weight:750;display:inline-block;margin-right:.6rem}
+button{font:inherit;border:1px solid #c1cfcf;border-radius:10px;min-height:44px;padding:.46em .9em;color:var(--ink);background:var(--white);cursor:pointer;line-height:1.5;font-weight:600;touch-action:manipulation}
+button:hover:not(:disabled){background:#f1f5f3;border-color:#477070}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+button.primary{background:var(--brick);color:white;border-color:var(--brick)}
+button.primary:hover:not(:disabled){background:#8e3019;border-color:#8e3019}
+button.light{border-color:transparent;padding:.22rem .4rem;font-size:.9rem;font-weight:500;text-decoration:underline;text-underline-offset:3px;background:none}
+button.navy{background:var(--ink);border-color:var(--ink);color:white}
+button.navy:hover:not(:disabled){background:#254b62}
+#gauge{display:block;width:100%;max-width:414px;margin:.2em auto .6em;user-select:none;height:auto}
+#needle{transition:transform 160ms ease-out}
+fieldset{padding:0;border:none;min-width:0}
+legend{font-weight:650;padding:0;margin-bottom:.42em;font-size:.93rem}
+.pad,.choices{gap:6px}
+.pad label,.choices label{flex:1 1 0;min-width:0;position:relative}
+input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.pad span,.choices span{height:46px;display:flex;align-items:center;justify-content:center;border:1px solid #c7d4d2;border-radius:9px;font-weight:650;cursor:pointer;background:#fff}
+.pad .in span{color:var(--green);background:var(--mint);border-color:#96ccbb}
+.pad input:checked+span,.choices input:checked+span{color:#fff;background:var(--ink);border-color:var(--ink);box-shadow:inset 0 -4px 0 #e78255}
+.key{margin-top:1em}
+#submit{width:100%;margin-top:1.15rem;font-size:1.03rem;min-height:49px}
+#setting{color:var(--green);font-weight:650;text-align:center;font-size:.94rem;margin-top:.55rem}
+#signal{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;padding:1rem 1.1rem;margin:.45rem 0 .75rem;background:var(--ink);color:white;border-radius:11px}
+#lamp{width:52px;height:52px}
+#signal .star{stroke:#b6c7d0;fill:none;stroke-width:1.9}
+#signal[data-light="1"] .star{stroke:#ffc37f;fill:#ffb565}
+#result{font-size:1.1rem;font-weight:750}
+#resultNote{font-size:.87rem;color:#d3e4e8}
+#clue{font-size:.94rem;line-height:1.65;color:var(--ink2);min-height:3.3em}
+.candidates{display:grid;gap:8px;margin:1rem 0 .7rem}
+.candidates button{text-align:left;display:grid;grid-template-columns:29px 1fr;gap:.5rem;align-items:center;padding:.67rem .8rem}
+.candidates .num{border-radius:50%;background:#eef0ec;display:grid;place-items:center;aspect-ratio:1}
+.candidates small{display:block;font-weight:400;font-size:.85rem}
+.candidates .winner{background:var(--mint);border-color:var(--green)}
+.candidates .winner .num{background:var(--green);color:#fff}
+#verdict{font-size:.94rem;background:#f4f1e9;padding:.7rem .85rem;border-left:3px solid var(--brick);margin:.75rem 0}
+#verdict[hidden]{display:none}
+.bar{justify-content:space-between;flex-wrap:wrap}
+.actions{gap:4px;flex-wrap:wrap}
+.panel.wide{margin-top:16px}
+.tablebox{max-height:300px;overflow:auto;margin-top:.8rem}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:.95rem;white-space:nowrap}
+th,td{padding:.6rem .5rem;border-bottom:1px solid #dde4e1}
+th{color:var(--ink2);background:#f1f4f1;font-size:.86rem;position:sticky;top:0;z-index:1}
+tr.bad td{background:#fff1e8;color:#8f351b}
+tr.ok td:last-child{color:var(--green)}
+#empty{background:#f5f5ee;margin-top:.65rem;padding:.84rem 1rem;border-radius:8px}
+#evidence{margin-top:.85rem;font-size:.94rem}
+details{border-top:1px solid var(--line);margin-top:1rem;padding-top:.2rem}
+summary{font-size:1rem;cursor:pointer;min-height:46px;line-height:1.5;display:list-item;padding:.75rem .2rem;font-weight:700}
+details p,li{color:var(--ink2);margin:.38rem 0}
+details .actions{margin-top:.6rem;gap:8px}
+#truth th,#truth td{padding:.42rem .55rem}
+#truth tr.current td{background:var(--mint);color:var(--green);font-weight:700}
+#truth td.diff{font-weight:750;color:var(--brick)}
+footer{padding:1.6rem 0 2.1rem;color:var(--faint);font-size:.85rem}
+@media(max-width:760px){
+ main{padding-top:1.35rem}
+ .layout{grid-template-columns:1fr;gap:12px}
+ .panel{padding:1rem}
+ .intro{margin:.65rem 0 1rem}
+ #gauge{max-width:344px}
+ .panel.wide{margin-top:12px}
+ .pad{gap:4px}
+ .pad span,.choices span{height:44px}
+ #signal{gap:.7rem;padding:.9rem}
+ #lamp{width:44px;height:44px}
+ table{font-size:.86rem}
+ th,td{padding:.46rem .35rem}
+ .topline{gap:4px}
+}
+@media(max-width:380px){.panel{padding:.8rem}header>div{font-size:.8rem}.step{margin-right:.35rem}h2{font-size:1.02rem}button{padding-inline:.7em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div><span class="brand">回归基本功</span><span>离散结构 · 第 01 章</span></div></header>
+<main>
+<h1>两次测试，认出判分器</h1>
+<p class="intro">按操作卡，游标停在<strong class="green">第 2、3、4 格</strong>且按下确认才得星。黑箱里装着三种程序中的一种。你能用<strong>最多两次测试</strong>排除另外两种吗？</p>
+<div class="layout">
+<section class="panel" aria-labelledby="controlsTitle">
+<div class="topline"><h2 id="controlsTitle"><span class="step">01</span>摆好一次操作</h2><span class="small" id="round">第 1 局</span></div>
+<svg id="gauge" viewBox="0 0 360 164" role="img" aria-labelledby="gaugeTitle">
+<title id="gaugeTitle">游标指向第 3 格，在青区</title>
+<path d="M26 143 Q31 15 180 15 Q329 15 334 143" fill="none" stroke="#d8dfdd" stroke-dasharray="2 4" opacity=".7"/>
+<g id="arc"></g>
+<g transform="translate(180 148)">
+<g id="needle"><path d="M-6 -2 L0 -107 L6 -2 Z" fill="#ac4022"/></g>
+<circle r="13" fill="#152f44"/><circle r="5" fill="#fffefa"/>
+</g>
+</svg>
+<fieldset><legend>选择格号</legend><div class="pad" id="slots"></div></fieldset>
+<fieldset class="key"><legend>确认键状态</legend><div class="choices">
+<label><input type="radio" name="key" value="0" checked><span>松开 · 0</span></label>
+<label><input type="radio" name="key" value="1"><span>按下 · 1</span></label>
+</div></fieldset>
+<p id="setting" aria-live="polite">第 3 格在青区 · 确认键松开</p>
+<button id="submit" class="primary" type="button">测试这一次</button>
+</section>
+<section class="panel" aria-labelledby="resultTitle">
+<div class="topline"><h2 id="resultTitle"><span class="step">02</span>听黑箱的回答</h2><span class="small" id="counter">已测 0 次</span></div>
+<div id="signal" role="status" aria-live="polite" aria-atomic="true">
+<svg id="lamp" viewBox="0 0 56 56" aria-hidden="true"><path class="star" d="M28 3 L35.4 19 L53 21 L40 33 L44 51 L28 42 L12 51 L16 33 L3 21 L20.6 19Z" stroke-linejoin="round"/></svg>
+<div><p id="result">等待第一次测试</p><p id="resultNote">每次测试只看当前格号和按键。</p></div>
+</div>
+<p id="clue">先选一组输入。试着让不同程序对这组输入给出不同回答。</p>
+<h3 style="margin-top:1rem">你认为是哪一种？</h3>
+<div class="candidates">
+<button type="button" data-guess="0"><span class="num">甲</span><span>只看位置<small>只要在青区，松开也发星。</small></span></button>
+<button type="button" data-guess="1"><span class="num">乙</span><span>只认正中且按键<small>只有在第 3 格按下确认才发星。</small></span></button>
+<button type="button" data-guess="2"><span class="num">丙</span><span>完整规则<small>青区内任一格按下确认都发星。</small></span></button>
+</div>
+<div id="verdict" role="status" aria-live="polite" hidden></div>
+<div class="bar"><button type="button" id="repeat" class="light">同一台重测</button><button type="button" id="next" class="navy">换一台黑箱</button></div>
+</section>
+</div>
+<section class="panel wide" aria-labelledby="historyTitle">
+<div class="bar"><h2 id="historyTitle"><span class="step">03</span>把实得和应得对齐</h2><div class="actions"><button type="button" class="light" id="undo" disabled>撤回上次</button><button type="button" id="export" class="light" disabled>导出记录</button></div></div>
+<p class="small" id="scope">本局已测 0 / 14 种输入。同一输入可以反复测试。</p>
+<p id="empty" class="small">测试后，每一行都会留下实际得分和操作卡规定的得分。</p>
+<div class="tablebox" id="historyBox" hidden><table aria-label="本局测试记录，最近的在上面"><thead><tr><th>次序</th><th>格号</th><th>按键</th><th>应得</th><th>实得</th><th>判断</th></tr></thead><tbody id="history"></tbody></table></div>
+<p id="evidence" aria-live="polite">操作成功 S 表示在青区且按了确认，实际得分记为 D。完整规则要求 S 与 D 同真同假。</p>
+<details id="tip"><summary>找不到突破口？试试这两次操作</summary>
+<p>第一步，在第 3 格松开确认。若仍发星，只有甲能解释。若没发星，乙、丙都还说得通。</p>
+<p>第二步，在第 2 格按下确认。乙拒绝边界，丙接受边界。按这个顺序，甲的回答是 1、1，乙是 0、0，丙是 0、1。若观察到 1、0，就该检查记录或候选清单。</p>
+<div class="actions"><button type="button" data-preset="30">填入 3 格 · 松开</button><button type="button" data-preset="21">填入 2 格 · 按下</button></div>
+<p class="small">填入只改变输入，点“测试这一次”才会留下一条记录。一轮回答只有两种，无法保证一次就分清三种程序。</p>
+</details>
+<details id="truthPanel">
+<summary>展开真值表，找出违反充要条件的反例</summary>
+<p>每格配两种按键，共十四行。1 表示得星，0 表示没得星。青色行跟随当前输入，带星号的值与操作卡冲突。</p>
+<div class="tablebox" id="truthBox"><table id="truth" aria-label="全部十四种输入和三种程序的预测"><thead><tr><th>格号</th><th>按键</th><th>应得 S</th><th>甲</th><th>乙</th><th>丙</th></tr></thead><tbody id="truthBody"></tbody></table></div>
+<p><strong>多发使必要条件失效。</strong>在第 3 格松开，甲发了星，却没有成功操作。D 为真而 S 为假，推翻了“只有成功才得星”（D ⇒ S）。</p>
+<p><strong>漏发使充分条件失效。</strong>在第 2 格按下，操作成功，乙却没发星。S 为真而 D 为假，推翻了“只要成功就得星”（S ⇒ D）。</p>
+<p><strong class="green">丙同时满足两个方向。</strong>每一行都与应得列相同。这个结论限定在七个格子、两个按键状态且没有额外记忆的规则里。</p>
+</details>
+</section>
+</main>
+<footer>《离散结构、概率与实验》 · 第一章配套实验<br>每局使用固定程序。记录只在本页保留，换局或关闭页面前可导出 CSV。</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const tags = ['甲','乙','丙'];
+const names = ['只看位置','只认正中且按键','完整规则'];
+const inZone = x => x>=2 && x<=4;
+const expected = (x,c) => Number(inZone(x) && c===1);
+const machines = [
+  (x,c) => Number(inZone(x)),
+  (x,c) => Number(x===3 && c===1),
+  (x,c) => Number(c===1 && [2,3,4].includes(x))
+];
+function observe(machine,x,c){
+  const s=expected(x,c),d=machines[machine](x,c);
+  return {x,c,s,d,type:d>s?'多发':d<s?'漏发':'相符'};
+}
+function compatible(records){
+  return [0,1,2].filter(i=>records.every(r=>machines[i](r.x,r.c)===r.d));
+}
+function explain(r,n){
+  if(r.d>r.s) return '第 '+n+' 次是多发反例。D 为真，S 为假，得分却没有成功操作，违反必要条件 D ⇒ S。';
+  if(r.d<r.s) return '第 '+n+' 次是漏发反例。S 为真，D 为假，操作成功却没得星，违反充分条件 S ⇒ D。';
+  return '';
+}
+function verdict(i,records){
+  if(!records.length) return '先测一次，拿到一条能支持判断的证据。';
+  const conflict=records.findIndex(r=>machines[i](r.x,r.c)!==r.d);
+  if(conflict!==-1){
+    const r=records[conflict];
+    return '第 '+(conflict+1)+' 次能排除'+tags[i]+'。它应答 '+machines[i](r.x,r.c)+'，黑箱却答 '+r.d+'。';
+  }
+  const left=compatible(records);
+  if(left.length>1) return '目前'+left.map(k=>tags[k]).join('、')+'都符合记录。再选一组能让它们回答不同的输入。';
+  return '';
+}
+let machine=Math.floor(Math.random()*3),round=1,records=[],solved=false;
+const slotHtml=Array.from({length:7},(_,x)=>'<label class="'+(inZone(x)?'in':'')+'"><input name="slot" type="radio" value="'+x+'" aria-label="第 '+x+' 格，'+(inZone(x)?'青区内':'青区外')+'" '+(x===3?'checked':'')+'><span>'+x+'</span></label>');
+$('slots').innerHTML=slotHtml.join('');
+function polar(a,r){
+  const t=a*Math.PI/180;
+  return [180+Math.sin(t)*r,148-Math.cos(t)*r];
+}
+function sector(x){
+  const angle=(x-3)*22;
+  const a=angle-10.2,b=angle+10.2;
+  const [u,v]=polar(angle,128);
+  const d='M'+polar(a,110)+' L'+polar(a,146)+' A146 146 0 0 1 '+polar(b,146)+' L'+polar(b,110)+' A110 110 0 0 0 '+polar(a,110)+' Z';
+  return '<path d="'+d+'" fill="'+(inZone(x)?'#00675d':'#dce3e4')+'"/><text x="'+u+'" y="'+(v+6)+'" text-anchor="middle" font-size="17" font-weight="700" fill="'+(inZone(x)?'#fff':'#183349')+'">'+x+'</text>';
+}
+$('arc').innerHTML=Array.from({length:7},(_,i)=>sector(i)).join('');
+function keyText(c){return c?'按下':'松开'}
+function read(){
+  return ['slot','key'].map(name=>Number(document.querySelector('input[name="'+name+'"]:checked').value));
+}
+function setControls(x,c){
+  document.querySelector('input[name="slot"][value="'+x+'"]').checked=true;
+  document.querySelector('input[name="key"][value="'+c+'"]').checked=true;
+  indicate();
+}
+function indicate(){
+  const [x,c]=read();
+  $('needle').setAttribute('transform','rotate('+((x-3)*22)+')');
+  const pos='第 '+x+' 格'+(inZone(x)?'在青区':'在青区外');
+  $('setting').textContent=pos+' · 确认键'+keyText(c);
+  $('setting').style.color=inZone(x)?'var(--green)':'var(--ink2)';
+  $('gaugeTitle').textContent=pos;
+  all('#truthBody tr').forEach((tr,i)=>tr.classList.toggle('current',i===2*x+c));
+}
+function truthTable(){
+  let rows='';
+  for(let x=0;x<=6;x++) for(let c=0;c<=1;c++){
+    const s=expected(x,c);
+    rows+='<tr><td>'+x+'</td><td>'+keyText(c)+'</td><td>'+s+'</td>';
+    for(const f of machines){
+      const d=f(x,c);
+      rows+=d===s?'<td>'+d+'</td>':'<td class="diff">'+d+'*</td>';
+    }
+    rows+='</tr>';
+  }
+  $('truthBody').innerHTML=rows;
+}
+function render(){
+  const n=records.length, last=records[n-1],left=compatible(records);
+  $('counter').textContent='已测 '+n+' 次';
+  $('round').textContent='第 '+round+' 局';
+  $('signal').dataset.light=last?String(last.d):'';
+  $('result').textContent=last?(last.d?'1 · 发星':'0 · 没发星'):'等待第一次测试';
+  $('resultNote').textContent=last?'第 '+n+' 次 · 第 '+last.x+' 格 · '+keyText(last.c)+' · 应得 '+last.s:'每次测试只看当前格号和按键。';
+  $('clue').textContent=!n?'先选一组输入。试着让不同程序对这组输入给出不同回答。':
+    solved?'已辨认出'+tags[machine]+' · '+names[machine]+'。可以继续测试其他格子。':
+    left.length===1?'证据够了。只有一种程序能解释本局全部回答。':
+    left.length===3?'三种程序都会这样回答。试着改变边界位置或松开确认。':'这次已经排除一种。再试一次，找出另外两种的区别。';
+  $('history').innerHTML=records.slice().reverse().map((r,j)=>
+    '<tr class="'+(r.s===r.d?'ok':'bad')+'">'+[n-j,r.x,keyText(r.c),r.s,r.d,r.type].map(t=>'<td>'+t+'</td>').join('')+'</tr>'
+  ).join('');
+  $('historyBox').hidden=!n;
+  $('historyBox').scrollTop=0;
+  $('empty').hidden=Boolean(n);
+  $('undo').disabled=$('export').disabled=!n;
+  const unique=new Set(records.map(r=>r.x*2+r.c)).size;
+  $('scope').textContent='本局已测 '+unique+' / 14 种输入。'+(n?'最新一条在最上方。':'同一输入可以反复测试。');
+  let i=-1;
+  for(let j=n-1;j>=0;j--) if(records[j].d!==records[j].s){i=j;break}
+  $('evidence').textContent=i>=0?explain(records[i],i+1):unique===14?
+    '十四种输入都已测过，两列逐行相同。在本题给定范围内，实得与成功操作互为充要条件。':
+    n?'暂未找到反例。已试的行满足规则，还没试过的行仍需检查。':
+    '操作成功 S 表示在青区且按了确认，实际得分记为 D。完整规则要求 S 与 D 同真同假。';
+  $('verdict').hidden=!solved;
+  all('[data-guess]').forEach((button,i)=>button.classList.toggle('winner',solved&&i===machine));
+  if(solved) $('verdict').textContent='判断正确。'+tags[machine]+'符合所有测试，其他两个候选各有至少一行解释不通。';
+}
+function test(){
+  const [x,c]=read();
+  records.push(observe(machine,x,c));
+  render();
+}
+function guess(i){
+  const note=verdict(i,records);
+  if(!note){solved=true;render();return}
+  $('verdict').hidden=false;
+  $('verdict').textContent=note;
+}
+function restart(different){
+  if(different){
+    round++;
+    machine=(machine+1+Math.floor(Math.random()*2))%3;
+  }
+  records=[];solved=false;
+  setControls(3,0);
+  render();
+}
+function download(){
+  if(!records.length)return;
+  const lines=[['次序','格号','确认键','应得','实得','检查'],...records.map((r,i)=>[i+1,r.x,r.c,r.s,r.d,r.type])];
+  const url=URL.createObjectURL(new Blob(['\ufeff'+lines.map(l=>l.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;link.download='判分器-第'+round+'局.csv';
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+all('input[type="radio"]').forEach(el=>el.addEventListener('change',indicate));
+all('[data-guess]').forEach(el=>el.addEventListener('click',()=>guess(Number(el.dataset.guess))));
+all('[data-preset]').forEach(el=>el.addEventListener('click',()=>{
+  setControls(...el.dataset.preset.split('').map(Number));
+  $('submit').focus();
+  $('controlsTitle').scrollIntoView({block:'start'});
+}));
+$('submit').addEventListener('click',test);
+$('repeat').addEventListener('click',()=>restart(false));
+$('next').addEventListener('click',()=>restart(true));
+$('undo').addEventListener('click',()=>{records.pop();solved=false;render()});
+$('export').addEventListener('click',download);
+$('truthPanel').addEventListener('toggle',()=>{
+  const current=document.querySelector('#truthBody tr.current');
+  if($('truthPanel').open && current) $('truthBox').scrollTop=Math.max(0,current.offsetTop-$('truthBody').offsetTop-36);
+});
+truthTable();
+setControls(3,0);
+render();
+</script>
+</body>
+</html>
