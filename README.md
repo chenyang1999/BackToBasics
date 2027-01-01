@@ -2,26 +2,146 @@
 
 # 回归基本功 · Back to Basics
 
-> “钻木取火一班”毕业那天，面试官掏出一只打火机。  
-> “按一下就着。”
+**[打开在线读本](https://chenyang1999.github.io/BackToBasics/)　｜　[搜索课程](https://chenyang1999.github.io/BackToBasics/#catalog)　｜　[知识地图](BackToBasics-Map.pdf)**
 
-我在用 AI 帮自己写一本书，想弄明白一件事。既然按一下就有答案，还有哪些东西值得亲手学一遍？
+> “钻木取火一班”刚毕业，面试官掏出个打火机，说了句“按一下就着”。
 
-[大模型与生成式 AI · 五条学习主线（196 页 PDF）](./AI-Five-Tracks.pdf)　｜　[从一只旋钮学工科](./Engineering-Core.pdf)
+有了 AI，为什么还要重学工科？
 
-从一只旋钮开始。手已经松开，指针为什么还在动？把同一条响应曲线放进电路、游戏和机箱散热里，看看哪些量能照搬，哪些假设得重写。换一个问题，模型先猜了“明月亮”，为什么大模型改掉最后一个字后，还得丢掉后面猜对的逗号？
+我当然会用打火机。可要是连一只电阻为什么放在那儿都讲不明白，AI 画错了电路板，我怎么知道？于是我打算让 AI 陪我，把那些大家觉得有了 AI 就不用学的东西，正儿八经地学一遍。
 
-- [停在青区](./labs/dial.html)　旋钮游戏，观察反馈与延迟。
-- [房间的温度](./labs/state.html)　拖动步长，对照连续解和欧拉法。
-- [明月亮还是明月光](./labs/draft.html)　逐字查看一次贪心投机验证。[Python 复算](./labs/speculative_decoding.py)
+这是一本公开的中文自学读本。每节课从一件具体的事开始，给出可以手算的例子，留一道能推翻直觉的小题。书名借了大乱斗里的梗。项目与游戏官方无关。
 
-下载仓库后，直接打开 labs 下面的 HTML 即可离线操作。演示用假设数据，数值实验和论文结论请分别核对。
+## 从这里开始
 
+| 想先弄明白什么 | 先玩一遍 | 接着读 |
+| --- | --- | --- |
+| 明明已经松手，指针怎么还在动？ | [停在青区](https://chenyang1999.github.io/BackToBasics/labs/dial.html) | [状态空间与反馈](https://chenyang1999.github.io/BackToBasics/#u03) |
+| 把更新步长调大，房间为什么忽冷忽热？ | [欧拉法和精确解](https://chenyang1999.github.io/BackToBasics/labs/state.html) | [数学建模](https://chenyang1999.github.io/BackToBasics/#b01) |
+| 猜了“明月亮”，后面的逗号还能要吗？ | [投机解码](https://chenyang1999.github.io/BackToBasics/labs/draft.html) | [循环推理](https://chenyang1999.github.io/BackToBasics/#u05) · [Python 复算](labs/speculative_decoding.py) |
 
-## 学科总图
+## 已经可以读到什么
 
-[放大看原图](media/framework.jpg) · [矢量 PDF](BackToBasics-Map.pdf)
+- 共同基础分为 12 组，每组 4 门课。另有 56 个分科方向。合计 **336 节短课、104 个可交互的图表实验、56 道跨科案例**。进入章节可读手算过程、自测解答和延伸资料。
+- [大模型与生成式 AI · 五条学习主线](AI-Five-Tracks.pdf) 是 196 页专题讲义，含投机解码、架构、控制、记忆与可解释性。[从一只旋钮学工科](Engineering-Core.pdf) 是共同基础课的路线图。
+- [学科总图](media/framework.jpg) 覆盖的范围比目前的正文更广。这里是一套入门读本，并未把每个课名扩写成独立的大学教材。
+
+<details><summary>共同基础</summary>
+
+- [B01　数学建模与数值计算](https://chenyang1999.github.io/BackToBasics/#b01)　画面每秒多刷新一倍，同一个物体为什么跑快了？
+- [B02　离散结构、概率与实验](https://chenyang1999.github.io/BackToBasics/#b02)　两个玩家都赢了十次，怎样判断谁的控制更稳定？
+- [B03　工程力学与机构](https://chenyang1999.github.io/BackToBasics/#b03)　按钮为什么有段落感，游戏镜头为什么会晃过头？
+- [B04　材料、能量与输运](https://chenyang1999.github.io/BackToBasics/#b04)　芯片散热、咖啡冷却、房间保温，为什么会画出相似的曲线？
+- [B05　电磁场、电路与电子学](https://chenyang1999.github.io/BackToBasics/#b05)　一个连续转角是怎样变成程序里的数字的？
+- [B06　信号、信息与自动控制](https://chenyang1999.github.io/BackToBasics/#b06)　怎样让指针不抖，又不至于迟迟追不上手？
+- [B07　计算机系统与软件架构](https://chenyang1999.github.io/BackToBasics/#b07)　程序只有几百行，怎么还会卡顿一帧？
+- [B08　优化、学习与决策](https://chenyang1999.github.io/BackToBasics/#b08)　如果模型能猜出玩家的下一步，要不要替他动一下？
+- [B09　光学、声学与计算机图形学](https://chenyang1999.github.io/BackToBasics/#b09)　游戏里的磨砂金属，为什么转一个角度才显得像真的？
+- [B10　游戏设计与实时引擎](https://chenyang1999.github.io/BackToBasics/#b10)　规则相同的两个小游戏，为什么一个让人想再来一次？
+- [B11　工业设计与产品实现](https://chenyang1999.github.io/BackToBasics/#b11)　看起来漂亮的旋钮，为什么盲操作时总是拧过头？
+- [B12　认知、系统工程与技术判断](https://chenyang1999.github.io/BackToBasics/#b12)　玩家过关更快，是学会了，还是机器替他玩了？
+
+</details>
+
+<details><summary>数学、计算与智能</summary>
+
+- [U01　数学、信息与科学推断](https://chenyang1999.github.io/BackToBasics/#u01)　两台传感器能否互相校验
+- [U02　计算机系统与编译器](https://chenyang1999.github.io/BackToBasics/#u02)　加速比的账本
+- [U03　信号、现代控制与决策](https://chenyang1999.github.io/BackToBasics/#u03)　只有位置的存档
+- [U04　机器学习与大模型原理](https://chenyang1999.github.io/BackToBasics/#u04)　让记忆过一次换位测试
+- [U05　推理基础设施与循环推理](https://chenyang1999.github.io/BackToBasics/#u05)　同一前缀，两条执行路径
+- [U06　模型量化与低精度计算](https://chenyang1999.github.io/BackToBasics/#u06)　把四位的宣传数字拆开
+- [U07　记忆、智能体与世界模型](https://chenyang1999.github.io/BackToBasics/#u07)　会撤回的记忆
+- [U08　视频、三维与具身智能](https://chenyang1999.github.io/BackToBasics/#u08)　小车被纸箱挡住了
+
+</details>
+
+<details><summary>芯片、市场与心智</summary>
+
+- [U09　电子学与 PCB 设计](https://chenyang1999.github.io/BackToBasics/#u09)　只看连线能发现反装吗
+- [U10　数字芯片设计与验证](https://chenyang1999.github.io/BackToBasics/#u10)　停一拍会丢掉哪个数
+- [U11　半导体与模拟集成电路](https://chenyang1999.github.io/BackToBasics/#u11)　测量仪也会改变读数
+- [U12　Chip for AI · 人工智能加速器](https://chenyang1999.github.io/BackToBasics/#u12)　从芯片峰值回到数据搬运
+- [U13　AI for Chip · 智能电子设计自动化](https://chenyang1999.github.io/BackToBasics/#u13)　让布局模型只推荐两个方案
+- [U14　量化金融与交易系统](https://chenyang1999.github.io/BackToBasics/#u14)　把时间戳往后移一天
+- [U15　认知科学与计算神经科学](https://chenyang1999.github.io/BackToBasics/#u15)　按键多了，是看得更准吗
+- [U16　意识科学与全局工作空间](https://chenyang1999.github.io/BackToBasics/#u16)　广播以后谁真的读到了
+
+</details>
+
+<details><summary>可信系统与制造</summary>
+
+- [U17　网络安全与 AI 智能体防护](https://chenyang1999.github.io/BackToBasics/#u17)　读邮件与发邮件之间
+- [U18　现代密码学与数字信任](https://chenyang1999.github.io/BackToBasics/#u18)　签过名的旧版本
+- [U19　隐私计算与数据治理](https://chenyang1999.github.io/BackToBasics/#u19)　一条记录的去向
+- [U20　软件架构、形式化方法与可靠性](https://chenyang1999.github.io/BackToBasics/#u20)　提交了两次还是回了两次
+- [U21　计量学、仪器与实验物理](https://chenyang1999.github.io/BackToBasics/#u21)　零点错了，平均还有用吗
+- [U22　无线通信、网络与边缘智能](https://chenyang1999.github.io/BackToBasics/#u22)　把图片换成一串特征
+- [U23　电力系统、能源与算力基础设施](https://chenyang1999.github.io/BackToBasics/#u23)　空闲的机器要算给谁
+- [U24　机械制造、工业视觉与质量工程](https://chenyang1999.github.io/BackToBasics/#u24)　公差表上漏掉的一行
+
+</details>
+
+<details><summary>科学、社会与证据</summary>
+
+- [U25　材料科学、热力学与生成式设计](https://chenyang1999.github.io/BackToBasics/#u25)　轻一点会不会更软
+- [U26　计算物理、气象与地球系统](https://chenyang1999.github.io/BackToBasics/#u26)　同样的平均温度
+- [U27　医学成像、病理计算与证据评价](https://chenyang1999.github.io/BackToBasics/#u27)　把图块放回病例
+- [U28　运筹学、交通物流与服务系统](https://chenyang1999.github.io/BackToBasics/#u28)　最快的一段环节
+- [U29　人因工程、交互设计与自动化偏差](https://chenyang1999.github.io/BackToBasics/#u29)　一次更高分换来了什么
+- [U30　技术经济学、组织与制度设计](https://chenyang1999.github.io/BackToBasics/#u30)　省给谁的二十分钟
+- [U31　数字人文、考古与媒介鉴证](https://chenyang1999.github.io/BackToBasics/#u31)　五个网页只算几个证人
+- [U32　天文学、遥感与科学发现](https://chenyang1999.github.io/BackToBasics/#u32)　一颗忽明忽暗的星
+
+</details>
+
+<details><summary>游戏、设计与空间</summary>
+
+- [U33　游戏设计与游戏科学](https://chenyang1999.github.io/BackToBasics/#u33)　一道会劝退人的门
+- [U34　从零构建游戏引擎](https://chenyang1999.github.io/BackToBasics/#u34)　渲染慢了一拍
+- [U35　计算机图形学与技术美术](https://chenyang1999.github.io/BackToBasics/#u35)　一张看起来不对的贴图
+- [U36　工业设计与产品开发](https://chenyang1999.github.io/BackToBasics/#u36)　戴手套还能拧吗
+- [U37　声音设计与触觉交互](https://chenyang1999.github.io/BackToBasics/#u37)　节拍器和手柄谁落后
+- [U38　工程光学与视觉感知](https://chenyang1999.github.io/BackToBasics/#u38)　为什么侧身就看出了破绽
+- [U39　建筑与空间设计](https://chenyang1999.github.io/BackToBasics/#u39)　下午的窗边为什么更暗
+- [U40　土木工程与结构力学](https://chenyang1999.github.io/BackToBasics/#u40)　给模型桥换一种支撑
+
+</details>
+
+<details><summary>机器、能源与材料</summary>
+
+- [U41　汽车工程](https://chenyang1999.github.io/BackToBasics/#u41)　模型车转了一个直角
+- [U42　航空航天基础](https://chenyang1999.github.io/BackToBasics/#u42)　滑得远还是留空久
+- [U43　船舶与海洋工程](https://chenyang1999.github.io/BackToBasics/#u43)　同样载重，吃水一样吗
+- [U44　能源与动力工程](https://chenyang1999.github.io/BackToBasics/#u44)　散热器为什么只拖延了升温
+- [U45　电机与电力电子](https://chenyang1999.github.io/BackToBasics/#u45)　慢速大力和高速小力
+- [U46　MEMS 与传感器](https://chenyang1999.github.io/BackToBasics/#u46)　给静止的手柄画轨迹
+- [U47　精密仪器与光电工程](https://chenyang1999.github.io/BackToBasics/#u47)　显微镜的比例尺去哪了
+- [U48　高分子与先进材料](https://chenyang1999.github.io/BackToBasics/#u48)　柔软握把的两种测试
+
+</details>
+
+<details><summary>仿真、信息与思想</summary>
+
+- [U49　工程仿真与 CAE](https://chenyang1999.github.io/BackToBasics/#u49)　把网格变密还不够
+- [U50　数字孪生与工业软件](https://chenyang1999.github.io/BackToBasics/#u50)　数字孪生慢了半秒
+- [U51　农业工程与环境科学](https://chenyang1999.github.io/BackToBasics/#u51)　雨量传感器少报了吗
+- [U52　计算艺术与生成式设计](https://chenyang1999.github.io/BackToBasics/#u52)　曲线到底过不过控制点
+- [U53　量子物理与量子信息](https://chenyang1999.github.io/BackToBasics/#u53)　只看概率，能否认出状态
+- [U54　复杂系统与网络科学](https://chenyang1999.github.io/BackToBasics/#u54)　谁更容易被抽到
+- [U55　数理逻辑与自动推理](https://chenyang1999.github.io/BackToBasics/#u55)　找到一个能推翻规格的例子
+- [U56　科学哲学与技术发展史](https://chenyang1999.github.io/BackToBasics/#u56)　给两个解释各一次失败机会
+
+</details>
+
+## 学科地图
+
+[放大查看](media/framework.jpg) · [带章节链接的矢量 PDF](BackToBasics-Map.pdf)
 
 ![48 门共同基础课、56 个学科方向与五条 AI 主线](media/framework.jpg)
 
-[开篇网络梗图的公开转载页](https://www.ananlin.com/fun/lXPQp1Y7y8Kdm4Z65kSkM) · 原作者待考
+## 离线阅读与勘误
+
+下载并解压本仓库，打开 index.html 即可阅读正文和操作图表。三个独立实验在 labs 目录。使用支持 MathML 的新版浏览器阅读公式。阅读进度只保存在当前浏览器，清除本地存储会重置进度。
+
+项目有 AI 参与编写、绘图与复核。实验以题设和合成数据为主，不代表真实设备、市场或临床结果。欢迎在 [Issues](https://github.com/chenyang1999/BackToBasics/issues) 里附章节号、原句与可复算的反例。开篇为流传网络的两格梗图，[公开转载页](https://www.ananlin.com/fun/lXPQp1Y7y8Kdm4Z65kSkM)，原作者待考。
