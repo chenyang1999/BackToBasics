@@ -18,4 +18,10 @@
 下载仓库后，直接打开 labs 下面的 HTML 即可离线操作。演示用假设数据，数值实验和论文结论请分别核对。
 
 
+## 学科总图
+
+[放大看原图](media/framework.jpg) · [矢量 PDF](BackToBasics-Map.pdf)
+
+![48 门共同基础课、56 个学科方向与五条 AI 主线](media/framework.jpg)
+
 [开篇网络梗图的公开转载页](https://www.ananlin.com/fun/lXPQp1Y7y8Kdm4Z65kSkM) · 原作者待考
