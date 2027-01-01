@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>哪几局留在分母里？｜回归基本功</title>
+<style>
+:root{--ink:#0b263e;--blue:#061f35;--navy:#00172b;--soft:#506579;--paper:#f4f7f7;--line:#d6e2e4;--mint:#0d7a75;--coral:#b74720;--light:#dff4ee;--peach:#ffeadf;--grey:#e7eef0;--num:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}button,input{font:inherit;accent-color:var(--mint)}button{cursor:pointer;color:inherit;touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #eb8638;outline-offset:4px}h1,h2,h3,p,figure{margin:0}a{color:inherit}header{background:radial-gradient(ellipse at 90% 70%,#10445a00 12%,#02192e 75%),linear-gradient(120deg,#02192e 30%,#094154);color:#fff;overflow:hidden}.wrap{width:min(1088px,92%);margin:auto}.hero{position:relative;padding:30px 0 38px;isolation:isolate}.brand,.tag{font-weight:700;letter-spacing:.12em;font-size:13px}.brand{color:#80e4cf}.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.3;letter-spacing:.01em;margin:22px 0 12px}.hero p{color:#d4e2e8;max-width:70%;font-size:17px}.gauge{position:absolute;width:300px;right:0;top:0;z-index:-1}.nav{display:flex;flex-wrap:wrap;gap:22px;margin-top:21px}.nav a{font-size:14px;text-decoration:none;border-bottom:1px solid #639592;color:#edfffc;padding-bottom:3px}.nav a:hover{border-color:#ffb383}.nav b{color:#77e6cd;font-family:var(--num);margin-right:7px}.chapter{padding:38px 0 18px;scroll-margin-top:8px}.tag{color:var(--mint)}h2{font-size:clamp(23px,3.2vw,31px);line-height:1.45;margin:5px 0 9px}h3{font-size:17px}.intro,.muted{color:var(--soft)}.intro{max-width:54em;margin-bottom:19px}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 12px #122e4305;overflow:hidden}.grid{display:grid;grid-template-columns:300px minmax(0,1fr)}.side{background:#fafcfc;border-right:1px solid var(--line)}.side,.body{padding:25px}.choices{display:grid;gap:10px;margin:15px 0}.choice{display:flex;align-items:center;justify-content:space-between;gap:10px;background:white;border:1px solid var(--line);padding:13px 14px;text-align:left;border-radius:10px}.choice span{font-weight:650;font-size:16px}.choice small{display:block;font-weight:400;color:var(--soft);font-size:13px}.choice b{font:700 22px var(--num);white-space:nowrap}.choice[aria-pressed=true]{background:var(--light);box-shadow:inset 0 0 0 1px var(--mint);border-color:var(--mint);color:#075c58}.choice[aria-pressed=true] b{color:var(--mint)}.muted,figcaption,.foot{font-size:14px;line-height:1.7}figcaption{color:var(--soft);text-align:center;margin-top:5px}.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--soft);margin-bottom:15px}.key{display:inline-flex;align-items:center;gap:6px}.key i{width:11px;height:11px;border-radius:50%;display:inline-block}.hot i{background:#dc6236}.cold i{background:var(--mint)}.off i{background:#d3dfe4}.records{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;list-style:none;padding:0;margin:0}.records li{padding:12px 1px 10px;background:#f2f5f6;border:1px solid #e6edef;text-align:center;border-radius:9px;line-height:1.65;color:#647580;transition:background .2s ease,border-color .2s ease}.records strong{display:block;font:650 21px var(--num);margin-bottom:7px}.records span{display:block;font-size:13px}.records .both{background:var(--peach);border-color:#efab8b;color:#9f3514}.records .kept{background:var(--light);border-color:#8bcec3;color:#086661}.answer{border-top:1px solid var(--line);background:#f8fbfb;padding:19px 25px;display:flex;align-items:center;justify-content:space-between;gap:20px}.answer p{font-size:15px}.answer .big{font:700 28px/1.25 var(--num);color:var(--mint);white-space:nowrap}.answer h3{margin-bottom:3px}.slider{margin:19px 0}.slider label{display:flex;align-items:baseline;justify-content:space-between;font-weight:550;font-size:15px}.slider output{color:var(--mint);font:700 19px var(--num)}input[type=range]{display:block;width:100%;height:30px;margin:4px 0;cursor:ew-resize}.hint{padding-top:15px;border-top:1px solid var(--line)}.tools{display:flex;align-items:center;justify-content:space-between;gap:9px}.reset{font-size:14px;font-weight:600;color:var(--mint);border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;padding:6px 1px}.scope{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 15px}.scope strong{font-size:15px;margin-right:3px}.scope button{background:#fff;border:1px solid #c4d3d6;font-size:14px;line-height:1.3;padding:9px 13px;border-radius:999px}.scope button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}.figures{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;align-items:end}.figures svg{display:block;width:100%;height:auto;margin:auto;overflow:visible}.dots{max-width:230px}.tree{max-width:390px}.tree text{font-family:inherit;font-weight:600}.tree .measure{font-family:var(--num);font-size:16px;font-weight:700}.fraction{display:inline-grid;align-items:center;text-align:center;line-height:1.65;min-width:2.5em;vertical-align:middle}.fraction span:first-child{border-bottom:1px solid currentColor}.formula{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:16px;font-weight:550;margin:12px 0 16px}.result{color:#fff;background:var(--blue);padding:22px 25px}.result h3{color:#97e9d9}.result p{font-size:15px;color:#e3eff2}.number{font:700 24px var(--num);color:#ffb08f}.darkcell{color:#9ef4e3}.foot{color:var(--soft);padding:22px 0 40px;display:flex;justify-content:space-between;align-items:center;gap:20px}.foot a{white-space:nowrap;color:var(--mint)}
+@media (max-width:940px){.grid{grid-template-columns:265px minmax(0,1fr)}.side,.body{padding:20px}.figures{gap:10px}.gauge{right:-54px;opacity:.65}.records{gap:6px}.records span{font-size:12px}.legend{gap:10px}.tree text{font-size:16px}}
+@media (max-width:810px){.grid{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line)}.choices{grid-template-columns:1fr 1fr}.gauge{opacity:.25}.hero p{max-width:95%}.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.slider{margin:11px 0}.slider label{flex-wrap:wrap;gap:6px}.figures{gap:22px}.records span{font-size:13px}}
+@media (max-width:565px){body{font-size:15px}.hero{padding:23px 0 28px}.hero h1{font-size:clamp(24px,7vw,32px);margin:16px 0 10px}.hero p{font-size:15px}.gauge{right:-115px;top:3px;width:250px;opacity:.19}.chapter{padding:26px 0 10px}.nav{gap:15px}.nav a{font-size:13px}.side,.body,.answer,.result{padding:17px 15px}.choices{gap:8px;margin:11px 0}.choice{display:block;padding:9px 10px}.choice span{font-size:15px}.choice b{display:block;margin-top:7px}.choice small{font-size:12px}.records{grid-template-columns:repeat(4,1fr)}.records li{padding:9px 0 7px}.records strong{font-size:17px;margin-bottom:5px}.records span{font-size:12px}.legend{gap:7px 13px;font-size:12px}.answer{align-items:flex-start;flex-direction:column;gap:9px}.answer .big{font-size:24px}.sliders{display:block}.slider{margin:9px 0}.slider output{font-size:18px}.slider input{margin:0}.figures{gap:15px;grid-template-columns:1fr}.dots{max-width:210px}.tree{max-width:360px}.scope{gap:7px}.scope button{padding:8px 10px}.scope strong{font-size:14px}.formula{font-size:14px;gap:8px}.result p,.answer p{font-size:14px}.number{font-size:21px}.muted,figcaption,.foot{font-size:13px}.foot{padding-bottom:28px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="wrap hero">
+    <div class="brand">回归基本功　/　概率实验室</div>
+    <h1>哪几局留在分母里？</h1>
+    <p>先从十二局录像里挑出你知道的那一组。再换一百份上场机会，看看一场胜利能透露多少信息。</p>
+    <nav class="nav" aria-label="实验目录"><a href="#condition"><b>14</b>条件概率 ↓</a><a href="#bayes"><b>16</b>贝叶斯法则 ↓</a></nav>
+    <svg class="gauge" aria-hidden="true" viewBox="0 0 300 250" fill="none">
+      <circle cx="150" cy="158" r="112" stroke="#93eed6" opacity=".25" stroke-dasharray="2 7"/>
+      <path d="M58 185a96 96 0 1 1 184 0" stroke="#235467" stroke-width="18" stroke-linecap="round"/>
+      <path d="M168 64a96 96 0 0 1 61 39" stroke="#4ddac0" stroke-width="18" stroke-linecap="round"/>
+      <circle cx="150" cy="158" r="72" stroke="#89d8ce" opacity=".62" stroke-dasharray="2 9"/>
+      <path d="M141 173 208 76" stroke="#ff9169" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="150" cy="158" r="11" fill="#ff9169" stroke="#0b2e44" stroke-width="4"/>
+    </svg>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>此页使用本地脚本更新图形。请在支持 JavaScript 的浏览器中打开。</noscript>
+  <section class="chapter" id="condition">
+    <div class="tag">第 14 章　/　条件概率</div>
+    <h2>又快又准的三局，该除以几？</h2>
+    <p class="intro">从十二局已确认的录像中等机会抽一局。两秒内确认算「快」，停在青区算「通关」。点选下面的问题，观察哪些局号被排除。</p>
+    <div class="panel">
+      <div class="grid">
+        <div class="side">
+          <h3>先听到哪条消息？</h3>
+          <div class="choices" role="group" aria-label="选择已知条件">
+            <button class="choice" id="givenWin" aria-pressed="true"><span>已知通关<small>猜按得快不快</small></span><b>3 / 7</b></button>
+            <button class="choice" id="givenFast" aria-pressed="false"><span>已知按得快<small>猜有没有通关</small></span><b>3 / 5</b></button>
+          </div>
+          <p class="muted">竖线右边放已知条件。先看哪些局还留着，再问其中有几局同时满足另一项。</p>
+        </div>
+        <div class="body">
+          <div class="legend"><span class="key hot"><i></i>两项都符合</span><span class="key cold"><i></i>只符合已知条件</span><span class="key off"><i></i>排除</span></div>
+          <ol class="records" id="records" aria-label="十二局原始录像按局号排列"></ol>
+        </div>
+      </div>
+      <div class="answer" aria-live="polite" aria-atomic="true">
+        <div><h3 id="condFormula"></h3><p class="muted" id="condExplain"></p></div>
+        <div class="big" id="condPercent"></div>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" id="bayes">
+    <div class="tag">第 16 章　/　贝叶斯法则</div>
+    <h2 id="bayesHeading">这场胜利有多大可能来自熟练玩家？</h2>
+    <p class="intro">每次先抽一位玩家，再记录一局。拖动滑块改变熟练玩家的比例和两组胜率。试把熟练占比从 10% 调到 20%，看看两组各贡献多少胜局。</p>
+    <div class="panel">
+      <div class="grid">
+        <div class="side">
+          <div class="tools"><h3>调整玩家构成</h3><button type="button" id="reset" class="reset">恢复例题</button></div>
+          <div class="sliders">
+            <div class="slider"><label for="prior">熟练占比（先验）<output for="prior" id="priorOut">10%</output></label><input type="range" id="prior" min="0" max="100" step="1" value="10"></div>
+            <div class="slider"><label for="skilled">熟练玩家胜率<output for="skilled" id="skilledOut">80%</output></label><input type="range" id="skilled" min="0" max="100" step="1" value="80"></div>
+            <div class="slider"><label for="novice">新手胜率<output for="novice" id="noviceOut">20%</output></label><input type="range" id="novice" min="0" max="100" step="1" value="20"></div>
+          </div>
+          <p class="muted hint">每点代表一份机会，合计一百份。彩色部分满足所选条件。小数表示每百人的预期份数，分色的点按面积显示。</p>
+        </div>
+        <div class="body">
+          <div class="scope" role="group" aria-label="选择观察到的成绩"><strong>已经看见</strong><button id="obsWon" aria-pressed="true">通关</button><button id="obsLost" aria-pressed="false">未通关</button></div>
+          <div class="legend"><span class="key hot"><i></i><span id="legendH"></span></span><span class="key cold"><i></i><span id="legendN"></span></span><span class="key off"><i></i>排除</span></div>
+          <div class="figures">
+            <figure>
+              <svg class="dots" id="dots" role="img" viewBox="0 0 240 240" aria-label="一百份上场机会"></svg>
+              <figcaption>从左到右，先熟练，后新手</figcaption>
+            </figure>
+            <figure>
+              <svg id="tree" class="tree" role="img" viewBox="0 0 356 213" aria-label="按玩家类型及胜负拆分的频数图"></svg>
+              <figcaption>先看出场份数，再看各组的胜负</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <h3 id="posteriorTitle"></h3>
+        <div class="formula" id="posteriorMath"></div>
+        <p id="posteriorExplain"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot"><span>回归基本功　·　离散结构、概率与实验</span><a href="#top">回到开头 ↑</a></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const fmt=n=>String(Math.round(n*100)/100);
+const pct=x=>fmt(100*x)+'%';
+const bothBtns=(a,b,v)=>{
+  el(a).setAttribute('aria-pressed',String(v));
+  el(b).setAttribute('aria-pressed',String(!v));
+};
+const games=Array.from({length:12},(_,i)=>({id:i+1,won:i<7,fast:i%2===1&&i<10}));
+function conditional(winFirst){
+  bothBtns('givenWin','givenFast',winFirst);
+  const known=winFirst?'通关':'快', target=winFirst?'快':'通关';
+  let kept=0, joint=0;
+  const ids=[];
+  el('records').innerHTML=games.map(g=>{
+    const stays=winFirst?g.won:g.fast;
+    const both=g.won&&g.fast;
+    if(stays) kept++;
+    if(both){joint++;ids.push(g.id)}
+    const cls=both?'both':stays?'kept':'outside';
+    const state=both?'符合两项':stays?'只符合条件':'排除';
+    const x=g.won?'通关':'未过', y=g.fast?'快':'慢';
+    return '<li class="'+cls+'" aria-label="第'+g.id+'局，'+x+'，'+y+'，'+state+'"><strong>'+String(g.id).padStart(2,'0')+'</strong><span>'+x+' · '+y+'</span></li>';
+  }).join('');
+  el('condFormula').textContent='P('+target+'｜'+known+') = '+joint+' / '+kept;
+  el('condPercent').textContent=pct(joint/kept);
+  el('condExplain').textContent='留下 '+kept+' 局作分母。第 '+ids.join('、')+' 局都又快又准，分子仍是 '+joint+'。';
+}
+el('givenWin').onclick=()=>conditional(true);
+el('givenFast').onclick=()=>conditional(false);
+conditional(true);
+
+const coral='#d95c31', teal='#0b8881', blank='#dde7eb';
+let observeWin=true;
+const controls=['prior','skilled','novice'];
+// 每份拆作 100 个整数单位，避免在接近零时误判分母。
+function counts(h,a,b,win){
+  const n=100-h, hw=h*a, nw=n*b, hl=100*h-hw, nl=100*n-nw;
+  return {h,n,hw,hl,nw,nl,u:win?hw:hl,v:win?nw:nl};
+}
+// 平行弦裁出的圆弓面积占比为 (acos(c)-c sqrt(1-c²))/π，二分求弦高。
+function fillHeight(p){
+  let lo=-1,hi=1;
+  for(let i=0;i<30;i++){
+    const c=(lo+hi)/2;
+    if((Math.acos(c)-c*Math.sqrt(1-c*c))/Math.PI>p) lo=c;
+    else hi=c;
+  }
+  return 9*(1-(lo+hi)/2);
+}
+function paintDots(d,label){
+  let s='';
+  for(let i=0;i<100;i++){
+    const h=i<d.h, local=h?i:i-d.h, weight=h?d.u:d.v;
+    const w=Math.min(100,Math.max(0,weight-100*local));
+    const x=(i%10)*24+12,y=Math.floor(i/10)*24+12;
+    const color=h?coral:teal;
+    let fill=w===100?color:blank;
+    if(w>0&&w<100){
+      const at=1-fillHeight(w/100)/18;
+      s+='<defs><linearGradient id="g'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="'+at+'" stop-color="'+blank+'"/><stop offset="'+at+'" stop-color="'+color+'"/></linearGradient></defs>';
+      fill='url(#g'+i+')';
+    }
+    s+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+fill+'" data-count="'+w+'" data-type="'+(h?'H':'N')+'"><title>'+(h?'熟练':'新手')+' · '+label+' '+fmt(w/100)+' 份</title></circle>';
+  }
+  el('dots').innerHTML=s;
+  el('dots').setAttribute('aria-label','一百份机会中，熟练'+label+' '+fmt(d.u/100)+' 份，新手'+label+' '+fmt(d.v/100)+' 份');
+}
+function paintTree(d){
+  const colorMap={base:['#edf3f6','#1d4055'],h:['#ffeadf','#a63e1b'],n:['#ddf3ee','#04635e'],off:['#f0f3f4','#627682']};
+  const node=(x,y,width,title,num,color)=>{
+    const [bg,ink]=colorMap[color];
+    return '<g transform="translate('+x+' '+y+')"><rect x="'+(-width/2)+'" y="-22" width="'+width+'" height="44" rx="8" fill="'+bg+'"/><text fill="'+ink+'" font-size="14" x="0" y="-4" text-anchor="middle">'+title+'</text><text class="measure" x="0" y="15" fill="'+ink+'" text-anchor="middle">'+fmt(num)+'</text></g>';
+  };
+  const edge=(x,y,a,b,color)=>'<path d="M'+x+' '+y+' C'+(x+23)+' '+y+' '+(a-23)+' '+b+' '+a+' '+b+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linecap="round"/>';
+  let s=edge(66,106,132,54,d.h?coral:blank)+edge(66,106,132,158,d.n?teal:blank);
+  const leaves=[['通关',d.hw],['未过',d.hl],['通关',d.nw],['未过',d.nl]];
+  leaves.forEach(([name,val],i)=>{
+    const h=i<2, active=(i%2===0)===observeWin, y=28+i*52;
+    s+=edge(206,h?54:158,262,y,active&&val?(h?coral:teal):blank);
+    s+=node(306,y,88,name,val/100,active?(h?'h':'n'):'off');
+  });
+  s+=node(34,106,64,'全部',100,'base')+node(169,54,74,'熟练',d.h,'h')+node(169,158,74,'新手',d.n,'n');
+  el('tree').innerHTML=s;
+  el('tree').setAttribute('aria-label','熟练 '+d.h+' 份，其中通关 '+fmt(d.hw/100)+'，未过 '+fmt(d.hl/100)+'。新手 '+d.n+' 份，其中通关 '+fmt(d.nw/100)+'，未过 '+fmt(d.nl/100)+'。');
+}
+const fraction=(top,bottom)=>'<span class="fraction" role="img" aria-label="'+top+' 除以括号内的 '+bottom+'"><span>'+top+'</span><span>'+bottom+'</span></span>';
+function renderBayes(){
+  const [h,a,b]=controls.map(id=>{
+    const value=Number(el(id).value);
+    el(id+'Out').textContent=value+'%';
+    el(id).setAttribute('aria-valuetext',value+'%');
+    return value;
+  });
+  const d=counts(h,a,b,observeWin), label=observeWin?'通关':'未通关';
+  const total=d.u+d.v, u=fmt(d.u/100),v=fmt(d.v/100);
+  bothBtns('obsWon','obsLost',observeWin);
+  el('bayesHeading').textContent='这场'+(observeWin?'胜利':'失利')+'有多大可能来自熟练玩家？';
+  el('legendH').textContent='熟练'+label+' '+u;
+  el('legendN').textContent='新手'+label+' '+v;
+  paintDots(d,label);
+  paintTree(d);
+  el('posteriorTitle').textContent='已知'+label+'，来自熟练玩家的概率是多少？';
+  const math=el('posteriorMath'), info=el('posteriorExplain');
+  if(!total){
+    math.innerHTML='<span>P(熟练｜'+label+')</span><span class="number">未定义</span>';
+    info.textContent='在这组设置下，'+label+'的机会为零。没有一份可以留下作分母。切换观察结果，或调整有玩家出场的那一组胜率。';
+    return;
+  }
+  const hTerm=h+' × '+(observeWin?a:100-a)+'%',nTerm=d.n+' × '+(observeWin?b:100-b)+'%';
+  const exact=(d.u*10000)%total===0;
+  math.innerHTML='<span>P(熟练｜'+label+')</span><span>=</span>'+fraction(hTerm,hTerm+' + '+nTerm)+'<span>=</span>'+fraction(u,u+' + '+v)+'<span class="number">'+(exact?'= ':'≈ ')+pct(d.u/total)+'</span>';
+  const shift=d.u*100-h*total;
+  const change=shift>0?'高于':shift<0?'低于':'等于';
+  info.textContent='只留下'+label+'的 '+fmt(total/100)+' 份。其中 '+u+' 份来自熟练玩家，'+v+' 份来自新手。看到结果后，熟练玩家所占比例'+change+'先验的 '+h+'%。';
+}
+controls.forEach(id=>el(id).addEventListener('input',renderBayes));
+el('obsWon').onclick=()=>{observeWin=true;renderBayes()};
+el('obsLost').onclick=()=>{observeWin=false;renderBayes()};
+el('reset').onclick=()=>{
+  controls.forEach((id,i)=>{el(id).value=[10,80,20][i]});
+  observeWin=true;
+  renderBayes();
+};
+renderBayes();
+</script>
+</body>
+</html>
