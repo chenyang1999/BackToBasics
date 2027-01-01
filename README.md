@@ -2,7 +2,7 @@
 
 # 回归基本功 · Back to Basics
 
-**[下载《回归基本功》520 页 PDF](BackToBasics.pdf)　｜　[打开在线读本](https://chenyang1999.github.io/BackToBasics/)　｜　[搜索课程](https://chenyang1999.github.io/BackToBasics/#catalog)　｜　[知识地图](BackToBasics-Map.pdf)**
+**[打开在线读本](https://chenyang1999.github.io/BackToBasics/)　｜　[搜索课程](https://chenyang1999.github.io/BackToBasics/#catalog)　｜　[知识地图](BackToBasics-Map.pdf)**
 
 > “钻木取火一班”刚毕业，面试官掏出个打火机，说了句“按一下就着”。
 
@@ -11,6 +11,10 @@
 我当然会用打火机。可要是连一只电阻为什么放在那儿都讲不明白，AI 画错了电路板，我怎么知道？于是我打算让 AI 陪我，把那些大家觉得有了 AI 就不用学的东西，正儿八经地学一遍。
 
 这是一本公开的中文自学读本。每节课从一件具体的事开始，给出可以手算的例子，留一道能推翻直觉的小题。书名借了大乱斗里的梗。项目与游戏官方无关。
+
+## 数学基础 · 离散结构、概率与实验
+
+[先读第一章 · 18 页图解样章](Discrete-Sample.pdf)　明明停在青区，怎么没得分？用两次操作分清三种判分程序。
 
 ## 从这里开始
 
@@ -147,3 +151,7 @@
 下载并解压本仓库，打开 index.html 即可阅读正文和操作图表。三个独立实验在 labs 目录。使用支持 MathML 的新版浏览器阅读公式。阅读进度只保存在当前浏览器，清除本地存储会重置进度。
 
 项目有 AI 参与编写、绘图与复核。实验以题设和合成数据为主，不代表真实设备、市场或临床结果。欢迎在 [Issues](https://github.com/chenyang1999/BackToBasics/issues) 里附章节号、原句与可复算的反例。
+
+## 许可
+
+项目原创教材、代码、绘图配方与编书工作流采用 [MIT + No Capture License 1.1](LICENSE)（LicenseRef-MITNC-1.1）。[上游文本](https://github.com/the-shop/mitnc/tree/v1.1) 对特定主体及使用场景设有限制。请保留完整许可与署名。开篇网络梗图、引用的外部资料、第三方工具和字体的权利归各自权利人，本项目不为其另行授权。
