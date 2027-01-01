@@ -2,7 +2,7 @@
 
 # 回归基本功 · Back to Basics
 
-**[打开在线读本](https://chenyang1999.github.io/BackToBasics/)　｜　[搜索课程](https://chenyang1999.github.io/BackToBasics/#catalog)　｜　[知识地图](BackToBasics-Map.pdf)**
+**[下载《回归基本功》520 页 PDF](BackToBasics.pdf)　｜　[打开在线读本](https://chenyang1999.github.io/BackToBasics/)　｜　[搜索课程](https://chenyang1999.github.io/BackToBasics/#catalog)　｜　[知识地图](BackToBasics-Map.pdf)**
 
 > “钻木取火一班”刚毕业，面试官掏出个打火机，说了句“按一下就着”。
 
@@ -136,7 +136,7 @@
 
 ## 学科地图
 
-[放大查看](media/framework.jpg) · [带章节链接的矢量 PDF](BackToBasics-Map.pdf)
+[项目介绍图](media/project.jpg) · [放大查看](media/framework.jpg) · [带章节链接的矢量 PDF](BackToBasics-Map.pdf)
 
 ![48 门共同基础课、56 个学科方向与五条 AI 主线](media/framework.jpg)
 
