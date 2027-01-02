@@ -1,0 +1,647 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从架构图到正文 · 回归基本功</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;font:16px/1.75 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;color:#132f42}header{background:#0b2333;color:#fff}main,.wrap,footer{width:min(1060px,92vw);margin:auto}a{color:#00665f;text-underline-offset:.23em}a:hover{text-decoration-thickness:2px}header a{color:#e7f3ee}nav,.nav,.selectors,.paper,.terms{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px}nav{padding:18px 0;justify-content:space-between;border-bottom:1px solid #385057;font-size:14px}nav b{font-size:17px;letter-spacing:.12em}.intro{padding:30px 0 34px}.intro p{margin:8px 0 0;color:#c5d9db;max-width:48em}h1,h2{margin:0;line-height:1.36}h1{font-size:clamp(29px,4vw,43px)}h2{font-size:20px}.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 22px;margin-top:22px}.meter a{display:block;background:#17374c;border-radius:9px;padding:11px 17px;text-decoration:none;border:1px solid #2d505c}.meter a:hover{border-color:#ffce8d}.meter b{font-size:26px;color:#ffd49c;display:block;line-height:1.4}.meter span{display:block;font-size:14px}.method{margin:19px 0;font-size:15px}.method p{margin:7px 0}.method b{color:#934014}
+.controls{background:#f6f6ef;padding:12px 0;border-bottom:1px solid #b0c2c1;position:sticky;top:0;z-index:2}.selectors{gap:7px}
+button,input,select{color:inherit;font:inherit;padding:8px 13px;border:1px solid #a5bab9;border-radius:8px;background:white;min-height:44px}button{cursor:pointer;font-size:15px}button[aria-pressed=true]{background:#00675f;color:white;border-color:#00675f}button:hover{border-color:#00675f}input{flex:1;min-width:210px}:focus-visible{outline:3px solid #ee9745;outline-offset:3px}#count{color:#435b61;font-size:14px;margin:8px 0 0}article{scroll-margin-top:126px;padding:20px 20px 19px;background:white;border:1px solid #d6dfdc;border-radius:10px;margin:12px 0}article:target{border:2px solid #c7682a}article p{margin:7px 0 9px;color:#304a54}.cat{font-size:14px;color:#506668;margin-bottom:6px}.cat b{color:#00675f;letter-spacing:.06em}.tag{display:inline-block;vertical-align:middle;background:#e3f1eb;color:#085951;border-radius:7px;font:500 13px/1.8 system-ui;padding:2px 9px;margin-left:7px}.tag.gap{background:#fff0dc;color:#91420c}.paper{font-size:15px}.terms{margin:9px 0;gap:7px}.terms>*{background:#eef5f3;padding:3px 10px;border-radius:6px}.terms .empty{background:#fbefe1;color:#844211}details{font-size:14px;margin-top:10px}summary{cursor:pointer;color:#375965}small{font-size:13px;color:#53656b}footer{padding:15px 0 34px}
+@media(max-width:820px){.controls{position:static}input{width:100%;flex-basis:100%}article{scroll-margin-top:10px}.meter{gap:6px}.meter a{padding:9px}.meter b{font-size:20px}.meter span{font-size:13px}.nav,.paper{gap:6px 11px}.selectors button{font-size:14px;padding-inline:10px}}@media(max-width:480px){.meter{grid-template-columns:1fr}.meter a{display:flex;align-items:center;gap:15px;padding:6px 10px}.meter b{min-width:83px}.intro{padding:20px 0}article{padding:14px}}
+</style></head><body><header><div class="wrap">
+<nav><b>回归基本功</b><div class="nav"><a href="通读本.html">读通读本</a><a href="index.html">十册书架</a><a href="../media/framework.jpg">原架构图</a><a href="编写进度.html">进度与甘特图</a></div></nav>
+<div class="intro"><h1>从架构图到正文</h1><p>按图中顺序找一门课。先在通读本看例子，再打开分册看推导。下方数字表示十册中找到代表性讲解或算例的条目数。</p>
+<div class="meter"><a href="#F01"><b>47 / 48</b><span>共同基础课</span></a><a href="#U01"><b>54 / 56</b><span>分科方向</span></a><a href="#A01"><b>46 / 46</b><span>五条 AI 主线的问题</span></a></div></div>
+</div></header><main>
+<div class="method"><p><b>三处还需补深。</b> <a href="#F40">网络同步与实时仿真</a>、<a href="#U27">医学成像与计算病理</a>、<a href="#U47">精密仪器与光电工程</a> 在十册里只找到相关内容。联机回滚可先读<a href="通读本.html#b10-7">通读本第 100 页</a>。</p>
+<p>通读本含 12 组基础、56 章分科。五条 AI 主线另有<a href="../AI-Five-Tracks.pdf#page=3">专题讲义</a>。同一知识会出现在不同层，三组数字分别统计。每项核对一处正文，单个算例无法代表全门课程的深度。</p>
+<details><summary>怎样理解分科图中的 511 个细目</summary><p>逐格按分隔点计数，保留重复条目和组合词。去掉十册目录和标题，统一大小写、空白和连接符后，315 项找到原词，另有 196 项待按别名、拆分概念或遗漏情况复查。命中只提供检索线索。比如「可观测与可控制」可能拆成两节讲，即使原词没有出现，仍能找到对应推导。</p></details></div>
+<div class="controls"><div class="selectors" role="group" aria-label="筛选架构条目">
+<button data-mode="all" aria-pressed="true">全部</button><button data-mode="F" aria-pressed="false">基础课</button><button data-mode="U" aria-pressed="false">分科方向</button><button data-mode="A" aria-pressed="false">AI 主线</button><button data-mode="gap" aria-pressed="false">待补深</button>
+<input type="search" id="q" aria-label="搜索课程或细目" placeholder="搜课程、细目或章号，如 Mamba"><button id="clear">重置</button></div>
+<div id="count" role="status">150 个条目</div></div>
+<article id="F01" data-part="F" data-gap="0"><div class="cat"><b>F01</b>　数学建模与数值计算</div>
+<h2>微积分与常微分方程 <span class="tag">有讲解或算例</span></h2><p>从降温的变化率和初始温度解出温度曲线，积分见第14章。</p>
+<div class="paper"><a href="通读本.html#b01-1">通读本第 13 页</a><a target="_blank" rel="noopener" href="基础正文/01/正文.html#ch16">01 数学与基础科学 · 第 16 章　初值问题 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/01/数学与基础科学-校读稿.pdf#page=243">分册 PDF 第 243 页</a></div></article>
+<article id="F02" data-part="F" data-gap="0"><div class="cat"><b>F02</b>　数学建模与数值计算</div>
+<h2>线性代数与解析几何 <span class="tag">有讲解或算例</span></h2><p>把物理向量写成不同基底的坐标，屏幕坐标的线性变换见第8章。</p>
+<div class="paper"><a href="通读本.html#b01-3">通读本第 15 页</a><a target="_blank" rel="noopener" href="基础正文/01/正文.html#ch6">01 数学与基础科学 · 第 6 章　向量与坐标 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/01/数学与基础科学-校读稿.pdf#page=77">分册 PDF 第 77 页</a></div></article>
+<article id="F03" data-part="F" data-gap="0"><div class="cat"><b>F03</b>　数学建模与数值计算</div>
+<h2>数值分析 <span class="tag">有讲解或算例</span></h2><p>用降温例子区分局部和全局截断误差，再用步长验算离散稳定性。</p>
+<div class="paper"><a href="通读本.html#b01-5">通读本第 17 页</a><a target="_blank" rel="noopener" href="基础正文/01/正文.html#ch20">01 数学与基础科学 · 第 20 章　误差与稳定性 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/01/数学与基础科学-校读稿.pdf#page=309">分册 PDF 第 309 页</a></div></article>
+<article id="F04" data-part="F" data-gap="0"><div class="cat"><b>F04</b>　数学建模与数值计算</div>
+<h2>数值线性代数与科学计算 <span class="tag">有讲解或算例</span></h2><p>用奇异值和条件数估计读数扰动在求解中会放大多少，消元算例见第7章。</p>
+<div class="paper"><a href="通读本.html#b01-7">通读本第 19 页</a><a target="_blank" rel="noopener" href="基础正文/01/正文.html#ch10">01 数学与基础科学 · 第 10 章　特征方向与奇异值 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/01/数学与基础科学-校读稿.pdf#page=143">分册 PDF 第 143 页</a></div></article>
+<article id="F05" data-part="F" data-gap="0"><div class="cat"><b>F05</b>　离散结构、概率与实验</div>
+<h2>离散数学与逻辑 <span class="tag">有讲解或算例</span></h2><p>用真假赋值和集合包含检验两条规则的等价性，递推和图见第2章。</p>
+<div class="paper"><a href="通读本.html#b02-1">通读本第 22 页</a><a target="_blank" rel="noopener" href="基础正文/01/正文.html#ch1">01 数学与基础科学 · 第 1 章　逻辑与集合 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/01/数学与基础科学-校读稿.pdf#page=5">分册 PDF 第 5 页</a></div></article>
+<article id="F06" data-part="F" data-gap="0"><div class="cat"><b>F06</b>　离散结构、概率与实验</div>
+<h2>概率论与随机过程 <span class="tag">有讲解或算例</span></h2><p>把两次尝试的联合概率拆成条件概率，随机游走和序列依赖见第38章。</p>
+<div class="paper"><a href="通读本.html#b02-3">通读本第 24 页</a><a target="_blank" rel="noopener" href="基础正文/01/正文.html#ch3">01 数学与基础科学 · 第 3 章　条件概率与分布 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/01/数学与基础科学-校读稿.pdf#page=35">分册 PDF 第 35 页</a></div></article>
+<article id="F07" data-part="F" data-gap="0"><div class="cat"><b>F07</b>　离散结构、概率与实验</div>
+<h2>数理统计与实验设计 <span class="tag">有讲解或算例</span></h2><p>按玩家随机分配版本，算首次通关率的差和置信区间，并区分缺失记录与抽样误差。</p>
+<div class="paper"><a href="通读本.html#b02-5">通读本第 26 页</a><a target="_blank" rel="noopener" href="基础正文/01/正文.html#ch5">01 数学与基础科学 · 第 5 章　完整实验 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/01/数学与基础科学-校读稿.pdf#page=63">分册 PDF 第 63 页</a></div></article>
+<article id="F08" data-part="F" data-gap="0"><div class="cat"><b>F08</b>　离散结构、概率与实验</div>
+<h2>因果推断与统计决策 <span class="tag">有讲解或算例</span></h2><p>对不同难度分层并加权，比较统一推行两种策略的干预效果。</p>
+<div class="paper"><a href="通读本.html#b02-7">通读本第 28 页</a><a target="_blank" rel="noopener" href="基础正文/01/正文.html#ch4">01 数学与基础科学 · 第 4 章　推断与因果 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/01/数学与基础科学-校读稿.pdf#page=49">分册 PDF 第 49 页</a></div></article>
+<article id="F09" data-part="F" data-gap="0"><div class="cat"><b>F09</b>　工程力学与机构</div>
+<h2>理论力学 <span class="tag">有讲解或算例</span></h2><p>画力臂并算克服静摩擦所需的手指推力，受力图和转动惯量分别见第1、4章。</p>
+<div class="paper"><a href="通读本.html#b03-1">通读本第 31 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch2">06 机械与工业设计 · 第 2 章　静力矩 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=18">分册 PDF 第 18 页</a></div></article>
+<article id="F10" data-part="F" data-gap="0"><div class="cat"><b>F10</b>　工程力学与机构</div>
+<h2>材料力学 <span class="tag">有讲解或算例</span></h2><p>随支点位置重画剪力与弯矩图，定位受弯梁的危险截面。</p>
+<div class="paper"><a href="通读本.html#b03-3">通读本第 33 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch16">06 机械与工业设计 · 第 16 章　弯曲 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=165">分册 PDF 第 165 页</a></div></article>
+<article id="F11" data-part="F" data-gap="0"><div class="cat"><b>F11</b>　工程力学与机构</div>
+<h2>机械原理与设计 <span class="tag">有讲解或算例</span></h2><p>用齿数求转速和转向，并判断惰轮对传动比的影响，连杆与支承见第6、31章。</p>
+<div class="paper"><a href="通读本.html#b03-5">通读本第 35 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch32">06 机械与工业设计 · 第 32 章　齿轮比 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=329">分册 PDF 第 329 页</a></div></article>
+<article id="F12" data-part="F" data-gap="0"><div class="cat"><b>F12</b>　工程力学与机构</div>
+<h2>振动、接触与多体动力学 <span class="tag">有讲解或算例</span></h2><p>由弹簧、质量和阻尼估算固有频率及回弹衰减，碰撞冲量和约束见第07册第3章。</p>
+<div class="paper"><a href="通读本.html#b03-7">通读本第 37 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch37">06 机械与工业设计 · 第 37 章　弹簧与阻尼 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=380">分册 PDF 第 380 页</a></div></article>
+<article id="F13" data-part="F" data-gap="0"><div class="cat"><b>F13</b>　材料、能量与输运</div>
+<h2>大学化学与材料科学 <span class="tag">有讲解或算例</span></h2><p>从金属和高分子的微观结构解释导热及蓄热差异，材料替换和老化见第24、54章。</p>
+<div class="paper"><a href="通读本.html#b04-1">通读本第 40 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch20">06 机械与工业设计 · 第 20 章　微观结构 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=209">分册 PDF 第 209 页</a></div></article>
+<article id="F14" data-part="F" data-gap="0"><div class="cat"><b>F14</b>　材料、能量与输运</div>
+<h2>工程热力学 <span class="tag">有讲解或算例</span></h2><p>用能量守恒和卡诺上限区分输入热流、可用功及废热，整机能效见第71章。</p>
+<div class="paper"><a href="通读本.html#b04-3">通读本第 42 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch70">06 机械与工业设计 · 第 70 章　能量转换 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=725">分册 PDF 第 725 页</a></div></article>
+<article id="F15" data-part="F" data-gap="0"><div class="cat"><b>F15</b>　材料、能量与输运</div>
+<h2>流体力学与传热学 <span class="tag">有讲解或算例</span></h2><p>用风道算例联系流量、压降和输送功率，导热、对流与辐射见第22、68章。</p>
+<div class="paper"><a href="通读本.html#b04-5">通读本第 44 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch69">06 机械与工业设计 · 第 69 章　流体输运 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=716">分册 PDF 第 716 页</a></div></article>
+<article id="F16" data-part="F" data-gap="0"><div class="cat"><b>F16</b>　材料、能量与输运</div>
+<h2>传输现象与数值仿真 <span class="tag">有讲解或算例</span></h2><p>用粗细两张热传导网格检查通量能否分辨，边界与步进稳定性接在第33、34章。</p>
+<div class="paper"><a href="通读本.html#b04-7">通读本第 46 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch32">10 其他交叉学科 · 第 32 章　离散网格 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=308">分册 PDF 第 308 页</a></div></article>
+<article id="F17" data-part="F" data-gap="0"><div class="cat"><b>F17</b>　电磁场、电路与电子学</div>
+<h2>大学物理与电磁场 <span class="tag">有讲解或算例</span></h2><p>由磁通变化和磁场受力推导电机反电动势及转矩，电势参考见第1章。</p>
+<div class="paper"><a href="通读本.html#b05-1">通读本第 49 页</a><a target="_blank" rel="noopener" href="基础正文/05/正文.html#ch66">05 电子与芯片 · 第 66 章　绕组模型 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/05/电子与芯片-校读稿.pdf#page=684">分册 PDF 第 684 页</a></div></article>
+<article id="F18" data-part="F" data-gap="0"><div class="cat"><b>F18</b>　电磁场、电路与电子学</div>
+<h2>电路原理 <span class="tag">有讲解或算例</span></h2><p>把电阻分压器化成端口等效源，计算接入负载后的实际电压。</p>
+<div class="paper"><a href="通读本.html#b05-3">通读本第 51 页</a><a target="_blank" rel="noopener" href="基础正文/05/正文.html#ch4">05 电子与芯片 · 第 4 章　等效电源 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/05/电子与芯片-校读稿.pdf#page=34">分册 PDF 第 34 页</a></div></article>
+<article id="F19" data-part="F" data-gap="0"><div class="cat"><b>F19</b>　电磁场、电路与电子学</div>
+<h2>模拟与数字电子技术 <span class="tag">有讲解或算例</span></h2><p>用运放跟随器推导模拟负反馈，组合逻辑、触发器与时序见第19、20章。</p>
+<div class="paper"><a href="通读本.html#b05-5">通读本第 53 页</a><a target="_blank" rel="noopener" href="基础正文/05/正文.html#ch16">05 电子与芯片 · 第 16 章　运放反馈 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/05/电子与芯片-校读稿.pdf#page=148">分册 PDF 第 148 页</a></div></article>
+<article id="F20" data-part="F" data-gap="0"><div class="cat"><b>F20</b>　电磁场、电路与电子学</div>
+<h2>混合信号系统与测量 <span class="tag">有讲解或算例</span></h2><p>用源阻抗和采样保持电容核算建立误差，抗混叠与量化噪声见第40章。</p>
+<div class="paper"><a href="通读本.html#b05-7">通读本第 55 页</a><a target="_blank" rel="noopener" href="基础正文/05/正文.html#ch18">05 电子与芯片 · 第 18 章　采样接口 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/05/电子与芯片-校读稿.pdf#page=169">分册 PDF 第 169 页</a></div></article>
+<article id="F21" data-part="F" data-gap="0"><div class="cat"><b>F21</b>　信号、信息与自动控制</div>
+<h2>信号与系统 <span class="tag">有讲解或算例</span></h2><p>把输入拆成移位脉冲，再叠加脉冲响应得到离散卷积，采样和频谱见第6、8章。</p>
+<div class="paper"><a href="通读本.html#b06-1">通读本第 58 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch7">03 现代控制论 · 第 7 章　脉冲响应与卷积滤波 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=163">分册 PDF 第 163 页</a></div></article>
+<article id="F22" data-part="F" data-gap="0"><div class="cat"><b>F22</b>　信号、信息与自动控制</div>
+<h2>信息论与通信原理 <span class="tag">有讲解或算例</span></h2><p>计算二元翻转信道串联后的互信息，熵与码长见第26、27章，调制与误码见第05册第61、62章。</p>
+<div class="paper"><a href="通读本.html#b06-3">通读本第 60 页</a><a target="_blank" rel="noopener" href="基础正文/01/正文.html#ch29">01 数学与基础科学 · 第 29 章　互信息 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/01/数学与基础科学-校读稿.pdf#page=467">分册 PDF 第 467 页</a></div></article>
+<article id="F23" data-part="F" data-gap="0"><div class="cat"><b>F23</b>　信号、信息与自动控制</div>
+<h2>自动控制与状态空间 <span class="tag">有讲解或算例</span></h2><p>由位置读数设计小车观测器，再用状态反馈配置闭环极点。</p>
+<div class="paper"><a href="通读本.html#b06-5">通读本第 62 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch4">03 现代控制论 · 第 4 章　可观测性与极点配置 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=74">分册 PDF 第 74 页</a></div></article>
+<article id="F24" data-part="F" data-gap="0"><div class="cat"><b>F24</b>　信号、信息与自动控制</div>
+<h2>估计、最优与鲁棒控制 <span class="tag">有讲解或算例</span></h2><p>用限幅滑台比较滚动预测、终端制动与扰动留量，卡尔曼滤波和LQR见第5、18章。</p>
+<div class="paper"><a href="通读本.html#b06-7">通读本第 64 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch19">03 现代控制论 · 第 19 章　受限条件下的滚动预测控制 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=459">分册 PDF 第 459 页</a></div></article>
+<article id="F25" data-part="F" data-gap="0"><div class="cat"><b>F25</b>　计算机系统与软件架构</div>
+<h2>数据结构与算法 <span class="tag">有讲解或算例</span></h2><p>用带权关卡图比较广度优先遍历和最短耗时路径。</p>
+<div class="paper"><a href="通读本.html#b07-1">通读本第 67 页</a><a target="_blank" rel="noopener" href="基础正文/02/正文.html#ch8">02 计算机科学 · 第 8 章　树与图 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/02/计算机科学-校读稿.pdf#page=132">分册 PDF 第 132 页</a></div></article>
+<article id="F26" data-part="F" data-gap="0"><div class="cat"><b>F26</b>　计算机系统与软件架构</div>
+<h2>组成原理与计算机体系结构 <span class="tag">有讲解或算例</span></h2><p>把像素地址拆成缓存组和块内偏移来推算命中，指令数据通路与并行见第11、14章。</p>
+<div class="paper"><a href="通读本.html#b07-3">通读本第 69 页</a><a target="_blank" rel="noopener" href="基础正文/02/正文.html#ch13">02 计算机科学 · 第 13 章　存储层次 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/02/计算机科学-校读稿.pdf#page=219">分册 PDF 第 219 页</a></div></article>
+<article id="F27" data-part="F" data-gap="0"><div class="cat"><b>F27</b>　计算机系统与软件架构</div>
+<h2>操作系统、网络与数据库 <span class="tag">有讲解或算例</span></h2><p>比较线程时间片与抢占对响应和吞吐的影响，网络传输和数据库事务见第34、39章。</p>
+<div class="paper"><a href="通读本.html#b07-5">通读本第 71 页</a><a target="_blank" rel="noopener" href="基础正文/02/正文.html#ch17">02 计算机科学 · 第 17 章　调度 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/02/计算机科学-校读稿.pdf#page=283">分册 PDF 第 283 页</a></div></article>
+<article id="F28" data-part="F" data-gap="0"><div class="cat"><b>F28</b>　计算机系统与软件架构</div>
+<h2>并行编译与可靠系统 <span class="tag">有讲解或算例</span></h2><p>分别估算 SIMD 和多核加速的上限，编译优化与故障恢复见第30、50章。</p>
+<div class="paper"><a href="通读本.html#b07-7">通读本第 73 页</a><a target="_blank" rel="noopener" href="基础正文/02/正文.html#ch14">02 计算机科学 · 第 14 章　并行处理 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/02/计算机科学-校读稿.pdf#page=236">分册 PDF 第 236 页</a></div></article>
+<article id="F29" data-part="F" data-gap="0"><div class="cat"><b>F29</b>　优化、学习与决策</div>
+<h2>运筹学与优化 <span class="tag">有讲解或算例</span></h2><p>在同一组线性约束下比较两个目标，用目标等值线找最优顶点。</p>
+<div class="paper"><a href="通读本.html#b08-1">通读本第 76 页</a><a target="_blank" rel="noopener" href="基础正文/01/正文.html#ch22">01 数学与基础科学 · 第 22 章　线性规划 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/01/数学与基础科学-校读稿.pdf#page=344">分册 PDF 第 344 页</a></div></article>
+<article id="F30" data-part="F" data-gap="0"><div class="cat"><b>F30</b>　优化、学习与决策</div>
+<h2>机器学习 <span class="tag">有讲解或算例</span></h2><p>读训练与验证的学习曲线，区分模型容量不足和泛化误差，并用新分布复测。</p>
+<div class="paper"><a href="通读本.html#b08-3">通读本第 78 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch5">04 人工智能 · 第 5 章　学习曲线、泛化误差与分布外复测 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=65">分册 PDF 第 65 页</a></div></article>
+<article id="F31" data-part="F" data-gap="0"><div class="cat"><b>F31</b>　优化、学习与决策</div>
+<h2>模式识别与人工智能 <span class="tag">有讲解或算例</span></h2><p>把线性识别分数转成概率，用对数损失和校准检查分类，模型规划见第36章。</p>
+<div class="paper"><a href="通读本.html#b08-5">通读本第 80 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch2">04 人工智能 · 第 2 章　线性模型、对数损失与概率校准 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=19">分册 PDF 第 19 页</a></div></article>
+<article id="F32" data-part="F" data-gap="0"><div class="cat"><b>F32</b>　优化、学习与决策</div>
+<h2>强化学习与序列决策 <span class="tag">有讲解或算例</span></h2><p>在未知摩擦的小车上比较模型学习、价值估计和探索开销，两步贝尔曼决策见第17章。</p>
+<div class="paper"><a href="通读本.html#b08-7">通读本第 82 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch20">03 现代控制论 · 第 20 章　从已知模型走向强化学习 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=484">分册 PDF 第 484 页</a></div></article>
+<article id="F33" data-part="F" data-gap="0"><div class="cat"><b>F33</b>　光学、声学与计算机图形学</div>
+<h2>工程光学 <span class="tag">有讲解或算例</span></h2><p>在薄透镜模型里算传感器到透镜的合焦距离与放大率，视场和景深见第22、23章。</p>
+<div class="paper"><a href="通读本.html#b09-1">通读本第 85 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch21">07 游戏与图形学 · 第 21 章　成像 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=372">分册 PDF 第 372 页</a></div></article>
+<article id="F34" data-part="F" data-gap="0"><div class="cat"><b>F34</b>　光学、声学与计算机图形学</div>
+<h2>声学与数字音频 <span class="tag">有讲解或算例</span></h2><p>用平滑的起音与释放包络控制提示音的突变，数字波形和空间声见第31、33章。</p>
+<div class="paper"><a href="通读本.html#b09-3">通读本第 87 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch32">07 游戏与图形学 · 第 32 章　响度与包络 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=521">分册 PDF 第 521 页</a></div></article>
+<article id="F35" data-part="F" data-gap="0"><div class="cat"><b>F35</b>　光学、声学与计算机图形学</div>
+<h2>计算机图形学 <span class="tag">有讲解或算例</span></h2><p>先裁剪齐次空间中的三角形，再求哪些像素中心被覆盖，投影和光照见第17、20章。</p>
+<div class="paper"><a href="通读本.html#b09-5">通读本第 89 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch18">07 游戏与图形学 · 第 18 章　裁剪与光栅化 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=307">分册 PDF 第 307 页</a></div></article>
+<article id="F36" data-part="F" data-gap="0"><div class="cat"><b>F36</b>　光学、声学与计算机图形学</div>
+<h2>物理渲染与逆向成像 <span class="tag">有讲解或算例</span></h2><p>用反射分布函数从材质和光源算出射亮度，第10册第38章另练从标定数据反推反射率。</p>
+<div class="paper"><a href="通读本.html#b09-7">通读本第 91 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch27">07 游戏与图形学 · 第 27 章　材质与着色 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=455">分册 PDF 第 455 页</a></div></article>
+<article id="F37" data-part="F" data-gap="0"><div class="cat"><b>F37</b>　游戏设计与实时引擎</div>
+<h2>游戏设计与关卡 <span class="tag">有讲解或算例</span></h2><p>用练习次数和通关率调学习曲线，区分可练习的技巧与不可控随机噪声。</p>
+<div class="paper"><a href="通读本.html#b10-1">通读本第 94 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch9">07 游戏与图形学 · 第 9 章　难度与学习 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=163">分册 PDF 第 163 页</a></div></article>
+<article id="F38" data-part="F" data-gap="0"><div class="cat"><b>F38</b>　游戏设计与实时引擎</div>
+<h2>实时引擎架构 <span class="tag">有讲解或算例</span></h2><p>比较两种绘制帧率下的固定步更新与插值，输入和场景资源见第11、13章。</p>
+<div class="paper"><a href="通读本.html#b10-3">通读本第 96 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch12">07 游戏与图形学 · 第 12 章　更新与绘制 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=206">分册 PDF 第 206 页</a></div></article>
+<article id="F39" data-part="F" data-gap="0"><div class="cat"><b>F39</b>　游戏设计与实时引擎</div>
+<h2>交互物理与动画 <span class="tag">有讲解或算例</span></h2><p>比较线性蒙皮和对偶四元数插值对骨骼运动的影响，交互碰撞约束见第3章。</p>
+<div class="paper"><a href="通读本.html#b10-5">通读本第 98 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch28">07 游戏与图形学 · 第 28 章　骨骼动画 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=469">分册 PDF 第 469 页</a></div></article>
+<article id="F40" data-part="F" data-gap="1"><div class="cat"><b>F40</b>　游戏设计与实时引擎</div>
+<h2>网络同步与实时仿真 <span class="tag gap">只有相关内容</span></h2><p>本章用快照和固定逻辑步重放输入，第02册第34章另有抖动缓冲，缺少联机预测、服务器更正和回滚的完整算例。</p>
+<div class="paper"><a href="通读本.html#b10-7">通读本第 100 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch14">07 游戏与图形学 · 第 14 章　存档与回放 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=236">分册 PDF 第 236 页</a></div></article>
+<article id="F41" data-part="F" data-gap="0"><div class="cat"><b>F41</b>　工业设计与产品实现</div>
+<h2>设计基础与形态构成 <span class="tag">有讲解或算例</span></h2><p>按比例从草图换算按键净空，并用侧视图检查单靠正视轮廓看不见的干涉。</p>
+<div class="paper"><a href="通读本.html#b11-1">通读本第 103 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch9">06 机械与工业设计 · 第 9 章　形态草图 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=90">分册 PDF 第 90 页</a></div></article>
+<article id="F42" data-part="F" data-gap="0"><div class="cat"><b>F42</b>　工业设计与产品实现</div>
+<h2>人机工程与产品设计 <span class="tag">有讲解或算例</span></h2><p>按操作者人体尺寸判断按键能否够到，并估计移动距离和目标宽度对操作时间的影响。</p>
+<div class="paper"><a href="通读本.html#b11-3">通读本第 105 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch26">06 机械与工业设计 · 第 26 章　可达范围 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=272">分册 PDF 第 272 页</a></div></article>
+<article id="F43" data-part="F" data-gap="0"><div class="cat"><b>F43</b>　工业设计与产品实现</div>
+<h2>工程制图与制造 <span class="tag">有讲解或算例</span></h2><p>从图样上的装配基准和尺寸要求选择加工顺序，尺寸链与极限配合见第44、45章。</p>
+<div class="paper"><a href="通读本.html#b11-5">通读本第 107 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch43">06 机械与工业设计 · 第 43 章　工艺路线 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=448">分册 PDF 第 448 页</a></div></article>
+<article id="F44" data-part="F" data-gap="0"><div class="cat"><b>F44</b>　工业设计与产品实现</div>
+<h2>设计工程与原型评价 <span class="tag">有讲解或算例</span></h2><p>用功能样机核算卡扣疲劳、外壳刚度和加工材料差异，尺寸链与小批试用见第44、13章。</p>
+<div class="paper"><a href="通读本.html#b11-7">通读本第 109 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch11">06 机械与工业设计 · 第 11 章　功能样机 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=111">分册 PDF 第 111 页</a></div></article>
+<article id="F45" data-part="F" data-gap="0"><div class="cat"><b>F45</b>　认知、系统工程与技术判断</div>
+<h2>认知心理与人因 <span class="tag">有讲解或算例</span></h2><p>比较视觉搜索、提示和双任务如何改变反应时，感觉阈值与工作记忆见第2、11章。</p>
+<div class="paper"><a href="通读本.html#b12-1">通读本第 112 页</a><a target="_blank" rel="noopener" href="基础正文/09/正文.html#ch4">09 认知与意识科学 · 第 4 章　选择性注意与反应时分布 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/09/认知与意识科学-校读稿.pdf#page=88">分册 PDF 第 88 页</a></div></article>
+<article id="F46" data-part="F" data-gap="0"><div class="cat"><b>F46</b>　认知、系统工程与技术判断</div>
+<h2>系统工程与计量 <span class="tag">有讲解或算例</span></h2><p>用待检仪器规格和基准不确定度设计验收，校准与误差预算见第8、11章。</p>
+<div class="paper"><a href="通读本.html#b12-3">通读本第 114 页</a><a target="_blank" rel="noopener" href="基础正文/05/正文.html#ch12">05 电子与芯片 · 第 12 章　验收方案 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/05/电子与芯片-校读稿.pdf#page=107">分册 PDF 第 107 页</a></div></article>
+<article id="F47" data-part="F" data-gap="0"><div class="cat"><b>F47</b>　认知、系统工程与技术判断</div>
+<h2>工程经济与科技史 <span class="tag">有讲解或算例</span></h2><p>核算自动化将工时转移到复核岗位后的机会成本，瓦特蒸汽机的史料核对见第24章。</p>
+<div class="paper"><a href="通读本.html#b12-5">通读本第 116 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch56">10 其他交叉学科 · 第 56 章　机会成本 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=600">分册 PDF 第 600 页</a></div></article>
+<article id="F48" data-part="F" data-gap="0"><div class="cat"><b>F48</b>　认知、系统工程与技术判断</div>
+<h2>人机协作与认知建模 <span class="tag">有讲解或算例</span></h2><p>用简化工作空间区分写入、可读与行为改变，第10册第60章另练对照评估工具辅助。</p>
+<div class="paper"><a href="通读本.html#b12-7">通读本第 118 页</a><a target="_blank" rel="noopener" href="基础正文/09/正文.html#ch21">09 认知与意识科学 · 第 21 章　简化工作空间与三事件分离 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/09/认知与意识科学-校读稿.pdf#page=518">分册 PDF 第 518 页</a></div></article>
+<article id="U01" data-part="U" data-gap="0"><div class="cat"><b>U01</b>　数学、计算与智能</div>
+<h2>数学、信息与科学推断 <span class="tag">有讲解或算例</span></h2><p>用奇异值分解估计方向增益和低秩近似误差，信息论、微分方程与因果推断分散在其他章。</p>
+<div class="paper"><a href="通读本.html#u01">通读本第 120 页</a><a target="_blank" rel="noopener" href="基础正文/01/正文.html#ch10">01 数学与基础科学 · 第 10 章　特征方向与奇异值 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/01/数学与基础科学-校读稿.pdf#page=143">分册 PDF 第 143 页</a></div><details><summary>图内细目 · 原词检出 9/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch8" title="原词检索线索 · 数学与基础科学第 8 章">向量投影 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch10" title="原词检索线索 · 数学与基础科学第 10 章">奇异值分解 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch10" title="原词检索线索 · 数学与基础科学第 10 章">条件数 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch17" title="原词检索线索 · 数学与基础科学第 17 章">微分方程 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch5" title="原词检索线索 · 数学与基础科学第 5 章">随机过程 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch13" title="原词检索线索 · 认知与意识科学第 13 章">贝叶斯估计 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch24" title="原词检索线索 · 数学与基础科学第 24 章">凸优化 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch30" title="原词检索线索 · 数学与基础科学第 30 章">熵与互信息 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch4" title="原词检索线索 · 数学与基础科学第 4 章">因果推断 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U02" data-part="U" data-gap="0"><div class="cat"><b>U02</b>　数学、计算与智能</div>
+<h2>计算机系统与编译器 <span class="tag">有讲解或算例</span></h2><p>从常量折叠、公共子表达式消除走到栈机代码生成，网络与一致性另章讨论，算子融合需与人工智能册对读。</p>
+<div class="paper"><a href="通读本.html#u02">通读本第 128 页</a><a target="_blank" rel="noopener" href="基础正文/02/正文.html#ch30">02 计算机科学 · 第 30 章　优化与代码生成 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/02/计算机科学-校读稿.pdf#page=514">分册 PDF 第 514 页</a></div><details><summary>图内细目 · 原词检出 5/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/02/正文.html#ch10" title="原词检索线索 · 计算机科学第 10 章">复杂度 ↗</a><span class="empty">缓存层次 · 待查</span><a rel="noopener" target="_blank" href="基础正文/02/正文.html#ch19" title="原词检索线索 · 计算机科学第 19 章">虚拟内存 ↗</a><a rel="noopener" target="_blank" href="基础正文/02/正文.html#ch20" title="原词检索线索 · 计算机科学第 20 章">线程调度 ↗</a><a rel="noopener" target="_blank" href="基础正文/02/正文.html#ch31" title="原词检索线索 · 计算机科学第 31 章">网络协议 ↗</a><span class="empty">存储引擎 · 待查</span><span class="empty">编译优化 · 待查</span><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch26" title="原词检索线索 · 人工智能第 26 章">算子融合 ↗</a><span class="empty">分布式一致性 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U03" data-part="U" data-gap="0"><div class="cat"><b>U03</b>　数学、计算与智能</div>
+<h2>信号、现代控制与决策 <span class="tag">有讲解或算例</span></h2><p>用小车的两拍位置读数与已知输入检查可观可控并配置极点，滤波和滚动控制另有专章。</p>
+<div class="paper"><a href="通读本.html#u03">通读本第 136 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch4">03 现代控制论 · 第 4 章　可观测性与极点配置 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=74">分册 PDF 第 74 页</a></div><details><summary>图内细目 · 原词检出 8/10</summary><div class="terms"><span class="empty">采样与频谱 · 待查</span><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch10" title="原词检索线索 · 现代控制论第 10 章">系统辨识 ↗</a><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch1" title="原词检索线索 · 现代控制论第 1 章">状态空间 ↗</a><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch14" title="原词检索线索 · 现代控制论第 14 章">零阶保持 ↗</a><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch4" title="原词检索线索 · 现代控制论第 4 章">极点 ↗</a><span class="empty">可观测与可控制 · 待查</span><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch4" title="原词检索线索 · 现代控制论第 4 章">卡尔曼滤波 ↗</a><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch18" title="原词检索线索 · 现代控制论第 18 章">LQR ↗</a><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch19" title="原词检索线索 · 现代控制论第 19 章">MPC ↗</a><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch20" title="原词检索线索 · 现代控制论第 20 章">强化学习 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U04" data-part="U" data-gap="0"><div class="cat"><b>U04</b>　数学、计算与智能</div>
+<h2>机器学习与大模型原理 <span class="tag">有讲解或算例</span></h2><p>追踪多头注意力的张量形状、因果掩码和旋转位置编码，MoE、Mamba 与后训练须转读其他章。</p>
+<div class="paper"><a href="通读本.html#u04">通读本第 144 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch7">04 人工智能 · 第 7 章　缩放点积注意力、因果掩码与 RoPE ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=99">分册 PDF 第 99 页</a></div><details><summary>图内细目 · 原词检出 9/10</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch25" title="原词检索线索 · 人工智能第 25 章">损失函数 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch7" title="原词检索线索 · 人工智能第 7 章">反向传播 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch44" title="原词检索线索 · 人工智能第 44 章">训练动力学 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch7" title="原词检索线索 · 人工智能第 7 章">注意力 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch7" title="原词检索线索 · 人工智能第 7 章">位置编码 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch9" title="原词检索线索 · 人工智能第 9 章">MoE ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch11" title="原词检索线索 · 人工智能第 11 章">Mamba ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch15" title="原词检索线索 · 人工智能第 15 章">预训练 ↗</a><span class="empty">对齐与后训练 · 待查</span><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch15" title="原词检索线索 · 认知与意识科学第 15 章">机制解释 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U05" data-part="U" data-gap="0"><div class="cat"><b>U05</b>　数学、计算与智能</div>
+<h2>推理基础设施与循环推理 <span class="tag">有讲解或算例</span></h2><p>手算投机解码的接纳与回滚如何维持输出分布，树形验证、连续批处理及循环停止规则须合并其他章看。</p>
+<div class="paper"><a href="通读本.html#u05">通读本第 152 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch20">04 人工智能 · 第 20 章　投机解码与分布保真 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=320">分册 PDF 第 320 页</a></div><details><summary>图内细目 · 原词检出 8/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch20" title="原词检索线索 · 人工智能第 20 章">投机解码 ↗</a><span class="empty">树形验证 · 待查</span><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch21" title="原词检索线索 · 现代控制论第 21 章">循环深度 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch20" title="原词检索线索 · 人工智能第 20 章">KV 缓存 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch19" title="原词检索线索 · 人工智能第 19 章">FlashAttention ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch19" title="原词检索线索 · 人工智能第 19 章">Roofline ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch22" title="原词检索线索 · 人工智能第 22 章">连续批处理 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch22" title="原词检索线索 · 人工智能第 22 章">张量并行 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch78" title="原词检索线索 · 其他交叉学科第 78 章">集群调度 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U06" data-part="U" data-gap="0"><div class="cat"><b>U06</b>　数学、计算与智能</div>
+<h2>模型量化与低精度计算 <span class="tag">有讲解或算例</span></h2><p>比较逐通道尺度和离群值截断如何改变重建误差，量化感知训练、整数累加与端到端测速另读后续章。</p>
+<div class="paper"><a href="通读本.html#u06">通读本第 160 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch24">04 人工智能 · 第 24 章　量化尺度、零点与离群值校准 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=392">分册 PDF 第 392 页</a></div><details><summary>图内细目 · 原词检出 7/10</summary><div class="terms"><span class="empty">定点与浮点 · 待查</span><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch24" title="原词检索线索 · 人工智能第 24 章">缩放因子 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch24" title="原词检索线索 · 人工智能第 24 章">舍入误差 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch24" title="原词检索线索 · 人工智能第 24 章">逐通道量化 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch25" title="原词检索线索 · 人工智能第 25 章">PTQ ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch25" title="原词检索线索 · 人工智能第 25 章">QAT ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch24" title="原词检索线索 · 人工智能第 24 章">离群值 ↗</a><span class="empty">整数累加 · 待查</span><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch24" title="原词检索线索 · 人工智能第 24 章">反量化 ↗</a><span class="empty">内核与精度评测 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U07" data-part="U" data-gap="0"><div class="cat"><b>U07</b>　数学、计算与智能</div>
+<h2>记忆、智能体与世界模型 <span class="tag">有讲解或算例</span></h2><p>用同一地点的新旧记录检查检索排序与旧知识复述，持续学习、JEPA 和工具规划各在其他章展开。</p>
+<div class="paper"><a href="通读本.html#u07">通读本第 168 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch29">04 人工智能 · 第 29 章　检索增强、版本冲突与复述核查 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=460">分册 PDF 第 460 页</a></div><details><summary>图内细目 · 原词检出 6/10</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch29" title="原词检索线索 · 人工智能第 29 章">检索增强 ↗</a><span class="empty">记忆版本 · 待查</span><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch32" title="原词检索线索 · 人工智能第 32 章">持续学习 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch31" title="原词检索线索 · 人工智能第 31 章">快权重 ↗</a><span class="empty">参数化记忆 · 待查</span><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch15" title="原词检索线索 · 人工智能第 15 章">LoRA ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch32" title="原词检索线索 · 人工智能第 32 章">遗忘 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch35" title="原词检索线索 · 人工智能第 35 章">JEPA ↗</a><span class="empty">潜状态预测 · 待查</span><span class="empty">工具调用与规划 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U08" data-part="U" data-gap="0"><div class="cat"><b>U08</b>　数学、计算与智能</div>
+<h2>视频、三维与具身智能 <span class="tag">有讲解或算例</span></h2><p>比较辐射场、三维高斯与可微渲染如何重投影，视频一致性、模仿学习和虚实迁移须转读相邻专题。</p>
+<div class="paper"><a href="通读本.html#u08">通读本第 176 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch41">04 人工智能 · 第 41 章　三维表示与可微渲染 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=657">分册 PDF 第 657 页</a></div><details><summary>图内细目 · 原词检出 7/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch38" title="原词检索线索 · 人工智能第 38 章">多视图几何 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch41" title="原词检索线索 · 人工智能第 41 章">扩散 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch39" title="原词检索线索 · 人工智能第 39 章">流匹配 ↗</a><span class="empty">视频时序一致性 · 待查</span><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch41" title="原词检索线索 · 人工智能第 41 章">NeRF ↗</a><span class="empty">3D 高斯 · 待查</span><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch49" title="原词检索线索 · 人工智能第 49 章">运动学 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch51" title="原词检索线索 · 人工智能第 51 章">模仿学习 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch53" title="原词检索线索 · 人工智能第 53 章">仿真到现实 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U09" data-part="U" data-gap="0"><div class="cat"><b>U09</b>　芯片、市场与心智</div>
+<h2>电子学与 PCB 设计 <span class="tag">有讲解或算例</span></h2><p>把板上电流回流、地平面切口和焊接热平衡落实到摆件案例，器件选型、封装、DRC 与制造文件须连读前后章。</p>
+<div class="paper"><a href="通读本.html#u09">通读本第 184 页</a><a target="_blank" rel="noopener" href="基础正文/05/正文.html#ch34">05 电子与芯片 · 第 34 章　摆放与回流 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/05/电子与芯片-校读稿.pdf#page=345">分册 PDF 第 345 页</a></div><details><summary>图内细目 · 原词检出 7/10</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch34" title="原词检索线索 · 电子与芯片第 34 章">欧姆定律 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch14" title="原词检索线索 · 电子与芯片第 14 章">分压 ↗</a><span class="empty">RC 充放电 · 待查</span><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch16" title="原词检索线索 · 电子与芯片第 16 章">器件手册 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch34" title="原词检索线索 · 电子与芯片第 34 章">封装 ↗</a><span class="empty">KiCad 原理图 · 待查</span><span class="empty">地与回流 · 待查</span><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch34" title="原词检索线索 · 电子与芯片第 34 章">布线 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch33" title="原词检索线索 · 电子与芯片第 33 章">DRC ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch35" title="原词检索线索 · 电子与芯片第 35 章">制造文件 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U10" data-part="U" data-gap="0"><div class="cat"><b>U10</b>　芯片、市场与心智</div>
+<h2>数字芯片设计与验证 <span class="tag">有讲解或算例</span></h2><p>用握手波形构造断言并复算覆盖率，SystemVerilog 工具链、FPGA 部署与静态时序尚缺贯通实操。</p>
+<div class="paper"><a href="通读本.html#u10">通读本第 192 页</a><a target="_blank" rel="noopener" href="基础正文/05/正文.html#ch24">05 电子与芯片 · 第 24 章　断言和覆盖 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/05/电子与芯片-校读稿.pdf#page=239">分册 PDF 第 239 页</a></div><details><summary>图内细目 · 原词检出 7/10</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch19" title="原词检索线索 · 电子与芯片第 19 章">组合逻辑 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch24" title="原词检索线索 · 电子与芯片第 24 章">触发器 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch21" title="原词检索线索 · 电子与芯片第 21 章">有限状态机 ↗</a><span class="empty">SystemVerilog · 待查</span><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch24" title="原词检索线索 · 电子与芯片第 24 章">仿真 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch24" title="原词检索线索 · 电子与芯片第 24 章">断言 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch21" title="原词检索线索 · 电子与芯片第 21 章">FPGA ↗</a><span class="empty">逻辑综合 · 待查</span><span class="empty">静态时序 · 待查</span><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch20" title="原词检索线索 · 电子与芯片第 20 章">物理实现 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U11" data-part="U" data-gap="0"><div class="cat"><b>U11</b>　芯片、市场与心智</div>
+<h2>半导体与模拟集成电路 <span class="tag">有讲解或算例</span></h2><p>从差分对分配尾电流推到共模约束与增益，PN 结、MOS 工艺和采样接口分布在本册其他专题。</p>
+<div class="paper"><a href="通读本.html#u11">通读本第 200 页</a><a target="_blank" rel="noopener" href="基础正文/05/正文.html#ch44">05 电子与芯片 · 第 44 章　差分输入 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/05/电子与芯片-校读稿.pdf#page=446">分册 PDF 第 446 页</a></div><details><summary>图内细目 · 原词检出 7/10</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch25" title="原词检索线索 · 电子与芯片第 25 章">载流子 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch27" title="原词检索线索 · 电子与芯片第 27 章">PN 结 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch44" title="原词检索线索 · 电子与芯片第 44 章">MOS 管 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch44" title="原词检索线索 · 电子与芯片第 44 章">工艺 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch44" title="原词检索线索 · 电子与芯片第 44 章">小信号 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch16" title="原词检索线索 · 电子与芯片第 16 章">差分放大 ↗</a><span class="empty">反馈与带宽 · 待查</span><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch18" title="原词检索线索 · 电子与芯片第 18 章">采样保持 ↗</a><span class="empty">ADC / DAC · 待查</span><span class="empty">匹配与噪声 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U12" data-part="U" data-gap="0"><div class="cat"><b>U12</b>　芯片、市场与心智</div>
+<h2>Chip for AI · 人工智能加速器 <span class="tag">有讲解或算例</span></h2><p>对同一矩阵乘比较分块驻留、跨块复用与容量约束，片上互连和实机能耗需要另读并复测。</p>
+<div class="paper"><a href="通读本.html#u12">通读本第 208 页</a><a target="_blank" rel="noopener" href="基础正文/05/正文.html#ch50">05 电子与芯片 · 第 50 章　分块与复用 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/05/电子与芯片-校读稿.pdf#page=510">分册 PDF 第 510 页</a></div><details><summary>图内细目 · 原词检出 7/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch50" title="原词检索线索 · 电子与芯片第 50 章">矩阵乘 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch26" title="原词检索线索 · 人工智能第 26 章">MAC 阵列 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch22" title="原词检索线索 · 电子与芯片第 22 章">流水线 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch91" title="原词检索线索 · 其他交叉学科第 91 章">数据复用 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch50" title="原词检索线索 · 电子与芯片第 50 章">片上 SRAM ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch23" title="原词检索线索 · 电子与芯片第 23 章">片上互连 ↗</a><span class="empty">分块映射 · 待查</span><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch53" title="原词检索线索 · 电子与芯片第 53 章">算力利用率 ↗</a><span class="empty">能耗建模 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U13" data-part="U" data-gap="0"><div class="cat"><b>U13</b>　芯片、市场与心智</div>
+<h2>AI for Chip · 智能 EDA <span class="tag">有讲解或算例</span></h2><p>比较相同估计线长的候选并独立复核时序与拥塞，跨网表泛化和真实签核仍需专门案例。</p>
+<div class="paper"><a href="通读本.html#u13">通读本第 216 页</a><a target="_blank" rel="noopener" href="基础正文/05/正文.html#ch60">05 电子与芯片 · 第 60 章　候选排序与独立复核 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/05/电子与芯片-校读稿.pdf#page=615">分册 PDF 第 615 页</a></div><details><summary>图内细目 · 原词检出 6/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch55" title="原词检索线索 · 电子与芯片第 55 章">逻辑网表 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch56" title="原词检索线索 · 电子与芯片第 56 章">图表示 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch20" title="原词检索线索 · 认知与意识科学第 20 章">时序预测 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch57" title="原词检索线索 · 电子与芯片第 57 章">拥塞估计 ↗</a><span class="empty">布局与布线 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch7" title="原词检索线索 · 机械与工业设计第 7 章">设计空间 ↗</a><span class="empty">功耗性能面积 · 待查</span><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch17" title="原词检索线索 · 现代控制论第 17 章">约束搜索 ↗</a><span class="empty">跨设计验证 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U14" data-part="U" data-gap="0"><div class="cat"><b>U14</b>　芯片、市场与心智</div>
+<h2>量化金融与交易系统 <span class="tag">有讲解或算例</span></h2><p>沿原始报价与成交时序追查复权和未来信息泄漏，风险暴露、多重检验与交易成本另有算例。</p>
+<div class="paper"><a href="通读本.html#u14">通读本第 224 页</a><a target="_blank" rel="noopener" href="基础正文/08/正文.html#ch37">08 量化金融 · 第 37 章　可用信息集 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/08/量化金融-校读稿.pdf#page=504">分册 PDF 第 504 页</a></div><details><summary>图内细目 · 原词检出 5/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/08/正文.html#ch13" title="原词检索线索 · 量化金融第 13 章">市场微观结构 ↗</a><span class="empty">时点数据 · 待查</span><a rel="noopener" target="_blank" href="基础正文/08/正文.html#ch37" title="原词检索线索 · 量化金融第 37 章">复权 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch17" title="原词检索线索 · 认知与意识科学第 17 章">因子检验 ↗</a><span class="empty">组合优化 · 待查</span><a rel="noopener" target="_blank" href="基础正文/08/正文.html#ch28" title="原词检索线索 · 量化金融第 28 章">风险暴露 ↗</a><span class="empty">滚动回测 · 待查</span><span class="empty">换手与冲击 · 待查</span><a rel="noopener" target="_blank" href="基础正文/08/正文.html#ch29" title="原词检索线索 · 量化金融第 29 章">多重检验 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U15" data-part="U" data-gap="0"><div class="cat"><b>U15</b>　芯片、市场与心智</div>
+<h2>认知科学与计算神经科学 <span class="tag">有讲解或算例</span></h2><p>用方向调谐、群体向量和保留测试解码刺激，信号检测和记忆巩固另读，解码结果本身不能证明神经因果。</p>
+<div class="paper"><a href="通读本.html#u15">通读本第 232 页</a><a target="_blank" rel="noopener" href="基础正文/09/正文.html#ch8">09 认知与意识科学 · 第 8 章　群体编码与概率解码 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/09/认知与意识科学-校读稿.pdf#page=191">分册 PDF 第 191 页</a></div><details><summary>图内细目 · 原词检出 7/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch8" title="原词检索线索 · 认知与意识科学第 8 章">神经元 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch8" title="原词检索线索 · 认知与意识科学第 8 章">群体编码 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch3" title="原词检索线索 · 认知与意识科学第 3 章">信号检测论 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch5" title="原词检索线索 · 认知与意识科学第 5 章">知觉与注意 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch11" title="原词检索线索 · 认知与意识科学第 11 章">工作记忆 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch12" title="原词检索线索 · 认知与意识科学第 12 章">学习巩固 ↗</a><span class="empty">预测加工 · 待查</span><span class="empty">决策实验 · 待查</span><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch19" title="原词检索线索 · 认知与意识科学第 19 章">模型比较 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U16" data-part="U" data-gap="0"><div class="cat"><b>U16</b>　芯片、市场与心智</div>
+<h2>意识科学与全局工作空间 <span class="tag">有讲解或算例</span></h2><p>用点火阈值、持续活动和传播时标检验全局工作空间，主观体验与机器意识另读证据边界。</p>
+<div class="paper"><a href="通读本.html#u16">通读本第 240 页</a><a target="_blank" rel="noopener" href="基础正文/09/正文.html#ch22">09 认知与意识科学 · 第 22 章　认知架构与神经点火机制 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/09/认知与意识科学-校读稿.pdf#page=544">分册 PDF 第 544 页</a></div><details><summary>图内细目 · 原词检出 8/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch25" title="原词检索线索 · 认知与意识科学第 25 章">主观体验 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch16" title="原词检索线索 · 认知与意识科学第 16 章">可报告性 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch16" title="原词检索线索 · 认知与意识科学第 16 章">意识通达 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch22" title="原词检索线索 · 认知与意识科学第 22 章">全局工作空间 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch24" title="原词检索线索 · 认知与意识科学第 24 章">神经广播 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch22" title="原词检索线索 · 认知与意识科学第 22 章">点火 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch19" title="原词检索线索 · 认知与意识科学第 19 章">递归加工 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch19" title="原词检索线索 · 认知与意识科学第 19 章">整合信息 ↗</a><span class="empty">机器意识边界 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U17" data-part="U" data-gap="0"><div class="cat"><b>U17</b>　可信系统与制造</div>
+<h2>网络安全与智能体防护 <span class="tag">有讲解或算例</span></h2><p>用一次发信把授权绑定到版本、收件人和动作，网络分层、告警分诊与恢复需要分章学习。</p>
+<div class="paper"><a href="通读本.html#u17">通读本第 248 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch64">10 其他交叉学科 · 第 64 章　给一次发送划定范围 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=668">分册 PDF 第 668 页</a></div><details><summary>图内细目 · 原词检出 2/9</summary><div class="terms"><span class="empty">网络分层 · 待查</span><span class="empty">身份认证 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch29" title="原词检索线索 · 其他交叉学科第 29 章">最小权限 ↗</a><span class="empty">指令与数据隔离 · 待查</span><span class="empty">工具委托 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch29" title="原词检索线索 · 其他交叉学科第 29 章">审计 ↗</a><span class="empty">告警分诊 · 待查</span><span class="empty">误漏报 · 待查</span><span class="empty">备份与恢复 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U18" data-part="U" data-gap="0"><div class="cat"><b>U18</b>　可信系统与制造</div>
+<h2>现代密码学与数字信任 <span class="tag">有讲解或算例</span></h2><p>用旧版教材仍然通过验签的例子区分完整性、发布授权和新鲜性，认证加密的工程流程与签名机制需要另学。</p>
+<div class="paper"><a href="通读本.html#u18">通读本第 256 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch68">10 其他交叉学科 · 第 68 章　签名有效，为什么仍要问是哪一版 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=676">分册 PDF 第 676 页</a></div><details><summary>图内细目 · 原词检出 1/9</summary><div class="terms"><span class="empty">机密性 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch18" title="原词检索线索 · 其他交叉学科第 18 章">完整性 ↗</a><span class="empty">来源与新鲜性 · 待查</span><span class="empty">认证加密 · 待查</span><span class="empty">数字签名 · 待查</span><span class="empty">证书与信任根 · 待查</span><span class="empty">密钥轮换 · 待查</span><span class="empty">标准迁移 · 待查</span><span class="empty">模型制品验签 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U19" data-part="U" data-gap="0"><div class="cat"><b>U19</b>　可信系统与制造</div>
+<h2>隐私计算与数据治理 <span class="tag">有讲解或算例</span></h2><p>复算相邻报表为何泄露新登记者，并明确发布边界，差分隐私和联邦学习还缺定义、算法与练习。</p>
+<div class="paper"><a href="通读本.html#u19">通读本第 264 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch28">10 其他交叉学科 · 第 28 章　百分比里可能藏着一位迟到者 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=275">分册 PDF 第 275 页</a></div><details><summary>图内细目 · 原词检出 1/9</summary><div class="terms"><span class="empty">采集边界 · 待查</span><span class="empty">去标识化 · 待查</span><span class="empty">贡献限制 · 待查</span><span class="empty">差分隐私 · 待查</span><span class="empty">联邦学习 · 待查</span><span class="empty">协作统计 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch27" title="原词检索线索 · 其他交叉学科第 27 章">数据血缘 ↗</a><span class="empty">删除请求 · 待查</span><span class="empty">记忆撤回 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U20" data-part="U" data-gap="0"><div class="cat"><b>U20</b>　可信系统与制造</div>
+<h2>软件架构、形式化与可靠性 <span class="tag">有讲解或算例</span></h2><p>用报名容量守恒和唯一性推演重复请求，形式化模型检查、并发恢复和尾延迟须读其他章。</p>
+<div class="paper"><a href="通读本.html#u20">通读本第 272 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch8">10 其他交叉学科 · 第 8 章　保存一条每一步都该成立的等式 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=82">分册 PDF 第 82 页</a></div><details><summary>图内细目 · 原词检出 7/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch8" title="原词检索线索 · 其他交叉学科第 8 章">接口契约 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch8" title="原词检索线索 · 其他交叉学科第 8 章">不变量 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch8" title="原词检索线索 · 其他交叉学科第 8 章">状态机 ↗</a><span class="empty">并发次序 · 待查</span><a rel="noopener" target="_blank" href="基础正文/08/正文.html#ch48" title="原词检索线索 · 量化金融第 48 章">幂等重试 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch96" title="原词检索线索 · 其他交叉学科第 96 章">模型检查 ↗</a><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch26" title="原词检索线索 · 现代控制论第 26 章">尾延迟 ↗</a><a rel="noopener" target="_blank" href="基础正文/02/正文.html#ch63" title="原词检索线索 · 计算机科学第 63 章">服务目标 ↗</a><span class="empty">回归与恢复 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U21" data-part="U" data-gap="0"><div class="cat"><b>U21</b>　可信系统与制造</div>
+<h2>计量学、仪器与实验物理 <span class="tag">有讲解或算例</span></h2><p>用测力链把系统修正、重复性及相关误差传播合成不确定度，盲测和一般反演另需实验。</p>
+<div class="paper"><a href="通读本.html#u21">通读本第 280 页</a><a target="_blank" rel="noopener" href="基础正文/05/正文.html#ch11">05 电子与芯片 · 第 11 章　不确定度 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/05/电子与芯片-校读稿.pdf#page=97">分册 PDF 第 97 页</a></div><details><summary>图内细目 · 原词检出 7/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch40" title="原词检索线索 · 机械与工业设计第 40 章">量纲分析 ↗</a><span class="empty">传感链 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch11" title="原词检索线索 · 机械与工业设计第 11 章">采样分辨率 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch8" title="原词检索线索 · 电子与芯片第 8 章">系统偏差 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch20" title="原词检索线索 · 数学与基础科学第 20 章">误差传播 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch11" title="原词检索线索 · 电子与芯片第 11 章">校准曲线 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch11" title="原词检索线索 · 电子与芯片第 11 章">重复性 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch60" title="原词检索线索 · 其他交叉学科第 60 章">盲测 ↗</a><span class="empty">反演与可识别性 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U22" data-part="U" data-gap="0"><div class="cat"><b>U22</b>　可信系统与制造</div>
+<h2>无线通信、网络与边缘智能 <span class="tag">有讲解或算例</span></h2><p>从高斯噪声和判决边界算调制误码率，信道容量、路由拥塞及端云能耗须到其他章或增补专题。</p>
+<div class="paper"><a href="通读本.html#u22">通读本第 288 页</a><a target="_blank" rel="noopener" href="基础正文/05/正文.html#ch62">05 电子与芯片 · 第 62 章　噪声与误码 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/05/电子与芯片-校读稿.pdf#page=639">分册 PDF 第 639 页</a></div><details><summary>图内细目 · 原词检出 4/9</summary><div class="terms"><span class="empty">频谱与调制 · 待查</span><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch62" title="原词检索线索 · 电子与芯片第 62 章">信噪比 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch29" title="原词检索线索 · 数学与基础科学第 29 章">信道容量 ↗</a><span class="empty">路由与拥塞 · 待查</span><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch63" title="原词检索线索 · 电子与芯片第 63 章">丢包 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch25" title="原词检索线索 · 数学与基础科学第 25 章">排队时延 ↗</a><span class="empty">特征传输 · 待查</span><span class="empty">端云切分 · 待查</span><span class="empty">能耗与带宽 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U23" data-part="U" data-gap="0"><div class="cat"><b>U23</b>　可信系统与制造</div>
+<h2>电力系统、能源与算力 <span class="tag">有讲解或算例</span></h2><p>给服务器休眠算切换能耗、空转盈亏点与调度代价，电网供需平衡、可再生能源和储能调度仍缺专章。</p>
+<div class="paper"><a href="通读本.html#u23">通读本第 296 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch78">10 其他交叉学科 · 第 78 章　调度 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=729">分册 PDF 第 729 页</a></div><details><summary>图内细目 · 原词检出 2/9</summary><div class="terms"><span class="empty">功率与电能 · 待查</span><span class="empty">负荷曲线 · 待查</span><span class="empty">供需平衡 · 待查</span><span class="empty">可再生能源 · 待查</span><span class="empty">储能损耗 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch52" title="原词检索线索 · 其他交叉学科第 52 章">经济调度 ↗</a><span class="empty">机房散热 · 待查</span><span class="empty">能耗核算 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch60" title="原词检索线索 · 其他交叉学科第 60 章">算力调度 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U24" data-part="U" data-gap="0"><div class="cat"><b>U24</b>　可信系统与制造</div>
+<h2>制造、工业视觉与质控 <span class="tag">有讲解或算例</span></h2><p>用工业相机量零件尺寸并比较像素、畸变和光源的误差，过程能力和控制图尚缺系统算例。</p>
+<div class="paper"><a href="通读本.html#u24">通读本第 304 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch47">06 机械与工业设计 · 第 47 章　工业视觉 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=491">分册 PDF 第 491 页</a></div><details><summary>图内细目 · 原词检出 5/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/02/正文.html#ch1" title="原词检索线索 · 计算机科学第 1 章">工程制图 ↗</a><span class="empty">公差配合 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch43" title="原词检索线索 · 机械与工业设计第 43 章">加工工艺 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch4" title="原词检索线索 · 其他交叉学科第 4 章">光学检测 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch51" title="原词检索线索 · 人工智能第 51 章">相机标定 ↗</a><span class="empty">缺陷分类 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch48" title="原词检索线索 · 机械与工业设计第 48 章">过程能力 ↗</a><span class="empty">控制图 · 待查</span><span class="empty">抽检与复核 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U25" data-part="U" data-gap="0"><div class="cat"><b>U25</b>　科学、社会与证据</div>
+<h2>材料、热力学与逆向设计 <span class="tag">有讲解或算例</span></h2><p>从原子键合与声子解释热容和导热，并可接读刚度强度，仍缺相图、自由能扩散及材料逆向验证的连续案例。</p>
+<div class="paper"><a href="通读本.html#u25">通读本第 312 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch20">06 机械与工业设计 · 第 20 章　微观结构 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=209">分册 PDF 第 209 页</a></div><details><summary>图内细目 · 原词检出 4/9</summary><div class="terms"><span class="empty">晶体结构 · 待查</span><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch29" title="原词检索线索 · 人工智能第 29 章">相图 ↗</a><span class="empty">自由能与扩散 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch20" title="原词检索线索 · 机械与工业设计第 20 章">弹性模量 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch20" title="原词检索线索 · 机械与工业设计第 20 章">强度 ↗</a><span class="empty">结构与物性 · 待查</span><span class="empty">材料表征 · 待查</span><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch21" title="原词检索线索 · 游戏与图形学第 21 章">逆向设计 ↗</a><span class="empty">候选验证 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U26" data-part="U" data-gap="0"><div class="cat"><b>U26</b>　科学、社会与证据</div>
+<h2>计算物理、气象与地球系统 <span class="tag">有讲解或算例</span></h2><p>用岩层热流复算网格混叠与差分通量，气象观测已有切入，数据同化和集合预报还缺专题。</p>
+<div class="paper"><a href="通读本.html#u26">通读本第 320 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch32">10 其他交叉学科 · 第 32 章　离散网格 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=308">分册 PDF 第 308 页</a></div><details><summary>图内细目 · 原词检出 5/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch32" title="原词检索线索 · 其他交叉学科第 32 章">守恒律 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch32" title="原词检索线索 · 其他交叉学科第 32 章">边界条件 ↗</a><span class="empty">网格离散 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch34" title="原词检索线索 · 其他交叉学科第 34 章">数值稳定性 ↗</a><a rel="noopener" target="_blank" href="基础正文/02/正文.html#ch31" title="原词检索线索 · 计算机科学第 31 章">气象观测 ↗</a><span class="empty">数据同化 · 待查</span><span class="empty">学习动力学 · 待查</span><span class="empty">集合预报 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch6" title="原词检索线索 · 其他交叉学科第 6 章">概率校准 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U27" data-part="U" data-gap="1"><div class="cat"><b>U27</b>　科学、社会与证据</div>
+<h2>医学成像与计算病理 <span class="tag gap">只有相关内容</span></h2><p>能借材料显微图学分组和域偏移下的外部验证，尚缺病理全切片、病例级划分和多实例学习正文。</p>
+<div class="paper"><a href="通读本.html#u27">通读本第 328 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch6">10 其他交叉学科 · 第 6 章　外部验证 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=63">分册 PDF 第 63 页</a></div><details><summary>图内细目 · 原词检出 4/9</summary><div class="terms"><span class="empty">成像分辨率 · 待查</span><span class="empty">全切片图像 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch13" title="原词检索线索 · 其他交叉学科第 13 章">分块 ↗</a><span class="empty">多实例学习 · 待查</span><span class="empty">病例级划分 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch6" title="原词检索线索 · 其他交叉学科第 6 章">域偏移 ↗</a><span class="empty">敏感度与特异度 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch6" title="原词检索线索 · 其他交叉学科第 6 章">校准 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch6" title="原词检索线索 · 其他交叉学科第 6 章">外部验证 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U28" data-part="U" data-gap="0"><div class="cat"><b>U28</b>　科学、社会与证据</div>
+<h2>运筹学、交通物流与服务系统 <span class="tag">有讲解或算例</span></h2><p>逐个追踪到达与服务事件定位排队瓶颈，网络流可接读数学册，车辆调度公平性尚缺完整实例。</p>
+<div class="paper"><a href="通读本.html#u28">通读本第 336 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch54">10 其他交叉学科 · 第 54 章　离散事件模拟 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=572">分册 PDF 第 572 页</a></div><details><summary>图内细目 · 原词检出 6/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch15" title="原词检索线索 · 其他交叉学科第 15 章">最短路 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch50" title="原词检索线索 · 其他交叉学科第 50 章">网络流 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch53" title="原词检索线索 · 其他交叉学科第 53 章">整数规划 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch54" title="原词检索线索 · 其他交叉学科第 54 章">到达率 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch54" title="原词检索线索 · 其他交叉学科第 54 章">服务率 ↗</a><span class="empty">队列与瓶颈 · 待查</span><a rel="noopener" target="_blank" href="基础正文/08/正文.html#ch37" title="原词检索线索 · 量化金融第 37 章">事件仿真 ↗</a><span class="empty">车辆调度 · 待查</span><span class="empty">公平性约束 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U29" data-part="U" data-gap="0"><div class="cat"><b>U29</b>　科学、社会与证据</div>
+<h2>人因、交互与自动化偏差 <span class="tag">有讲解或算例</span></h2><p>用交叉顺序对照盲操面板并区分练习与速度效果，自动化偏差和延迟测验仍需专门案例。</p>
+<div class="paper"><a href="通读本.html#u29">通读本第 344 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch29">06 机械与工业设计 · 第 29 章　对照试验 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=299">分册 PDF 第 299 页</a></div><details><summary>图内细目 · 原词检出 7/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch4" title="原词检索线索 · 认知与意识科学第 4 章">认知负荷 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch17" title="原词检索线索 · 认知与意识科学第 17 章">注意分配 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch28" title="原词检索线索 · 机械与工业设计第 28 章">反应时 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch16" title="原词检索线索 · 人工智能第 16 章">置信校准 ↗</a><span class="empty">自动化偏差 · 待查</span><a rel="noopener" target="_blank" href="基础正文/02/正文.html#ch51" title="原词检索线索 · 计算机科学第 51 章">界面反馈 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch10" title="原词检索线索 · 游戏与图形学第 10 章">交叉实验 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch29" title="原词检索线索 · 机械与工业设计第 29 章">练习效应 ↗</a><span class="empty">延迟测验 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U30" data-part="U" data-gap="0"><div class="cat"><b>U30</b>　科学、社会与证据</div>
+<h2>技术经济与组织制度 <span class="tag">有讲解或算例</span></h2><p>以端到端用时和随机对照核实组织流程改动，激励与成本另有讲解，制度比较和平台治理尚需展开。</p>
+<div class="paper"><a href="通读本.html#u30">通读本第 352 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch60">10 其他交叉学科 · 第 60 章　效果评估 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=650">分册 PDF 第 650 页</a></div><details><summary>图内细目 · 原词检出 4/9</summary><div class="terms"><span class="empty">任务拆分 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch59" title="原词检索线索 · 其他交叉学科第 59 章">边际成本 ↗</a><span class="empty">生产率 · 待查</span><span class="empty">因果评价 · 待查</span><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch24" title="原词检索线索 · 认知与意识科学第 24 章">自选择 ↗</a><span class="empty">聚合偏差 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch59" title="原词检索线索 · 其他交叉学科第 59 章">组织分工 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch57" title="原词检索线索 · 其他交叉学科第 57 章">激励契约 ↗</a><span class="empty">平台治理 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U31" data-part="U" data-gap="0"><div class="cat"><b>U31</b>　科学、社会与证据</div>
+<h2>数字人文、考古与媒介鉴证 <span class="tag">有讲解或算例</span></h2><p>把多个网页的同源转述画成来源图，学证据独立性和版本复核，文本识别与跨模态检索尚缺工程流程。</p>
+<div class="paper"><a href="通读本.html#u31">通读本第 360 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch14">10 其他交叉学科 · 第 14 章　来源图 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=128">分册 PDF 第 128 页</a></div><details><summary>图内细目 · 原词检出 3/9</summary><div class="terms"><span class="empty">史料来源 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch15" title="原词检索线索 · 其他交叉学科第 15 章">版本校勘 ↗</a><span class="empty">文本识别 · 待查</span><span class="empty">图像复原 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch48" title="原词检索线索 · 其他交叉学科第 48 章">证据链 ↗</a><span class="empty">跨模态检索 · 待查</span><span class="empty">同源转述 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch18" title="原词检索线索 · 其他交叉学科第 18 章">不确定性 ↗</a><span class="empty">复原标记 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U32" data-part="U" data-gap="0"><div class="cat"><b>U32</b>　科学、社会与证据</div>
+<h2>天文学、遥感与科学发现 <span class="tag">有讲解或算例</span></h2><p>通过改变补拍时刻解除光变曲线的采样混叠，测光判别可连读前章，遥感反演仍缺独立验证案例。</p>
+<div class="paper"><a href="通读本.html#u32">通读本第 368 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch41">10 其他交叉学科 · 第 41 章　周期估计 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=413">分册 PDF 第 413 页</a></div><details><summary>图内细目 · 原词检出 5/9</summary><div class="terms"><span class="empty">辐射与光度 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch41" title="原词检索线索 · 其他交叉学科第 41 章">光变曲线 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch41" title="原词检索线索 · 其他交叉学科第 41 章">周期搜索 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch41" title="原词检索线索 · 其他交叉学科第 41 章">采样混叠 ↗</a><span class="empty">遥感反演 · 待查</span><span class="empty">噪声建模 · 待查</span><span class="empty">异常检索 · 待查</span><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch36" title="原词检索线索 · 人工智能第 36 章">主动观测 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch30" title="原词检索线索 · 其他交叉学科第 30 章">独立复核 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U33" data-part="U" data-gap="0"><div class="cat"><b>U33</b>　游戏、设计与空间</div>
+<h2>游戏设计与游戏科学 <span class="tag">有讲解或算例</span></h2><p>用带侧风与失败代价的玩法算策略期望，并可接读学习曲线与对照试玩，资源循环不是主线。</p>
+<div class="paper"><a href="通读本.html#u33">通读本第 376 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch8">07 游戏与图形学 · 第 8 章　风险与奖励 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=148">分册 PDF 第 148 页</a></div><details><summary>图内细目 · 原词检出 1/9</summary><div class="terms"><span class="empty">核心玩法 · 待查</span><span class="empty">规则与选择 · 待查</span><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch39" title="原词检索线索 · 数学与基础科学第 39 章">正负反馈 ↗</a><span class="empty">关卡曲线 · 待查</span><span class="empty">概率与奖励 · 待查</span><span class="empty">资源循环 · 待查</span><span class="empty">失败成本 · 待查</span><span class="empty">玩家行为 · 待查</span><span class="empty">对照试玩 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U34" data-part="U" data-gap="0"><div class="cat"><b>U34</b>　游戏、设计与空间</div>
+<h2>从零构建游戏引擎 <span class="tag">有讲解或算例</span></h2><p>用两种绘制帧率复放同一固定步长轨迹，组件系统、动画混合与联机同步还须跨章学习。</p>
+<div class="paper"><a href="通读本.html#u34">通读本第 382 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch12">07 游戏与图形学 · 第 12 章　更新与绘制 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=206">分册 PDF 第 206 页</a></div><details><summary>图内细目 · 原词检出 5/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch12" title="原词检索线索 · 游戏与图形学第 12 章">主循环 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch1" title="原词检索线索 · 游戏与图形学第 1 章">固定时间步 ↗</a><span class="empty">组件系统 · 待查</span><span class="empty">场景树 · 待查</span><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch5" title="原词检索线索 · 游戏与图形学第 5 章">碰撞检测 ↗</a><span class="empty">动画混合 · 待查</span><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch30" title="原词检索线索 · 游戏与图形学第 30 章">渲染预算 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch30" title="原词检索线索 · 游戏与图形学第 30 章">帧时间 ↗</a><span class="empty">联机同步 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U35" data-part="U" data-gap="0"><div class="cat"><b>U35</b>　游戏、设计与空间</div>
+<h2>计算机图形学与技术美术 <span class="tag">有讲解或算例</span></h2><p>手算齐次裁剪、像素覆盖与透视校正，纹理、材质着色、色调映射和性能另章展开。</p>
+<div class="paper"><a href="通读本.html#u35">通读本第 388 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch18">07 游戏与图形学 · 第 18 章　裁剪与光栅化 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=307">分册 PDF 第 307 页</a></div><details><summary>图内细目 · 原词检出 6/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch18" title="原词检索线索 · 游戏与图形学第 18 章">齐次坐标 ↗</a><span class="empty">投影变换 · 待查</span><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch18" title="原词检索线索 · 游戏与图形学第 18 章">光栅化 ↗</a><span class="empty">法线与光照 · 待查</span><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch18" title="原词检索线索 · 游戏与图形学第 18 章">材质 ↗</a><span class="empty">纹理过滤 · 待查</span><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch27" title="原词检索线索 · 游戏与图形学第 27 章">着色器 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch29" title="原词检索线索 · 游戏与图形学第 29 章">色调映射 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch15" title="原词检索线索 · 游戏与图形学第 15 章">性能剖析 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U36" data-part="U" data-gap="0"><div class="cat"><b>U36</b>　游戏、设计与空间</div>
+<h2>工业设计与产品开发 <span class="tag">有讲解或算例</span></h2><p>把盲操卡扣从外形和尺寸推进到真实材料的力学样机，复杂曲面建模仍缺制作练习。</p>
+<div class="paper"><a href="通读本.html#u36">通读本第 394 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch11">06 机械与工业设计 · 第 11 章　功能样机 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=111">分册 PDF 第 111 页</a></div><details><summary>图内细目 · 原词检出 3/9</summary><div class="terms"><span class="empty">草图与形态 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch25" title="原词检索线索 · 机械与工业设计第 25 章">人体尺寸 ↗</a><span class="empty">操作可达性 · 待查</span><span class="empty">曲面建模 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch11" title="原词检索线索 · 机械与工业设计第 11 章">公差链 ↗</a><span class="empty">材料与工艺 · 待查</span><span class="empty">快速原型 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch11" title="原词检索线索 · 机械与工业设计第 11 章">装配 ↗</a><span class="empty">盲操作测试 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U37" data-part="U" data-gap="0"><div class="cat"><b>U37</b>　游戏、设计与空间</div>
+<h2>声音设计与触觉交互 <span class="tag">有讲解或算例</span></h2><p>从同一按键追踪画面、声音及触觉的端到端延迟，混响和多空间建模在同步算例中没有展开。</p>
+<div class="paper"><a href="通读本.html#u37">通读本第 400 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch35">07 游戏与图形学 · 第 35 章　多通道同步 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=563">分册 PDF 第 563 页</a></div><details><summary>图内细目 · 原词检出 6/9</summary><div class="terms"><span class="empty">声波与频谱 · 待查</span><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch32" title="原词检索线索 · 游戏与图形学第 32 章">分贝 ↗</a><span class="empty">混响与回声 · 待查</span><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch35" title="原词检索线索 · 游戏与图形学第 35 章">采样率 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch35" title="原词检索线索 · 游戏与图形学第 35 章">缓冲区 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch35" title="原词检索线索 · 游戏与图形学第 35 章">端到端延迟 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch34" title="原词检索线索 · 游戏与图形学第 34 章">触觉反馈 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch35" title="原词检索线索 · 游戏与图形学第 35 章">振动包络 ↗</a><span class="empty">多感官同步 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U38" data-part="U" data-gap="0"><div class="cat"><b>U38</b>　游戏、设计与空间</div>
+<h2>工程光学与视觉感知 <span class="tag">有讲解或算例</span></h2><p>以平面标靶推薄透镜像距与放大率，视场、景深与双眼线索须读后续章，背景匹配尚缺专例。</p>
+<div class="paper"><a href="通读本.html#u38">通读本第 406 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch21">07 游戏与图形学 · 第 21 章　成像 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=372">分册 PDF 第 372 页</a></div><details><summary>图内细目 · 原词检出 6/9</summary><div class="terms"><span class="empty">反射与折射 · 待查</span><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch21" title="原词检索线索 · 游戏与图形学第 21 章">薄透镜 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch22" title="原词检索线索 · 游戏与图形学第 22 章">视场角 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch23" title="原词检索线索 · 游戏与图形学第 23 章">景深 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch25" title="原词检索线索 · 游戏与图形学第 25 章">双目视差 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch85" title="原词检索线索 · 其他交叉学科第 85 章">对比敏感度 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch25" title="原词检索线索 · 游戏与图形学第 25 章">遮挡 ↗</a><span class="empty">背景匹配 · 待查</span><span class="empty">视点依赖的可见性 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U39" data-part="U" data-gap="0"><div class="cat"><b>U39</b>　游戏、设计与空间</div>
+<h2>建筑与空间设计 <span class="tag">有讲解或算例</span></h2><p>用不同座位上的屏幕反光复算采光与有效对比度，仍需把遮阳、围护和全年热舒适合成一个项目。</p>
+<div class="paper"><a href="通读本.html#u39">通读本第 412 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch83">10 其他交叉学科 · 第 83 章　采光 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=783">分册 PDF 第 783 页</a></div><details><summary>图内细目 · 原词检出 6/9</summary><div class="terms"><span class="empty">尺度与比例 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch81" title="原词检索线索 · 其他交叉学科第 81 章">动线 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch49" title="原词检索线索 · 电子与芯片第 49 章">空间利用率 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch82" title="原词检索线索 · 其他交叉学科第 82 章">太阳高度角 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch83" title="原词检索线索 · 其他交叉学科第 83 章">采光 ↗</a><span class="empty">遮阳几何 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch84" title="原词检索线索 · 其他交叉学科第 84 章">围护结构 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch84" title="原词检索线索 · 其他交叉学科第 84 章">热舒适 ↗</a><span class="empty">参数化设计 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U40" data-part="U" data-gap="0"><div class="cat"><b>U40</b>　游戏、设计与空间</div>
+<h2>土木工程与结构力学 <span class="tag">有讲解或算例</span></h2><p>用同一根梁在两种支点布局下的剪力与弯矩练习结构分析，完整桁架与结构验证需要额外专题。</p>
+<div class="paper"><a href="通读本.html#u40">通读本第 418 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch16">06 机械与工业设计 · 第 16 章　弯曲 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=165">分册 PDF 第 165 页</a></div><details><summary>图内细目 · 原词检出 6/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch1" title="原词检索线索 · 机械与工业设计第 1 章">受力图 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch16" title="原词检索线索 · 机械与工业设计第 16 章">支座反力 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch14" title="原词检索线索 · 机械与工业设计第 14 章">静力平衡 ↗</a><span class="empty">剪力与弯矩 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch16" title="原词检索线索 · 机械与工业设计第 16 章">截面惯性矩 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch17" title="原词检索线索 · 机械与工业设计第 17 章">挠度 ↗</a><span class="empty">桁架 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch18" title="原词检索线索 · 机械与工业设计第 18 章">屈曲 ↗</a><span class="empty">结构模型验证 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U41" data-part="U" data-gap="0"><div class="cat"><b>U41</b>　机器、能源与材料</div>
+<h2>汽车工程 <span class="tag">有讲解或算例</span></h2><p>用模型车复算制动距离、动态轴荷和轮胎附着，悬架振动与能量回收尚无同车贯通算例。</p>
+<div class="paper"><a href="通读本.html#u41">通读本第 424 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch75">06 机械与工业设计 · 第 75 章　制动 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=776">分册 PDF 第 776 页</a></div><details><summary>图内细目 · 原词检出 4/9</summary><div class="terms"><span class="empty">车轮运动 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch73" title="原词检索线索 · 机械与工业设计第 73 章">转向几何 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch72" title="原词检索线索 · 机械与工业设计第 72 章">滚动半径 ↗</a><span class="empty">轮胎附着 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch75" title="原词检索线索 · 机械与工业设计第 75 章">制动距离 ↗</a><span class="empty">悬架振动 · 待查</span><span class="empty">动力传动 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch76" title="原词检索线索 · 机械与工业设计第 76 章">能量回收 ↗</a><span class="empty">里程估计 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U42" data-part="U" data-gap="0"><div class="cat"><b>U42</b>　机器、能源与材料</div>
+<h2>航空航天基础 <span class="tag">有讲解或算例</span></h2><p>从气动中心、重心与俯仰力矩求滑翔机静裕度，航天轨道周期和独立遥测误差预算仍缺。</p>
+<div class="paper"><a href="通读本.html#u42">通读本第 430 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch81">06 机械与工业设计 · 第 81 章　静稳定 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=837">分册 PDF 第 837 页</a></div><details><summary>图内细目 · 原词检出 6/9</summary><div class="terms"><span class="empty">升力与阻力 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch80" title="原词检索线索 · 机械与工业设计第 80 章">滑翔比 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch81" title="原词检索线索 · 机械与工业设计第 81 章">静稳定性 ↗</a><span class="empty">姿态与坐标系 · 待查</span><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch15" title="原词检索线索 · 现代控制论第 15 章">角动量 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch1" title="原词检索线索 · 游戏与图形学第 1 章">轨道周期 ↗</a><span class="empty">重力与惯性 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch83" title="原词检索线索 · 机械与工业设计第 83 章">遥测 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch35" title="原词检索线索 · 机械与工业设计第 35 章">误差预算 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U43" data-part="U" data-gap="0"><div class="cat"><b>U43</b>　机器、能源与材料</div>
+<h2>船舶与海洋工程 <span class="tag">有讲解或算例</span></h2><p>比较平底船与 V 形底船倾斜后的初稳性，波浪与阻力可接读，潮汐和港池容量缺算例。</p>
+<div class="paper"><a href="通读本.html#u43">通读本第 436 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch86">06 机械与工业设计 · 第 86 章　重心与稳性 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=889">分册 PDF 第 889 页</a></div><details><summary>图内细目 · 原词检出 5/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch86" title="原词检索线索 · 机械与工业设计第 86 章">浮力 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch85" title="原词检索线索 · 机械与工业设计第 85 章">排水量 ↗</a><span class="empty">浮心与稳性 · 待查</span><span class="empty">波浪与潮汐 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch87" title="原词检索线索 · 机械与工业设计第 87 章">阻力 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch86" title="原词检索线索 · 机械与工业设计第 86 章">自由液面 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch87" title="原词检索线索 · 机械与工业设计第 87 章">相似准则 ↗</a><span class="empty">缩尺水池 · 待查</span><span class="empty">港池容量 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U44" data-part="U" data-gap="0"><div class="cat"><b>U44</b>　机器、能源与材料</div>
+<h2>能源与动力工程 <span class="tag">有讲解或算例</span></h2><p>比较热量守恒与可用能并手算余热发电，热阻、对流和瞬态另有章节，热泵循环还需连贯案例。</p>
+<div class="paper"><a href="通读本.html#u44">通读本第 442 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch70">06 机械与工业设计 · 第 70 章　能量转换 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=725">分册 PDF 第 725 页</a></div><details><summary>图内细目 · 原词检出 5/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch70" title="原词检索线索 · 机械与工业设计第 70 章">热力学第一定律 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch70" title="原词检索线索 · 机械与工业设计第 70 章">熵 ↗</a><span class="empty">热机循环 · 待查</span><span class="empty">热泵与能效 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch22" title="原词检索线索 · 机械与工业设计第 22 章">热阻网络 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch70" title="原词检索线索 · 机械与工业设计第 70 章">热容量 ↗</a><span class="empty">导热与对流 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch70" title="原词检索线索 · 机械与工业设计第 70 章">换热器 ↗</a><span class="empty">瞬态散热 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U45" data-part="U" data-gap="0"><div class="cat"><b>U45</b>　机器、能源与材料</div>
+<h2>电机与电力电子 <span class="tag">有讲解或算例</span></h2><p>用电机绕组时间常数判断 PWM 平均模型，算开关频率改变时的电流纹波，闭环调速与效率另读后章。</p>
+<div class="paper"><a href="通读本.html#u45">通读本第 448 页</a><a target="_blank" rel="noopener" href="基础正文/05/正文.html#ch67">05 电子与芯片 · 第 67 章　开关平均 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/05/电子与芯片-校读稿.pdf#page=695">分册 PDF 第 695 页</a></div><details><summary>图内细目 · 原词检出 6/9</summary><div class="terms"><span class="empty">磁场与转矩 · 待查</span><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch67" title="原词检索线索 · 电子与芯片第 67 章">反电动势 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch13" title="原词检索线索 · 电子与芯片第 13 章">负载线 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch67" title="原词检索线索 · 电子与芯片第 67 章">开关器件 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch67" title="原词检索线索 · 电子与芯片第 67 章">PWM ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch67" title="原词检索线索 · 电子与芯片第 67 章">电流纹波 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch71" title="原词检索线索 · 机械与工业设计第 71 章">功率变换 ↗</a><span class="empty">效率曲线 · 待查</span><span class="empty">闭环调速 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U46" data-part="U" data-gap="0"><div class="cat"><b>U46</b>　机器、能源与材料</div>
+<h2>MEMS 与传感器 <span class="tag">有讲解或算例</span></h2><p>从梳齿位移推导差分电容读出与吸合极限，零偏校准和多传感器校验须连读后章。</p>
+<div class="paper"><a href="通读本.html#u46">通读本第 454 页</a><a target="_blank" rel="noopener" href="基础正文/05/正文.html#ch38">05 电子与芯片 · 第 38 章　电容式感测 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/05/电子与芯片-校读稿.pdf#page=387">分册 PDF 第 387 页</a></div><details><summary>图内细目 · 原词检出 6/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch25" title="原词检索线索 · 现代控制论第 25 章">微结构 ↗</a><span class="empty">电容感测 · 待查</span><span class="empty">惯性测量 · 待查</span><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch38" title="原词检索线索 · 电子与芯片第 38 章">灵敏度 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch3" title="原词检索线索 · 认知与意识科学第 3 章">噪声密度 ↗</a><span class="empty">零偏漂移 · 待查</span><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch8" title="原词检索线索 · 电子与芯片第 8 章">校准 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch13" title="原词检索线索 · 电子与芯片第 13 章">信号调理 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch42" title="原词检索线索 · 电子与芯片第 42 章">多传感器融合 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U47" data-part="U" data-gap="1"><div class="cat"><b>U47</b>　机器、能源与材料</div>
+<h2>精密仪器与光电工程 <span class="tag gap">只有相关内容</span></h2><p>能用艾里斑估算小光圈的衍射限制，测光噪声可旁读天文案例，显微对焦和精密定位仍缺综合仪器实例。</p>
+<div class="paper"><a href="通读本.html#u47">通读本第 460 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch23">07 游戏与图形学 · 第 23 章　景深 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=401">分册 PDF 第 401 页</a></div><details><summary>图内细目 · 原词检出 8/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch23" title="原词检索线索 · 游戏与图形学第 23 章">衍射极限 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch1" title="原词检索线索 · 其他交叉学科第 1 章">显微成像 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch47" title="原词检索线索 · 机械与工业设计第 47 章">像素标定 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch39" title="原词检索线索 · 其他交叉学科第 39 章">光子计数 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch37" title="原词检索线索 · 其他交叉学科第 37 章">读出噪声 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch29" title="原词检索线索 · 游戏与图形学第 29 章">动态范围 ↗</a><span class="empty">对焦评价 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch45" title="原词检索线索 · 机械与工业设计第 45 章">精密定位 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch15" title="原词检索线索 · 数学与基础科学第 15 章">误差预算 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U48" data-part="U" data-gap="0"><div class="cat"><b>U48</b>　机器、能源与材料</div>
+<h2>高分子与先进材料 <span class="tag">有讲解或算例</span></h2><p>用硅胶垫片整晚受压记录推导蠕变，成型和老化另有算例，复合材料各向异性缺贯通设计案例。</p>
+<div class="paper"><a href="通读本.html#u48">通读本第 466 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch50">06 机械与工业设计 · 第 50 章　蠕变 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=523">分册 PDF 第 523 页</a></div><details><summary>图内细目 · 原词检出 8/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch50" title="原词检索线索 · 机械与工业设计第 50 章">分子链 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch50" title="原词检索线索 · 机械与工业设计第 50 章">交联 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch52" title="原词检索线索 · 机械与工业设计第 52 章">玻璃化转变 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch51" title="原词检索线索 · 机械与工业设计第 51 章">黏弹性 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch50" title="原词检索线索 · 机械与工业设计第 50 章">蠕变 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch50" title="原词检索线索 · 机械与工业设计第 50 章">应力松弛 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch21" title="原词检索线索 · 机械与工业设计第 21 章">复合材料 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch52" title="原词检索线索 · 机械与工业设计第 52 章">各向异性 ↗</a><span class="empty">成型工艺 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U49" data-part="U" data-gap="0"><div class="cat"><b>U49</b>　仿真、信息与思想</div>
+<h2>工程仿真与 CAE <span class="tag">有讲解或算例</span></h2><p>逐级加密悬臂梁网格检查观测收敛阶，并区分边界或材料设错导致的假收敛，时间步另读前章。</p>
+<div class="paper"><a href="通读本.html#u49">通读本第 472 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch41">06 机械与工业设计 · 第 41 章　收敛 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=425">分册 PDF 第 425 页</a></div><details><summary>图内细目 · 原词检出 5/9</summary><div class="terms"><span class="empty">建模假设 · 待查</span><span class="empty">几何简化 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch41" title="原词检索线索 · 机械与工业设计第 41 章">边界条件 ↗</a><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch3" title="原词检索线索 · 人工智能第 3 章">有限差分 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch41" title="原词检索线索 · 机械与工业设计第 41 章">有限元 ↗</a><span class="empty">时间步稳定性 · 待查</span><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch41" title="原词检索线索 · 机械与工业设计第 41 章">网格收敛 ↗</a><a rel="noopener" target="_blank" href="基础正文/08/正文.html#ch18" title="原词检索线索 · 量化金融第 18 章">守恒检查 ↗</a><span class="empty">实验验证 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U50" data-part="U" data-gap="0"><div class="cat"><b>U50</b>　仿真、信息与思想</div>
+<h2>数字孪生与工业软件 <span class="tag">有讲解或算例</span></h2><p>用双向报文分离时钟偏差、单向延迟和状态观测滞后，长期退化到维护调度仍缺闭环案例。</p>
+<div class="paper"><a href="通读本.html#u50">通读本第 478 页</a><a target="_blank" rel="noopener" href="基础正文/06/正文.html#ch62">06 机械与工业设计 · 第 62 章　状态同步 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/06/机械与工业设计-校读稿.pdf#page=647">分册 PDF 第 647 页</a></div><details><summary>图内细目 · 原词检出 7/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch21" title="原词检索线索 · 现代控制论第 21 章">物理对象 ↗</a><a rel="noopener" target="_blank" href="基础正文/02/正文.html#ch47" title="原词检索线索 · 计算机科学第 47 章">数据接口 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch63" title="原词检索线索 · 机械与工业设计第 63 章">时间对齐 ↗</a><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch10" title="原词检索线索 · 现代控制论第 10 章">参数辨识 ↗</a><a rel="noopener" target="_blank" href="基础正文/06/正文.html#ch62" title="原词检索线索 · 机械与工业设计第 62 章">状态同步 ↗</a><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch18" title="原词检索线索 · 现代控制论第 18 章">估计残差 ↗</a><span class="empty">设备退化 · 待查</span><span class="empty">维护调度 · 待查</span><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch5" title="原词检索线索 · 现代控制论第 5 章">模型失配 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U51" data-part="U" data-gap="0"><div class="cat"><b>U51</b>　仿真、信息与思想</div>
+<h2>农业工程与环境科学 <span class="tag">有讲解或算例</span></h2><p>从降水、灌溉、蒸散和渗漏算根区储水，空间插值另有算例，植被指数到资源调度仍需串联。</p>
+<div class="paper"><a href="通读本.html#u51">通读本第 484 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch47">10 其他交叉学科 · 第 47 章　水量核算 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=487">分册 PDF 第 487 页</a></div><details><summary>图内细目 · 原词检出 7/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch47" title="原词检索线索 · 其他交叉学科第 47 章">水量平衡 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch47" title="原词检索线索 · 其他交叉学科第 47 章">入渗 ↗</a><span class="empty">土壤有效储水 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch47" title="原词检索线索 · 其他交叉学科第 47 章">蒸散 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch39" title="原词检索线索 · 其他交叉学科第 39 章">植被指数 ↗</a><span class="empty">遥感估计 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch46" title="原词检索线索 · 其他交叉学科第 46 章">环境监测 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch37" title="原词检索线索 · 其他交叉学科第 37 章">空间采样 ↗</a><a rel="noopener" target="_blank" href="基础正文/09/正文.html#ch17" title="原词检索线索 · 认知与意识科学第 17 章">资源分配 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U52" data-part="U" data-gap="0"><div class="cat"><b>U52</b>　仿真、信息与思想</div>
+<h2>计算艺术与生成式设计 <span class="tag">有讲解或算例</span></h2><p>用控制点、切线与续接条件生成贝塞尔轮廓，随机生成与交互约束另章展开，可制造性仍缺验收案例。</p>
+<div class="paper"><a href="通读本.html#u52">通读本第 490 页</a><a target="_blank" rel="noopener" href="基础正文/07/正文.html#ch36">07 游戏与图形学 · 第 36 章　参数曲线 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/07/游戏与图形学-校读稿.pdf#page=582">分册 PDF 第 582 页</a></div><details><summary>图内细目 · 原词检出 6/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch36" title="原词检索线索 · 游戏与图形学第 36 章">贝塞尔曲线 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch99" title="原词检索线索 · 其他交叉学科第 99 章">样条 ↗</a><span class="empty">参数化造型 · 待查</span><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch39" title="原词检索线索 · 游戏与图形学第 39 章">递归图案 ↗</a><a rel="noopener" target="_blank" href="基础正文/03/正文.html#ch5" title="原词检索线索 · 现代控制论第 5 章">过程噪声 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch20" title="原词检索线索 · 游戏与图形学第 20 章">颜色空间 ↗</a><span class="empty">约束生成 · 待查</span><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch18" title="原词检索线索 · 人工智能第 18 章">多样性 ↗</a><span class="empty">可制造性 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U53" data-part="U" data-gap="0"><div class="cat"><b>U53</b>　仿真、信息与思想</div>
+<h2>量子物理与量子信息 <span class="tag">有讲解或算例</span></h2><p>逐角度更换测量基复算复振幅的干涉与测量概率，复合系统与噪声另读后两章。</p>
+<div class="paper"><a href="通读本.html#u53">通读本第 496 页</a><a target="_blank" rel="noopener" href="基础正文/01/正文.html#ch43">01 数学与基础科学 · 第 43 章　基底变换 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/01/数学与基础科学-校读稿.pdf#page=702">分册 PDF 第 702 页</a></div><details><summary>图内细目 · 原词检出 7/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch43" title="原词检索线索 · 数学与基础科学第 43 章">复振幅 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch43" title="原词检索线索 · 数学与基础科学第 43 章">归一化 ↗</a><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch68" title="原词检索线索 · 电子与芯片第 68 章">叠加原理 ↗</a><span class="empty">干涉与相位 · 待查</span><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch43" title="原词检索线索 · 数学与基础科学第 43 章">测量基 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch43" title="原词检索线索 · 数学与基础科学第 43 章">量子比特 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch43" title="原词检索线索 · 数学与基础科学第 43 章">布洛赫球 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch44" title="原词检索线索 · 数学与基础科学第 44 章">复合系统 ↗</a><span class="empty">关联与噪声 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U54" data-part="U" data-gap="0"><div class="cat"><b>U54</b>　仿真、信息与思想</div>
+<h2>复杂系统与网络科学 <span class="tag">有讲解或算例</span></h2><p>从星形网络复算抽边为何偏向高度节点，扩散和反馈另有例，社区发现与中心性算法仍需展开。</p>
+<div class="paper"><a href="通读本.html#u54">通读本第 502 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch87">10 其他交叉学科 · 第 87 章　沿边抽样的偏差 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=822">分册 PDF 第 822 页</a></div><details><summary>图内细目 · 原词检出 5/9</summary><div class="terms"><span class="empty">图与邻接矩阵 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch87" title="原词检索线索 · 其他交叉学科第 87 章">度分布 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch37" title="原词检索线索 · 数学与基础科学第 37 章">中心性 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch89" title="原词检索线索 · 其他交叉学科第 89 章">聚类系数 ↗</a><span class="empty">社区结构 · 待查</span><span class="empty">抽样偏差 · 待查</span><span class="empty">扩散动力学 · 待查</span><a rel="noopener" target="_blank" href="基础正文/04/正文.html#ch1" title="原词检索线索 · 人工智能第 1 章">阈值模型 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch36" title="原词检索线索 · 数学与基础科学第 36 章">涌现 ↗</a></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U55" data-part="U" data-gap="0"><div class="cat"><b>U55</b>　仿真、信息与思想</div>
+<h2>数理逻辑与自动推理 <span class="tag">有讲解或算例</span></h2><p>在售票机三类状态转移上归纳验证余额不变量，并用免费出票检验旧假设，证明检查器实作仍缺。</p>
+<div class="paper"><a href="通读本.html#u55">通读本第 508 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch94">10 其他交叉学科 · 第 94 章　用归纳检查不变量 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=865">分册 PDF 第 865 页</a></div><details><summary>图内细目 · 原词检出 7/9</summary><div class="terms"><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch7" title="原词检索线索 · 其他交叉学科第 7 章">命题逻辑 ↗</a><a rel="noopener" target="_blank" href="基础正文/01/正文.html#ch32" title="原词检索线索 · 数学与基础科学第 32 章">量词 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch33" title="原词检索线索 · 其他交叉学科第 33 章">充分必要条件 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch94" title="原词检索线索 · 其他交叉学科第 94 章">归纳法 ↗</a><a rel="noopener" target="_blank" href="基础正文/02/正文.html#ch9" title="原词检索线索 · 计算机科学第 9 章">循环不变量 ↗</a><span class="empty">终止性 · 待查</span><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch5" title="原词检索线索 · 游戏与图形学第 5 章">约束求解 ↗</a><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch94" title="原词检索线索 · 其他交叉学科第 94 章">反例 ↗</a><span class="empty">证明检查 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="U56" data-part="U" data-gap="0"><div class="cat"><b>U56</b>　仿真、信息与思想</div>
+<h2>科学哲学与技术发展史 <span class="tag">有讲解或算例</span></h2><p>用新温区区分两个冷却模型的预测并设置可推翻条件，史料核对另有入门，技术扩散与生产率史缺专题。</p>
+<div class="paper"><a href="通读本.html#u56">通读本第 514 页</a><a target="_blank" rel="noopener" href="基础正文/10/正文.html#ch20">10 其他交叉学科 · 第 20 章　可检验预测 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/10/其他交叉学科-校读稿.pdf#page=201">分册 PDF 第 201 页</a></div><details><summary>图内细目 · 原词检出 4/9</summary><div class="terms"><span class="empty">观察与假说 · 待查</span><span class="empty">可证伪性 · 待查</span><a rel="noopener" target="_blank" href="基础正文/10/正文.html#ch20" title="原词检索线索 · 其他交叉学科第 20 章">竞争解释 ↗</a><span class="empty">对照与混杂 · 待查</span><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch41" title="原词检索线索 · 电子与芯片第 41 章">测量偏差 ↗</a><a rel="noopener" target="_blank" href="基础正文/07/正文.html#ch4" title="原词检索线索 · 游戏与图形学第 4 章">可复现性 ↗</a><span class="empty">技术扩散 · 待查</span><a rel="noopener" target="_blank" href="基础正文/05/正文.html#ch9" title="原词检索线索 · 电子与芯片第 9 章">路径依赖 ↗</a><span class="empty">生产率核算 · 待查</span></div><small>链接为原词出现的候选章节。待查项可能换用了同义词或拆开讲解，需继续核对。</small></details></article>
+<article id="A01" data-part="A" data-gap="0"><div class="cat"><b>A01</b>　推理与加速</div>
+<h2>投机解码 <span class="tag">有讲解或算例</span></h2><p>推导草稿接受率和拒绝后的剩余分布，再把草稿成本计入加速比。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=3">AI 讲义目录第 3 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch20">04 人工智能 · 第 20 章　投机解码与分布保真 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=320">分册 PDF 第 320 页</a></div></article>
+<article id="A02" data-part="A" data-gap="0"><div class="cat"><b>A02</b>　推理与加速</div>
+<h2>KV Cache <span class="tag">有讲解或算例</span></h2><p>逐层核算每词元的键值缓存字节数和可容纳的并发数，并解释缓存为何省下重复投影。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=3">AI 讲义目录第 3 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch18">04 人工智能 · 第 18 章　键值缓存与分页内存 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=281">分册 PDF 第 281 页</a></div></article>
+<article id="A03" data-part="A" data-gap="0"><div class="cat"><b>A03</b>　推理与加速</div>
+<h2>FlashAttention <span class="tag">有讲解或算例</span></h2><p>推导在线 softmax 的分块累积，比较完整注意力矩阵和分块实现的主显存读写。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=3">AI 讲义目录第 3 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch19">04 人工智能 · 第 19 章　分块注意力与屋脊线模型 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=300">分册 PDF 第 300 页</a></div></article>
+<article id="A04" data-part="A" data-gap="0"><div class="cat"><b>A04</b>　推理与加速</div>
+<h2>PagedAttention <span class="tag">有讲解或算例</span></h2><p>用固定容量页块和块表解释逻辑连续与物理布局的分离，并计算尾部碎片和前缀共享。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=3">AI 讲义目录第 3 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch18">04 人工智能 · 第 18 章　键值缓存与分页内存 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=281">分册 PDF 第 281 页</a></div></article>
+<article id="A05" data-part="A" data-gap="0"><div class="cat"><b>A05</b>　推理与加速</div>
+<h2>MLA <span class="tag">有讲解或算例</span></h2><p>比较缓存完整键值与低维共享潜变量的容量，并讲分离的旋转键和权重吸收。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=3">AI 讲义目录第 3 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch18">04 人工智能 · 第 18 章　键值缓存与分页内存 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=281">分册 PDF 第 281 页</a></div></article>
+<article id="A06" data-part="A" data-gap="0"><div class="cat"><b>A06</b>　推理与加速</div>
+<h2>Multi-Token Prediction <span class="tag">有讲解或算例</span></h2><p>区分多步预测头的训练目标和推理校验，并用联合概率说明边缘预测的限制。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=3">AI 讲义目录第 3 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch21">04 人工智能 · 第 21 章　并行词元生成架构对比 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=338">分册 PDF 第 338 页</a></div></article>
+<article id="A07" data-part="A" data-gap="0"><div class="cat"><b>A07</b>　推理与加速</div>
+<h2>Tree Attention <span class="tag">有讲解或算例</span></h2><p>把候选树拉成一串，用祖先掩码限制跨分支访问，再算一次并行验证的开销。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=3">AI 讲义目录第 3 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch21">04 人工智能 · 第 21 章　并行词元生成架构对比 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=338">分册 PDF 第 338 页</a></div></article>
+<article id="A08" data-part="A" data-gap="0"><div class="cat"><b>A08</b>　推理与加速</div>
+<h2>Diffusion LLM <span class="tag">有讲解或算例</span></h2><p>讲全遮罩画布的双向迭代去噪，并解释这类解码为何不能直接复用只增不改的前缀缓存。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=3">AI 讲义目录第 3 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch21">04 人工智能 · 第 21 章　并行词元生成架构对比 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=338">分册 PDF 第 338 页</a></div></article>
+<article id="A09" data-part="A" data-gap="0"><div class="cat"><b>A09</b>　推理与加速</div>
+<h2>Roofline Model <span class="tag">有讲解或算例</span></h2><p>用运算量、字节流量和硬件峰值判断注意力受算力还是带宽限制，并讨论跨卡通信。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=3">AI 讲义目录第 3 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch19">04 人工智能 · 第 19 章　分块注意力与屋脊线模型 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=300">分册 PDF 第 300 页</a></div></article>
+<article id="A10" data-part="A" data-gap="0"><div class="cat"><b>A10</b>　架构与表示</div>
+<h2>RoPE <span class="tag">有讲解或算例</span></h2><p>手算二维旋转后查询与键的点积，说明相对位置和因果掩码分别起什么作用。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=4">AI 讲义目录第 4 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch7">04 人工智能 · 第 7 章　缩放点积注意力、因果掩码与 RoPE ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=99">分册 PDF 第 99 页</a></div></article>
+<article id="A11" data-part="A" data-gap="0"><div class="cat"><b>A11</b>　架构与表示</div>
+<h2>RMSNorm <span class="tag">有讲解或算例</span></h2><p>在一个四维残差向量上手算均方根缩放，比较它与先减均值的归一化。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=4">AI 讲义目录第 4 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch8">04 人工智能 · 第 8 章　残差流、RMSNorm 与 SwiGLU 块解剖 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=121">分册 PDF 第 121 页</a></div></article>
+<article id="A12" data-part="A" data-gap="0"><div class="cat"><b>A12</b>　架构与表示</div>
+<h2>SwiGLU <span class="tag">有讲解或算例</span></h2><p>展开门控、上投影和下投影三步，核算门控乘法及同参数量下的中间宽度。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=4">AI 讲义目录第 4 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch8">04 人工智能 · 第 8 章　残差流、RMSNorm 与 SwiGLU 块解剖 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=121">分册 PDF 第 121 页</a></div></article>
+<article id="A13" data-part="A" data-gap="0"><div class="cat"><b>A13</b>　架构与表示</div>
+<h2>MoE <span class="tag">有讲解或算例</span></h2><p>手算词元的专家路由与输出加权，并用负载分配算例说明通信和拥堵。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=4">AI 讲义目录第 4 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch9">04 人工智能 · 第 9 章　从稠密前馈到 MoE 的路由与通信 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=141">分册 PDF 第 141 页</a></div></article>
+<article id="A14" data-part="A" data-gap="0"><div class="cat"><b>A14</b>　架构与表示</div>
+<h2>Linear Attention <span class="tag">有讲解或算例</span></h2><p>从非负特征映射推得可累加的状态和分母，并用同键重复写入展示局限。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=4">AI 讲义目录第 4 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch10">04 人工智能 · 第 10 章　线性注意力、快速权重与 DeltaNet 更新 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=161">分册 PDF 第 161 页</a></div></article>
+<article id="A15" data-part="A" data-gap="0"><div class="cat"><b>A15</b>　架构与表示</div>
+<h2>Mamba 与状态空间模型 <span class="tag">有讲解或算例</span></h2><p>从固定离散状态空间模型出发，用选择性复制算例展示输入依赖步长如何改变记忆。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=4">AI 讲义目录第 4 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch11">04 人工智能 · 第 11 章　离散 SSM 到 Mamba 的选择性扫描 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=181">分册 PDF 第 181 页</a></div></article>
+<article id="A16" data-part="A" data-gap="0"><div class="cat"><b>A16</b>　架构与表示</div>
+<h2>DeltaNet <span class="tag">有讲解或算例</span></h2><p>在同键三步记录上手算先读旧值、再沿残差修正的更新，比较纯外积叠加。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=4">AI 讲义目录第 4 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch10">04 人工智能 · 第 10 章　线性注意力、快速权重与 DeltaNet 更新 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=161">分册 PDF 第 161 页</a></div></article>
+<article id="A17" data-part="A" data-gap="0"><div class="cat"><b>A17</b>　架构与表示</div>
+<h2>Fast Weight <span class="tag">有讲解或算例</span></h2><p>把按序列更新的记忆矩阵与训练后固定的投影权重分开，手算外积写入和查询。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=4">AI 讲义目录第 4 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch10">04 人工智能 · 第 10 章　线性注意力、快速权重与 DeltaNet 更新 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=161">分册 PDF 第 161 页</a></div></article>
+<article id="A18" data-part="A" data-gap="0"><div class="cat"><b>A18</b>　循环推理与控制</div>
+<h2>不动点 <span class="tag">有讲解或算例</span></h2><p>用压缩映射的标量算例说明初值、唯一不动点及迭代误差的缩减。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=5">AI 讲义目录第 5 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch22">03 现代控制论 · 第 22 章　迭代映射、不动点与暂态放大 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=536">分册 PDF 第 536 页</a></div></article>
+<article id="A19" data-part="A" data-gap="0"><div class="cat"><b>A19</b>　循环推理与控制</div>
+<h2>雅可比矩阵与谱半径 <span class="tag">有讲解或算例</span></h2><p>用上三角雅可比矩阵计算谱半径并对照单步范数，说明长期衰减与短期放大可以并存。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=5">AI 讲义目录第 5 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch22">03 现代控制论 · 第 22 章　迭代映射、不动点与暂态放大 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=536">分册 PDF 第 536 页</a></div></article>
+<article id="A20" data-part="A" data-gap="0"><div class="cat"><b>A20</b>　循环推理与控制</div>
+<h2>Lyapunov 稳定性 <span class="tag">有讲解或算例</span></h2><p>选择正定能量函数，比较连续演化中的导数与离散步进中的能量差。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=5">AI 讲义目录第 5 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch23">03 现代控制论 · 第 23 章　连续演化与隐式平衡求解 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=564">分册 PDF 第 564 页</a></div></article>
+<article id="A21" data-part="A" data-gap="0"><div class="cat"><b>A21</b>　循环推理与控制</div>
+<h2>深度平衡模型 <span class="tag">有讲解或算例</span></h2><p>手算平衡方程和隐式参数梯度，并与有限步循环展开比较。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=5">AI 讲义目录第 5 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch23">03 现代控制论 · 第 23 章　连续演化与隐式平衡求解 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=564">分册 PDF 第 564 页</a></div></article>
+<article id="A22" data-part="A" data-gap="0"><div class="cat"><b>A22</b>　循环推理与控制</div>
+<h2>Neural ODE <span class="tag">有讲解或算例</span></h2><p>把循环更新放到连续深度，比较微分方程的解、数值步长和伴随梯度。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=5">AI 讲义目录第 5 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch23">03 现代控制论 · 第 23 章　连续演化与隐式平衡求解 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=564">分册 PDF 第 564 页</a></div></article>
+<article id="A23" data-part="A" data-gap="0"><div class="cat"><b>A23</b>　循环推理与控制</div>
+<h2>自适应计算时间 <span class="tag">有讲解或算例</span></h2><p>演算怎样累加停机概率以及怎样给最后一轮分配剩余权重。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=5">AI 讲义目录第 5 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch25">03 现代控制论 · 第 25 章　自适应停止与算力预算分配 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=619">分册 PDF 第 619 页</a></div></article>
+<article id="A24" data-part="A" data-gap="0"><div class="cat"><b>A24</b>　循环推理与控制</div>
+<h2>模型预测控制 <span class="tag">有讲解或算例</span></h2><p>按当前状态滚动求受限预测问题，用车辆制动例说明短时域怎样导致无解。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=5">AI 讲义目录第 5 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch19">03 现代控制论 · 第 19 章　受限条件下的滚动预测控制 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=459">分册 PDF 第 459 页</a></div></article>
+<article id="A25" data-part="A" data-gap="0"><div class="cat"><b>A25</b>　循环推理与控制</div>
+<h2>Koopman 算子 <span class="tag">有讲解或算例</span></h2><p>推导观测函数的线性演化，并用有限字典说明闭合条件为何需要单独检查。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=5">AI 讲义目录第 5 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch24">03 现代控制论 · 第 24 章　库普曼算子与观测干预 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=592">分册 PDF 第 592 页</a></div></article>
+<article id="A26" data-part="A" data-gap="0"><div class="cat"><b>A26</b>　循环推理与控制</div>
+<h2>可观测性与可控性 <span class="tag">有讲解或算例</span></h2><p>用提升后的秩和读出反例区分可观测性与可控性，并说明加入输入后何时不能套线性秩判据。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=5">AI 讲义目录第 5 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch24">03 现代控制论 · 第 24 章　库普曼算子与观测干预 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=592">分册 PDF 第 592 页</a></div></article>
+<article id="A27" data-part="A" data-gap="0"><div class="cat"><b>A27</b>　循环推理与控制</div>
+<h2>最优停止 <span class="tag">有讲解或算例</span></h2><p>从停止收益与继续计算的期望值写出贝尔曼方程，用三步例子检验只看下一轮的规则。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=5">AI 讲义目录第 5 页</a><a target="_blank" rel="noopener" href="基础正文/03/正文.html#ch25">03 现代控制论 · 第 25 章　自适应停止与算力预算分配 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/03/现代控制论-校读稿.pdf#page=619">分册 PDF 第 619 页</a></div></article>
+<article id="A28" data-part="A" data-gap="0"><div class="cat"><b>A28</b>　记忆与世界模型</div>
+<h2>JEPA <span class="tag">有讲解或算例</span></h2><p>比较像素重建与潜变量预测，用位置和背景反例检查表示塌缩与防塌缩条件。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=6">AI 讲义目录第 6 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch35">04 人工智能 · 第 35 章　从像素重建到潜变量预测与 JEPA ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=573">分册 PDF 第 573 页</a></div></article>
+<article id="A29" data-part="A" data-gap="0"><div class="cat"><b>A29</b>　记忆与世界模型</div>
+<h2>预测编码 <span class="tag">有讲解或算例</span></h2><p>推导由预测残差迭代修正信念的过程，并与卡尔曼更新比较等价所需的条件。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=6">AI 讲义目录第 6 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch34">04 人工智能 · 第 34 章　卡尔曼滤波与预测编码的误差修正 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=555">分册 PDF 第 555 页</a></div></article>
+<article id="A30" data-part="A" data-gap="0"><div class="cat"><b>A30</b>　记忆与世界模型</div>
+<h2>测试时训练 <span class="tag">有讲解或算例</span></h2><p>用推理时的自监督重构损失手算一次参数更新，并区分临时记忆和共享参数。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=6">AI 讲义目录第 6 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch31">04 人工智能 · 第 31 章　快权重、测试时训练与状态隔离 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=498">分册 PDF 第 498 页</a></div></article>
+<article id="A31" data-part="A" data-gap="0"><div class="cat"><b>A31</b>　记忆与世界模型</div>
+<h2>Titans <span class="tag">有讲解或算例</span></h2><p>用玩具记忆模型说明 Titans 中的惊异梯度、动量和衰减遗忘门如何改变写入。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=6">AI 讲义目录第 6 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch31">04 人工智能 · 第 31 章　快权重、测试时训练与状态隔离 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=498">分册 PDF 第 498 页</a></div></article>
+<article id="A32" data-part="A" data-gap="0"><div class="cat"><b>A32</b>　记忆与世界模型</div>
+<h2>现代 Hopfield 网络 <span class="tag">有讲解或算例</span></h2><p>手算一次 softmax 关联检索并验证能量变化，再讨论低能量混合态为何仍可能取错。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=6">AI 讲义目录第 6 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch30">04 人工智能 · 第 30 章　能量关联记忆、混合态与信息瓶颈 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=478">分册 PDF 第 478 页</a></div></article>
+<article id="A33" data-part="A" data-gap="0"><div class="cat"><b>A33</b>　记忆与世界模型</div>
+<h2>能量模型 <span class="tag">有讲解或算例</span></h2><p>用关联记忆的能量函数比较检索候选，并解释能量下降为何不足以保证检索正确。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=6">AI 讲义目录第 6 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch30">04 人工智能 · 第 30 章　能量关联记忆、混合态与信息瓶颈 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=478">分册 PDF 第 478 页</a></div></article>
+<article id="A34" data-part="A" data-gap="0"><div class="cat"><b>A34</b>　记忆与世界模型</div>
+<h2>信息瓶颈 <span class="tag">有讲解或算例</span></h2><p>用互信息量化压缩历史和保留任务答案之间的权衡，并核算两种状态合并的比特数。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=6">AI 讲义目录第 6 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch30">04 人工智能 · 第 30 章　能量关联记忆、混合态与信息瓶颈 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=478">分册 PDF 第 478 页</a></div></article>
+<article id="A35" data-part="A" data-gap="0"><div class="cat"><b>A35</b>　记忆与世界模型</div>
+<h2>持续学习 <span class="tag">有讲解或算例</span></h2><p>用跨任务准确率矩阵测遗忘，并把仍有效任务的成绩同撤回旧事实的残留分开报告。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=6">AI 讲义目录第 6 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch32">04 人工智能 · 第 32 章　持续学习序列、遗忘度量与撤回残留 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=518">分册 PDF 第 518 页</a></div></article>
+<article id="A36" data-part="A" data-gap="0"><div class="cat"><b>A36</b>　记忆与世界模型</div>
+<h2>卡尔曼滤波 <span class="tag">有讲解或算例</span></h2><p>用位置与速度的不确定度算卡尔曼增益，并演示有无离群点时如何修正信念。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=6">AI 讲义目录第 6 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch34">04 人工智能 · 第 34 章　卡尔曼滤波与预测编码的误差修正 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=555">分册 PDF 第 555 页</a></div></article>
+<article id="A37" data-part="A" data-gap="0"><div class="cat"><b>A37</b>　记忆与世界模型</div>
+<h2>主动推断 <span class="tag">有讲解或算例</span></h2><p>用期望自由能说明偏好满足和主动获取信息的关系，并与滚动规划及工具调用的目标对照。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=6">AI 讲义目录第 6 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch36">04 人工智能 · 第 36 章　模型规划、工具调用与主动推理的目标对比 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=590">分册 PDF 第 590 页</a></div></article>
+<article id="A38" data-part="A" data-gap="0"><div class="cat"><b>A38</b>　智能与可解释性</div>
+<h2>Grokking <span class="tag">有讲解或算例</span></h2><p>用模加任务与训练曲线核查延迟泛化，并检查对称样本泄漏和准确率阈值造成的假跃升。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=7">AI 讲义目录第 7 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch43">04 人工智能 · 第 43 章　可测任务、泛化曲线与 Grokking 核查 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=680">分册 PDF 第 680 页</a></div></article>
+<article id="A39" data-part="A" data-gap="0"><div class="cat"><b>A39</b>　智能与可解释性</div>
+<h2>Superposition <span class="tag">有讲解或算例</span></h2><p>用三维空间中四个近正交方向的算例解释多个特征如何共用有限维度。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=7">AI 讲义目录第 7 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch45">04 人工智能 · 第 45 章　从叠加表征到稀疏自编码器 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=699">分册 PDF 第 699 页</a></div></article>
+<article id="A40" data-part="A" data-gap="0"><div class="cat"><b>A40</b>　智能与可解释性</div>
+<h2>稀疏自编码器 <span class="tag">有讲解或算例</span></h2><p>推导过完备字典的稀疏重建目标，并用算例说明重建误差和稀疏惩罚如何权衡。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=7">AI 讲义目录第 7 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch45">04 人工智能 · 第 45 章　从叠加表征到稀疏自编码器 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=699">分册 PDF 第 699 页</a></div></article>
+<article id="A41" data-part="A" data-gap="0"><div class="cat"><b>A41</b>　智能与可解释性</div>
+<h2>归纳头 <span class="tag">有讲解或算例</span></h2><p>沿两层注意力追踪前一词元标签和复制路径，再对照可能产生同样输出的替代机制。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=7">AI 讲义目录第 7 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch46">04 人工智能 · 第 46 章　重复片段、归纳头与上下文学习 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=709">分册 PDF 第 709 页</a></div></article>
+<article id="A42" data-part="A" data-gap="0"><div class="cat"><b>A42</b>　智能与可解释性</div>
+<h2>上下文学习 <span class="tag">有讲解或算例</span></h2><p>用随机符号映射和改写上下文的对照说明，固定权重的模型怎样按提示建立临时规则。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=7">AI 讲义目录第 7 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch46">04 人工智能 · 第 46 章　重复片段、归纳头与上下文学习 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=709">分册 PDF 第 709 页</a></div></article>
+<article id="A43" data-part="A" data-gap="0"><div class="cat"><b>A43</b>　智能与可解释性</div>
+<h2>神经切线核 <span class="tag">有讲解或算例</span></h2><p>从初始化处的梯度内积构造核矩阵，并比较固定核演化与有限宽网络的特征改变。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=7">AI 讲义目录第 7 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch44">04 人工智能 · 第 44 章　神经正切核与彩票假说的初始化视角 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=689">分册 PDF 第 689 页</a></div></article>
+<article id="A44" data-part="A" data-gap="0"><div class="cat"><b>A44</b>　智能与可解释性</div>
+<h2>彩票假说 <span class="tag">有讲解或算例</span></h2><p>比较保留与打乱原始初始化的稀疏子网，说明只记下连接结构为何不够。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=7">AI 讲义目录第 7 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch44">04 人工智能 · 第 44 章　神经正切核与彩票假说的初始化视角 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=689">分册 PDF 第 689 页</a></div></article>
+<article id="A45" data-part="A" data-gap="0"><div class="cat"><b>A45</b>　智能与可解释性</div>
+<h2>机制可解释性 <span class="tag">有讲解或算例</span></h2><p>对同一内部路径做消融、激活替换和恢复，区分预测性相关与任务中的因果贡献。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=7">AI 讲义目录第 7 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch47">04 人工智能 · 第 47 章　机械可解释性中的消融、替换与恢复验证 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=718">分册 PDF 第 718 页</a></div></article>
+<article id="A46" data-part="A" data-gap="0"><div class="cat"><b>A46</b>　智能与可解释性</div>
+<h2>表征工程 <span class="tag">有讲解或算例</span></h2><p>在残差流中加入方向向量，用随机方向、文本长度和同义改写对照检验行为变化。</p>
+<div class="paper"><a href="../AI-Five-Tracks.pdf#page=7">AI 讲义目录第 7 页</a><a target="_blank" rel="noopener" href="基础正文/04/正文.html#ch48">04 人工智能 · 第 48 章　表示工程干预与多维对照复验 ↗</a>
+<a target="_blank" rel="noopener" href="基础正文/04/人工智能-校读稿.pdf#page=729">分册 PDF 第 729 页</a></div></article>
+</main><footer><a href="通读本.html#catalog">回通读本目录</a>　<a href="LICENSE">许可</a>　2027 年 1 月 2 日 · 正文初稿对照</footer>
+<script>
+const rows=[...document.querySelectorAll('article')], modes=[...document.querySelectorAll('[data-mode]')],q=document.getElementById('q');
+let mode='all';
+function filter(){
+ const words=q.value.toLowerCase().trim().split(/\s+/);
+ let count=0;
+ for(const r of rows){
+  const allowed=mode==='all'||r.dataset.part===mode||(mode==='gap'&&r.dataset.gap==='1');
+  const show=allowed&&words.every(w=>r.textContent.toLowerCase().includes(w));
+  r.hidden=!show;
+  if(show)count++;
+  const details=r.querySelector('details');
+  if(details)details.open=show&&!!words[0]&&words.some(w=>details.textContent.toLowerCase().includes(w));
+ }
+ for(const b of modes)b.setAttribute('aria-pressed',String(mode===b.dataset.mode));
+ document.getElementById('count').textContent=count?'显示 '+count+' / 150 项':'没有匹配条目。换个关键词或点重置。';
+}
+for(const b of modes)b.onclick=()=>{mode=b.dataset.mode;filter()};
+q.oninput=filter;
+function reset(){q.value='';mode='all';filter()}
+document.getElementById('clear').onclick=()=>{reset();q.focus()};
+function jump(){const item=document.getElementById(location.hash.slice(1));if(item){reset();item.scrollIntoView()}}
+window.addEventListener('hashchange',jump);
+for(const a of document.querySelectorAll('a[href^="#"]'))a.addEventListener('click',reset);
+filter();jump();
+</script></body></html>

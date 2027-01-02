@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>现代控制论逐章自测 · 回归基本功</title>
+<style>
+:root{--ink:#142f3c;--teal:#006b63;--pale:#e2f3ed;--orange:#9c440d;--line:#d3dcd7;--paper:#f6f6f0;--muted:#4b626b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;min-height:44px;padding:.45em .85em}button:disabled{opacity:.55;cursor:default}button:hover:enabled{border-color:var(--teal);background:var(--pale)}:focus-visible{outline:3px solid #d97e2b;outline-offset:3px}
+header{border-bottom:1px solid var(--line)}.wrap{max-width:1170px;margin:auto;padding-inline:30px}.bar,.tools,.actions,.pager,.score{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{padding-block:15px;justify-content:space-between}.brand{font-weight:760;letter-spacing:2px;font-size:17px;color:var(--ink);text-decoration:none}.gridmark{display:inline-flex;gap:3px;vertical-align:middle;margin-right:12px}.gridmark i{width:9px;height:18px;background:#c2cecb;border-radius:2px}.gridmark i:nth-child(n+3):nth-child(-n+5){background:var(--teal)}.gridmark i:nth-child(4){box-shadow:0 -4px 0 #ea9747}.tools{font-size:14px;gap:16px}
+.hero{padding:30px 0 24px;display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,43px);letter-spacing:.01em;line-height:1.28}h2{font-size:clamp(22px,2vw,28px);line-height:1.4;margin:7px 0 10px}h3{font-size:16px;margin-top:17px}.sub,.meta,footer{color:var(--muted);font-size:14px}.sub{margin-top:6px}.status{width:min(100%,310px)}.score{justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}.score strong{color:var(--teal)}progress{display:block;width:100%;height:7px;accent-color:var(--teal);margin:10px 0 4px;border:0;border-radius:5px;background:#d8e1dc;overflow:hidden}progress::-webkit-progress-bar{background:#d8e1dc}progress::-webkit-progress-value{background:var(--teal)}
+.layout{display:grid;grid-template-columns:302px minmax(0,1fr);gap:22px;align-items:start}aside,article{background:white;border:1px solid var(--line);border-radius:16px}aside{padding:20px}article{padding:clamp(18px,3vw,34px)}summary{cursor:pointer;font-weight:650}.navgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:7px}.navgrid button{font:600 14px/1.2 ui-monospace,monospace;padding:2px 0;min-height:39px;border-radius:7px}.navgrid .ok{background:var(--pale);color:var(--teal)}.navgrid .miss{color:var(--orange);background:#ffedda}.navgrid button[aria-current=true]{box-shadow:0 0 0 2px var(--ink);border-color:white}.navFoot{border-top:1px solid var(--line);padding-top:15px;margin-top:20px}.tiny{font-size:13px;color:var(--muted)}.eyebrow{font-size:14px;color:var(--teal);font-weight:650}.q{font-size:18px;font-weight:530;line-height:1.9;margin:20px 0 16px}.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}.choice{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 16px;margin-top:10px}.choice b{display:grid;place-items:center;flex:0 0 33px;height:33px;background:var(--paper);border-radius:7px}.choice:disabled{opacity:1}.choice.ok,.feedback.ok{color:#064e46;background:var(--pale);border-color:#6ca99c}.choice.miss,.feedback.miss{background:#fff2e4;color:#713207;border-color:#c98554}.choice span:last-child{margin-left:auto;font-size:14px;font-weight:650;flex-shrink:0}
+.feedback,.remark{margin:18px 0;padding:14px 18px;border-radius:10px;border:1px solid var(--line)}.feedback p,.remark p,.worked p{margin-top:8px}.remark{background:#f7f5eb;border-color:#dfdecb;font-size:15px}.worked,.pager{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}.worked{color:var(--muted)}.worked summary{color:var(--teal)}.pager{justify-content:space-between}.primary{background:var(--teal);color:white;border-color:var(--teal)}.primary:hover:enabled{background:#004d46}.bare{font-size:13px;border:0;padding:0 4px;text-decoration:underline;color:var(--muted)}#index{margin:26px 0}ol{padding-left:0;list-style:none;columns:2;font-size:14px}li{break-inside:avoid;padding-block:6px}footer{padding:15px 0 26px;border-top:1px solid var(--line)}[hidden]{display:none!important}#title{scroll-margin-top:12px}
+@media(max-width:880px){.wrap{padding-inline:16px}.layout{grid-template-columns:1fr;gap:14px}.hero{padding:22px 0 16px;align-items:start;gap:12px}.status{width:100%}aside{padding:12px 16px}ol{columns:1}.bar{gap:6px}.q{font-size:17px}.navgrid button{min-height:44px}.choice{gap:10px;padding-inline:11px}.navFoot{margin-top:12px;padding-top:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="全系列正文.html"><span class="gridmark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>回归基本功</a>
+<nav class="tools" aria-label="阅读"><a href="03/现代控制论-校读稿.pdf" target="_blank" rel="noopener">控制论 · 674 页 ↗</a><a href="../编写进度.html">进度与甘特图</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero"><div><h1>现代控制论逐章自测</h1><p class="sub">每章一道变式题，选定后看推导。也可以先试试<a href="../交互式实验/步长与稳定性.html">小车步长实验</a>。</p></div>
+<div class="status"><div class="score"><strong id="score">已答对 0 / 26</strong><span id="left">26 题未答</span></div><progress id="progress" max="26" value="0" aria-label="答对题数"></progress></div></div>
+<noscript>开启 JavaScript 可逐题作答。下方原卷索引无需脚本也可使用。</noscript>
+<div class="layout">
+<aside><details id="nav" open><summary id="navlabel">选章</summary>
+<nav id="groups" aria-label="按章节选题"></nav>
+<div class="navFoot"><div class="actions"><button id="wrong" disabled>重练错题</button><button class="bare" id="reset">清空记录</button></div><p class="tiny" id="memory">答题记录仅存在当前浏览器。</p></div>
+</details></aside>
+<article aria-labelledby="title">
+<p class="eyebrow" id="chapter"></p><h2 id="title" tabindex="-1"></h2>
+<nav class="links" aria-label="对照原卷"><a id="open" target="_blank" rel="noopener"></a><a id="example" target="_blank" rel="noopener"></a><a id="practice" target="_blank" rel="noopener"></a><a id="htmlRead">网页版</a><a id="labRead" hidden></a></nav>
+<p id="question" class="q"></p><div id="choices" role="group" aria-labelledby="question"></div>
+<div aria-live="polite" aria-atomic="true"><div id="feedback" tabindex="-1" class="feedback" hidden><strong id="verdict"></strong><p id="why"></p><p id="trap"></p></div></div>
+<details class="worked" id="worked"><summary id="anchor">原例复算</summary><p id="check"></p></details>
+<div class="remark" id="note" hidden><strong>再走一步</strong><p id="correction"></p></div>
+<div class="pager"><button id="prev">← 上一章</button><button id="retry">再做一次</button><button class="primary" id="next">下一章 →</button></div>
+</article>
+</div>
+<details id="index"><summary>按章查原例与综合实验 · 26 章</summary><p class="sub">页码按 PDF 文件计算。若阅读器没有直接跳转，请输入链接中的数字。</p><ol><li><a href="03/现代控制论-校读稿.pdf#page=4" target="_blank" rel="noopener">01　状态变量与坐标实现</a> · <a href="03/现代控制论-校读稿.pdf#page=7" target="_blank" rel="noopener">原例 7</a> · <a href="03/现代控制论-校读稿.pdf#page=21" target="_blank" rel="noopener">综合实验 21</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=26" target="_blank" rel="noopener">02　状态转移与数值积分</a> · <a href="03/现代控制论-校读稿.pdf#page=29" target="_blank" rel="noopener">原例 29</a> · <a href="03/现代控制论-校读稿.pdf#page=44" target="_blank" rel="noopener">综合实验 44</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=50" target="_blank" rel="noopener">03　特征方向与暂态放大</a> · <a href="03/现代控制论-校读稿.pdf#page=54" target="_blank" rel="noopener">原例 54</a> · <a href="03/现代控制论-校读稿.pdf#page=69" target="_blank" rel="noopener">综合实验 69</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=74" target="_blank" rel="noopener">04　可观测性与极点配置</a> · <a href="03/现代控制论-校读稿.pdf#page=78" target="_blank" rel="noopener">原例 78</a> · <a href="03/现代控制论-校读稿.pdf#page=94" target="_blank" rel="noopener">综合实验 94</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=100" target="_blank" rel="noopener">05　卡尔曼滤波与失配诊断</a> · <a href="03/现代控制论-校读稿.pdf#page=107" target="_blank" rel="noopener">原例 107</a> · <a href="03/现代控制论-校读稿.pdf#page=124" target="_blank" rel="noopener">综合实验 124</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=134" target="_blank" rel="noopener">06　旋钮采样与时序失真</a> · <a href="03/现代控制论-校读稿.pdf#page=139" target="_blank" rel="noopener">原例 139</a> · <a href="03/现代控制论-校读稿.pdf#page=156" target="_blank" rel="noopener">综合实验 156</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=163" target="_blank" rel="noopener">07　脉冲响应与卷积滤波</a> · <a href="03/现代控制论-校读稿.pdf#page=167" target="_blank" rel="noopener">原例 167</a> · <a href="03/现代控制论-校读稿.pdf#page=183" target="_blank" rel="noopener">综合实验 183</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=190" target="_blank" rel="noopener">08　复平面投影与频谱泄漏</a> · <a href="03/现代控制论-校读稿.pdf#page=194" target="_blank" rel="noopener">原例 194</a> · <a href="03/现代控制论-校读稿.pdf#page=209" target="_blank" rel="noopener">综合实验 209</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=215" target="_blank" rel="noopener">09　频率响应与低通延迟</a> · <a href="03/现代控制论-校读稿.pdf#page=218" target="_blank" rel="noopener">原例 218</a> · <a href="03/现代控制论-校读稿.pdf#page=232" target="_blank" rel="noopener">综合实验 232</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=237" target="_blank" rel="noopener">10　模型辨识与残差检验</a> · <a href="03/现代控制论-校读稿.pdf#page=242" target="_blank" rel="noopener">原例 242</a> · <a href="03/现代控制论-校读稿.pdf#page=257" target="_blank" rel="noopener">综合实验 257</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=264" target="_blank" rel="noopener">11　闭环结构与误差传递</a> · <a href="03/现代控制论-校读稿.pdf#page=267" target="_blank" rel="noopener">原例 267</a> · <a href="03/现代控制论-校读稿.pdf#page=281" target="_blank" rel="noopener">综合实验 281</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=286" target="_blank" rel="noopener">12　阶跃响应与二阶指标</a> · <a href="03/现代控制论-校读稿.pdf#page=290" target="_blank" rel="noopener">原例 290</a> · <a href="03/现代控制论-校读稿.pdf#page=304" target="_blank" rel="noopener">综合实验 304</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=309" target="_blank" rel="noopener">13　极零点分布与稳定裕度</a> · <a href="03/现代控制论-校读稿.pdf#page=312" target="_blank" rel="noopener">原例 312</a> · <a href="03/现代控制论-校读稿.pdf#page=328" target="_blank" rel="noopener">综合实验 328</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=333" target="_blank" rel="noopener">14　定时循环与离散化失稳</a> · <a href="03/现代控制论-校读稿.pdf#page=336" target="_blank" rel="noopener">原例 336</a> · <a href="03/现代控制论-校读稿.pdf#page=351" target="_blank" rel="noopener">综合实验 351</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=356" target="_blank" rel="noopener">15　比例积分微分与抗饱和</a> · <a href="03/现代控制论-校读稿.pdf#page=361" target="_blank" rel="noopener">原例 361</a> · <a href="03/现代控制论-校读稿.pdf#page=377" target="_blank" rel="noopener">综合实验 377</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=385" target="_blank" rel="noopener">16　代价设计与约束边界</a> · <a href="03/现代控制论-校读稿.pdf#page=391" target="_blank" rel="noopener">原例 391</a> · <a href="03/现代控制论-校读稿.pdf#page=404" target="_blank" rel="noopener">综合实验 404</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=410" target="_blank" rel="noopener">17　两步决策与贝尔曼递推</a> · <a href="03/现代控制论-校读稿.pdf#page=416" target="_blank" rel="noopener">原例 416</a> · <a href="03/现代控制论-校读稿.pdf#page=428" target="_blank" rel="noopener">综合实验 428</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=434" target="_blank" rel="noopener">18　线性二次调节与分离原理</a> · <a href="03/现代控制论-校读稿.pdf#page=440" target="_blank" rel="noopener">原例 440</a> · <a href="03/现代控制论-校读稿.pdf#page=453" target="_blank" rel="noopener">综合实验 453</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=459" target="_blank" rel="noopener">19　受限条件下的滚动预测控制</a> · <a href="03/现代控制论-校读稿.pdf#page=466" target="_blank" rel="noopener">原例 466</a> · <a href="03/现代控制论-校读稿.pdf#page=479" target="_blank" rel="noopener">综合实验 479</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=484" target="_blank" rel="noopener">20　从已知模型走向强化学习</a> · <a href="03/现代控制论-校读稿.pdf#page=490" target="_blank" rel="noopener">原例 490</a> · <a href="03/现代控制论-校读稿.pdf#page=505" target="_blank" rel="noopener">综合实验 505</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=511" target="_blank" rel="noopener">21　区分时间、词元与循环深度</a> · <a href="03/现代控制论-校读稿.pdf#page=515" target="_blank" rel="noopener">原例 515</a> · <a href="03/现代控制论-校读稿.pdf#page=530" target="_blank" rel="noopener">综合实验 530</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=536" target="_blank" rel="noopener">22　迭代映射、不动点与暂态放大</a> · <a href="03/现代控制论-校读稿.pdf#page=540" target="_blank" rel="noopener">原例 540</a> · <a href="03/现代控制论-校读稿.pdf#page=558" target="_blank" rel="noopener">综合实验 558</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=564" target="_blank" rel="noopener">23　连续演化与隐式平衡求解</a> · <a href="03/现代控制论-校读稿.pdf#page=568" target="_blank" rel="noopener">原例 568</a> · <a href="03/现代控制论-校读稿.pdf#page=586" target="_blank" rel="noopener">综合实验 586</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=592" target="_blank" rel="noopener">24　库普曼算子与观测干预</a> · <a href="03/现代控制论-校读稿.pdf#page=596" target="_blank" rel="noopener">原例 596</a> · <a href="03/现代控制论-校读稿.pdf#page=612" target="_blank" rel="noopener">综合实验 612</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=619" target="_blank" rel="noopener">25　自适应停止与算力预算分配</a> · <a href="03/现代控制论-校读稿.pdf#page=623" target="_blank" rel="noopener">原例 623</a> · <a href="03/现代控制论-校读稿.pdf#page=640" target="_blank" rel="noopener">综合实验 640</a></li>
+<li><a href="03/现代控制论-校读稿.pdf#page=647" target="_blank" rel="noopener">26　指标拆解与停止规则评测</a> · <a href="03/现代控制论-校读稿.pdf#page=654" target="_blank" rel="noopener">原例 654</a> · <a href="03/现代控制论-校读稿.pdf#page=669" target="_blank" rel="noopener">综合实验 669</a></li></ol></details>
+<footer>《现代控制论》配套练习 · 学习初稿　<a href="../LICENSE">许可</a>　<a href="全系列正文.html">十系列正文</a></footer>
+</main>
+<script type="application/json" id="data">[{"ch":1,"anchor":"怎样判断存档里的量够不够","check":"同一位置 5 米，速度分别为 2 和 −1 米每秒，无加速输入时一秒后分别到 7 米和 4 米。加入电机迟滞后，两车都从 (5,2) 开始，旧实际加速度分别为 2 和 0。收到零命令后，旧值减半，得到本拍加速度 1 和 0。一秒内按恒加速度推进，第一车到 (5＋2＋1/2, 2＋1)＝(7.5,3)，第二车到 (7,2)。只存位置和速度无法区分这两种后续。","question":"小车一秒一拍。每拍先把旧实际加速度与这拍的命令加速度取平均，再用得到的加速度匀加速行驶一秒。两份存档的位置、速度都为 5 米和 2 米每秒，旧实际加速度分别为 2 和 0 米每二次方秒。现在都收到 −2 米每二次方秒的命令。一拍后，两份存档对应的（位置，速度）各是多少？位置用米，速度用米每秒。","options":["依次为 (6,0) 和 (6,0)","依次为 (7,2) 和 (6.5,1)","依次为 (7,2) 和 (7,1)"],"answer":1,"why":"第一辆车的实际加速度是 (2−2)/2＝0，第二辆的是 (0−2)/2＝−1。速度各加一秒内的增量，得到 2 和 1。拍内速度线性变化，平均速度分别为 (2＋2)/2＝2 和 (2＋1)/2＝1.5，所以末态为 (7,2) 和 (6.5,1)。两车都到 (6,0) 是把命令直接当成实际加速度。第二车到 (7,1) 是只用旧速度算位移。","trap":"回看同一份位置速度存档，先查本拍实际加速度还依赖哪一个旧值。","title":"状态变量与坐标实现","page":4,"example":7,"exercise":21},{"ch":2,"anchor":"重复两半拍怎样检验公式","check":"从位置 5 米、速度 2 米每秒起，两段各半秒。加速度始终为 2 时，两段位移为 0.5×(2＋3)/2＝1.25 米和 0.5×(3＋4)/2＝1.75 米，末态为 (8,4)，与整步相同。改成前半秒加速度 0、后半秒加速度 4，末位置变为 5＋1＋1.5＝7.5 米；把两段对调，末位置为 5＋1.5＋2＝8.5 米。三种情况下的末速都是 4 米每秒。","question":"小车起始位置 5 米、速度 2 米每秒。前半秒的加速度恒为 −2 米每二次方秒，后半秒恒为 6 米每二次方秒。按每半秒内的实际匀加速运动计算，一秒结束时的位置和速度分别是多少？","options":["6.5 米，4 米每秒","7 米，4 米每秒","8 米，4 米每秒"],"answer":1,"why":"半秒末速度为 2＋0.5×(−2)＝1 米每秒，一秒末为 1＋0.5×6＝4 米每秒。两段位移是 0.5×(2＋1)/2＝0.75 米和 0.5×(1＋4)/2＝1.25 米，末位置为 5＋0.75＋1.25＝7 米。8 米是把整秒的平均加速度当成恒加速度所得。6.5 米则是两段都用各自的起始速度算位移所得。","trap":"回看互换两段输入的算例，分别用速度图的面积和末速度核对计算。","title":"状态转移与数值积分","page":26,"example":29,"exercise":44},{"ch":3,"anchor":"用一个加权量验证收敛","check":"在统一尺度下，误差 (a,b) 每拍更新为 (0.5a＋2b,0.5b)。从 (0,1) 更新到 (2,0.5)，欧氏长度为 √4.25，大于初始长度 1。取 V＝|a|＋8|b|，同一步从 8 降到 6。对任意初态，下一拍 V≤0.5|a|＋6|b|≤0.75V，因此加权量有统一的下降保证。","question":"小车的两项误差已经归一化。每拍把 (a,b) 更新为 (0.5a＋2b,0.5b)。用于证明收敛的加权量为 V＝|a|＋8|b|，设备要求欧氏长度不超过 2.5。若初始误差为 (2,1)，第一拍更新后，V 是多少，欧氏长度是否越界？","options":["V＝7，未越界","V＝7，已越界","V＝3.5，已越界"],"answer":1,"why":"第一拍误差是 (3,0.5)，所以 V＝3＋8×0.5＝7。欧氏长度平方为 3²＋0.5²＝9.25，大于 2.5²＝6.25，所以已越界。V 从 10 降到 7 无法保证未越界。3.5 是把两个坐标的绝对值直接相加，漏掉了第二项的权重 8。","trap":"回看 V 的下降证明，先分清安全门槛用的是欧氏长度还是证明收敛的加权量。","title":"特征方向与暂态放大","page":50,"example":54,"exercise":69},{"ch":4,"anchor":"把两次输出写在正确的时间上","check":"拍长一秒且加速度为 2，初读 5 米、次读 8 米。位置差为 8−5＝3 米，扣除拍内加速贡献 2/2＝1 米，得到初速度 2 米每秒。若两次读数共用同一固定偏置，做差仍得 2 米每秒，初位置只能写成 5 减偏置。若两次读数另有正一厘米和负一厘米的误差，差值会偏低 0.02 米。一秒间隔对应速度误差 −0.02 米每秒，0.1 秒间隔则放大为 −0.2 米每秒。","question":"每拍 0.5 秒。第 0 拍和第 2 拍的位置读数分别为 5 米和 8 米，第 1 拍漏测。第 0 拍到第 1 拍的加速度恒为 2 米每二次方秒，第 1 拍到第 2 拍的加速度为 0。两条读数是实际位置加上同一个未知固定偏置，无其他误差。初速度是多少，初位置能否唯一确定？","options":["2.25 米每秒，初位置不能唯一确定","2.25 米每秒，初位置为 5 米","3 米每秒，初位置不能唯一确定"],"answer":0,"why":"读数做差得 3 米，固定偏置抵消。前半秒的加速额外贡献 0.5×2×0.5²＝0.25 米，并把后半秒速度提高 1 米每秒，后半秒因此多走 0.5 米。扣掉总共 0.75 米再除以一秒，初速度为 2.25 米每秒。3 米每秒漏掉加速位移。5 米只是初读数，例如初位置 4 米、偏置 1 米与初位置 5 米、偏置 0 都给出同样的读数。","trap":"回看同一零点偏置的两条方程，在做差前确认实际间隔和每段已知输入。","title":"可观测性与极点配置","page":74,"example":78,"exercise":94},{"ch":5,"anchor":"预测误差为什么会在漏测时增长","check":"标量随机游走的当前位置估计方差为 0.8 平方米，每拍有独立、零均值、方差为 1 平方米的过程扰动。下一拍预测方差为 0.8＋1＝1.8。若这一拍漏测，继续预测得 1.8＋1＝2.8。恢复观测时，独立测量误差方差为 1，增益为 2.8/(2.8＋1)≈0.737。若首拍就有同样精度的测量，首拍增益为 1.8/(1.8＋1)≈0.643。","question":"只跟踪一维位置，每拍用上拍的位置估计作预测。第 0 拍后的估计误差方差为 0.8 平方米。每拍过程扰动均为零均值、方差 1 平方米，相互独立且独立于初始误差。第 1、2 拍都漏测，第 3 拍位置预测为 10 米，恢复的读数为 15 米。测量误差零均值，独立于预测误差，方差为 1.2 平方米。校正后的位置与误差方差是多少？","options":["13.8 米，0.912 平方米","13.8 米，3.8 平方米","13.5 米，0.84 平方米"],"answer":0,"why":"从第 0 拍到第 3 拍共推进三次，每次加上 1 平方米的过程方差，因而恢复测量前的方差是 0.8＋3×1＝3.8。增益为 3.8/(3.8＋1.2)＝0.76，位置校正为 10＋0.76×(15−10)＝13.8 米，后验方差为 (1−0.76)×3.8＝0.912 平方米。13.5 米和 0.84 平方米漏加了第 2 拍到第 3 拍的过程方差。3.8 平方米仍是校正前的方差。","trap":"回看漏测时的方差递推，在时间线上给每次预测画一条箭头，再给真正到达的测量标记一次更新。","title":"卡尔曼滤波与失配诊断","page":100,"example":107,"exercise":124},{"ch":6,"anchor":"先分清一列角度与一列时间","check":"旋钮在 0、20、40 毫秒读到 0、11、22 度，两段平均角速度都是 11/0.020＝550 度/秒。若第三次实际在 42 毫秒采样，后一段为 11/0.022＝500 度/秒。整数舍入使两端各至多误差 0.5 度，20 毫秒内的速度误差最多为 (0.5＋0.5)/0.020＝50 度/秒。","question":"旋钮在 0、20、45 毫秒读到 0、10、25 度。时标准确，每次角度读数由真值四舍五入到整数度。后两次读数给出的平均角速度是多少？量化造成的绝对偏差有怎样的上界？","options":["750 度/秒，绝对偏差不超过 50 度/秒","600 度/秒，绝对偏差不超过 40 度/秒","600 度/秒，绝对偏差不超过 20 度/秒"],"answer":1,"why":"后段相隔 45−20＝25 毫秒，速度估计是 (25−10)/0.025＝600 度/秒。两端若向相反方向舍入，误差相减会放大，所以上界为 1/0.025＝40 度/秒。750 用了前段时长，20 只算了一个端点的误差。","trap":"先减实际时标，再把两次读数的舍入误差都纳入角度差。","title":"旋钮采样与时序失真","page":134,"example":139,"exercise":156},{"ch":7,"anchor":"把三点平均展开成逐项存款","check":"三点滑动平均用本拍和前两拍各三分之一。开播前补零，输入 (6,3,0,0) 时，两次非零输入分别贡献 (2,2,2,0) 与 (0,1,1,1)，相加为 (2,3,3,1)。","question":"滤波器取本拍和前两拍的平均。第 −2、−1 拍输入已知为 3、6，第 0、1、2 拍再依次输入 9、0、0。第 0 到 2 拍输出依次是多少？","options":["(3,3,3)","(6,5,3)","(6,3,3)"],"answer":1,"why":"第 0 拍取 (3＋6＋9)/3＝6，第 1 拍取 (6＋9＋0)/3＝5，第 2 拍取 (9＋0＋0)/3＝3。全填 3 等于把已知历史清空，(6,3,3) 则在第 1 拍提前丢掉了第 −1 拍的 6。","trap":"每算一拍都写出窗口的三个拍号和输入，再把窗口右移一格。","title":"脉冲响应与卷积滤波","page":163,"example":167,"exercise":183},{"ch":8,"anchor":"在四点序列上手算一次频谱投影","check":"每秒 4 次采样，原记录 (1,0,−1,0) 与 1 赫兹余弦权重 (1,0,−1,0) 的内积为 2，与正弦权重 (0,1,0,−1) 的内积为 0。两个权重的平方和都是 2，故余弦和正弦的投影系数分别为 1、0。","question":"每秒采 4 点，从零时刻采到 (0,1,0,−1)。用 1 赫兹余弦权重 (1,0,−1,0) 和正弦权重 (0,1,0,−1) 各做内积，再各除以相应权重的平方和。两个系数依次是多少？","options":["(1,0)","(0,1)","(0,2)"],"answer":1,"why":"余弦内积为 0，正弦内积为 1×1＋(−1)×(−1)＝2。各权重平方和为 2，所以系数为 (0/2,2/2)＝(0,1)。(0,2) 还没归一，(1,0) 把两个基底互换了。","trap":"先写两个带符号的内积，再分别除以各自权重的平方和。","title":"复平面投影与频谱泄漏","page":190,"example":194,"exercise":209},{"ch":9,"anchor":"把幅值比与延迟从正弦记录分别量出","check":"输入 0、1、0、−1 周期重复，三点平均在稳态算出 −1/3、0、1/3、0。幅值比为 1/3，正峰晚一拍。每拍 20 毫秒时，一拍占 80 毫秒周期的四分之一，相位为 −90°。","question":"滤波器对本拍和前两拍等权平均。稳态输入是每 8 拍一周期、幅值为 1 的正弦。输出与输入的幅值比、输出相对输入的相位差分别是多少？幅值比保留三位小数。","options":["0.333，−45°","0.805，−90°","0.805，−45°"],"answer":2,"why":"以窗口中间一拍为基准，两侧角度各差 45°。展开两侧正弦，相反的余弦项抵消，留下幅值比 (1＋2cos45°)/3≈0.805。中间一拍比输出时刻早一拍，相位为 −360°/8＝−45°。0.333 和 −90° 都是四拍周期的数字。","trap":"先从窗口中心算幅值比，再用新周期把一拍换成相位。","title":"频率响应与低通延迟","page":215,"example":218,"exercise":232},{"ch":10,"anchor":"什么时候一个非零样点足以估一个参数","check":"递推 y(k)＝a y(k−1)＋(1−a)x(k)，初始输出为零，首拍输入 4、输出 1，于是 4(1−a)＝1，解得 a＝0.75。下一拍仍输入 4，预测 0.75×1＋0.25×4＝1.75。若旧输出实际为 0.5，同一首拍要解 0.5a＋4(1−a)＝1，得 a＝6/7。","question":"已知滤波器 y(k)＝a y(k−1)＋(1−a)x(k)，没有未知偏置。上一拍输出为 2，本拍输入为 6、输出为 3。识别出的 a 是多少？下一拍若输入为零，预测输出是多少？","options":["a＝0.50，输出 1.50","a＝0.75，输出 3.75","a＝0.75，输出 2.25"],"answer":2,"why":"本拍有 3＝2a＋6(1−a)＝6−4a，故 a＝3/4。下一拍预测 0.75×3＋0.25×0＝2.25。0.50 偷换了上一拍输出为零，3.75 则把下一拍输入仍当成 6。","trap":"每一拍都抄下进入那拍的旧输出和本拍输入，再写辨识方程。","title":"模型辨识与残差检验","page":237,"example":242,"exercise":257},{"ch":11,"anchor":"先沿系统的一整拍标出信号","check":"初始真温升为 0，目标为 10，比例系数为 0.5。若仪表无偏而首拍开门使温升额外减 1 度，命令为 5，下一拍的真温升和示值均为 4。若不开门而仪表始终多报 2 度，命令为 0.5×(10−2)＝4，下一拍真温升仍为 4，示值却为 6。","question":"初始真温升为 0 度，目标为 10 度，仪表始终多报 2 度。首拍按 u＝0.5×(目标−示值) 加热，真温升按 y下一拍＝0.8y＋u＋d 更新。首拍另有开门扰动 d＝−1 度。首拍命令、下一拍真温升和下一拍示值各是多少？","options":["5 度、4 度、6 度","4 度、3 度、3 度","4 度、3 度、5 度"],"answer":2,"why":"首拍仪表显示 0＋2＝2 度，命令为 0.5×(10−2)＝4 度。真温升为 0.8×0＋4−1＝3 度，示值仍加上偏差，得到 3＋2＝5 度。第一项遗漏了下一拍的偏差，第二项遗漏了首拍的偏差。","trap":"把真实温度、仪表示值和环境扰动分列，再沿一拍的顺序计算。","title":"闭环结构与误差传递","page":264,"example":267,"exercise":281},{"ch":12,"anchor":"调快比例后先验算符号","check":"对象每拍保留 0.8 倍温升，比例系数 K＝1.2，目标 10 度，允许正负命令且不限幅。闭环为 y下一拍＝12−0.4y，稳态为 12/1.4≈8.571 度。从零起前两拍是 12、7.2 度，首峰以稳态变化量为分母计算超调为 40%。","question":"温升从零起，对象每拍保留 0.8 倍温升，再加上命令 u＝0.9(10−y)。命令可正可负且不限幅。用最终稳态温升减初始温升作分母，求第一次超调的百分比。","options":["10%","约 8.18%","0%"],"answer":0,"why":"闭环更新为 y下一拍＝9−0.1y，稳态为 9/1.1＝90/11 度，首拍到 9 度。首次超调为 (9−90/11)/(90/11)＝10%。0% 把目标十当作峰值门槛，约 8.18% 把分母换成了目标十。","trap":"先算稳态和初始值的差，再用同一稳态判定有没有超调。","title":"阶跃响应与二阶指标","page":286,"example":290,"exercise":304},{"ch":13,"anchor":"用相同模型分别算自由衰减和受迫响应","check":"连续模型 y′＝−2y＋u。从 y(0)＝3 起，若 u＝0，半秒后为 3e⁻¹≈1.104。若恒定输入 u＝4，平衡为 2，偏离平衡量满足 e′＝−2e，所以半秒后温升为 2＋(3−2)e⁻¹≈2.368。","question":"连续模型 y′＝−2y＋u，时间用秒。初始温升为 6 度，此后始终取 u＝4。经过 ln(2)/2 秒后，温升是多少？","options":["2 度","3 度","4 度"],"answer":2,"why":"先解 −2y＋4＝0，得平衡温升为 2 度。经过 ln(2)/2 秒，剩余偏差乘以 e^(−ln2)＝1/2，所以温升为 2＋(6−2)/2＝4 度。3 度把整段温升当作自由衰减，2 度把有限时刻当成到达稳态。","trap":"常值输入仍在时，先求新的平衡点，再让初始偏差衰减。","title":"极零点分布与稳定裕度","page":309,"example":312,"exercise":328},{"ch":14,"anchor":"记录清楚延迟作用在哪一段","check":"对象用本拍温升计算漏热，控制器用上一拍读数。递推 y(k＋1)＝0.8y(k)＋5−0.5y(k−1)。启动历史 y(−1)＝y(0)＝0 时，依次得到 y(1)＝5、y(2)＝0.8×5＋5＝9、y(3)＝0.8×9＋5−0.5×5＝9.7。","question":"控制器使用上一拍温升，对象用本拍温升计算漏热。递推为 y(k＋1)＝0.8y(k)＋5−0.5y(k−1)。缓冲里 y(−1)＝2，本拍 y(0)＝0。前两次更新得到的 y(1)、y(2) 是多少？","options":["(5,9)","(4,6.2)","(4,8.2)"],"answer":2,"why":"先算 y(1)＝0.8×0＋5−0.5×2＝4。再算 y(2)＝0.8×4＋5−0.5×0＝8.2。第一项丢失了缓冲中的 2，第二项在第二次更新时提前把本拍温升 4 用在反馈项。","trap":"每列写出当前温升和缓冲的上一拍温升，别把漏热项和反馈项用成同一时刻。","title":"定时循环与离散化失稳","page":333,"example":336,"exercise":351},{"ch":15,"anchor":"用两种抗饱和规则做一拍验算","check":"误差为 3，旧积分为 1，比例系数 0.5，积分系数 0.2。候选积分为 1.6，候选命令 1.5＋1.6＝3.1，裁到 2。条件积分冻结旧值 1，按执行差反算则保存 1.6＋0.5×(2−3.1)＝1.05。","question":"本拍误差为 −2，旧积分为 0.3，比例项为 0.5 倍误差，候选积分为旧积分加 0.2 倍误差。比例项与候选积分的和裁到 0 至 2 后执行。条件积分在候选命令越界、且误差仍把它往外推时冻结旧值。反算法把实际减候选命令的差乘 0.5，加回候选积分。实际命令和两种规则保存的积分值依次是多少？","options":["(0,0.3,−0.65)","(0,−0.1,0.45)","(0,0.3,0.45)"],"answer":2,"why":"候选积分为 0.3＋0.2×(−2)＝−0.1，候选命令为 −1−0.1＝−1.1，实际裁到 0。误差还会把命令往下推，条件积分保留 0.3。反算得到 −0.1＋0.5×[0−(−1.1)]＝0.45。−0.65 来自反算差的顺序写反，−0.1 则漏掉了冻结。","trap":"遇到下限时，用实际值减候选值，逐项检查修正符号以及冻结条件。","title":"比例积分微分与抗饱和","page":356,"example":361,"exercise":377},{"ch":16,"anchor":"先换一个目标看最优计划为何变化","check":"滑台从 0 出发，两拍后必须到 3 格，每拍位移绝对值至多 2 格。设首拍位移为 u，后拍是 3−u，动作代价 u²＋(3−u)²＝2(u−1.5)²＋4.5。若首拍最多到 1 格，末拍限幅又要求 u≥1，只能走 1、2 格，代价 5。若改为首拍每超 1 格加 1 单位代价，总代价多 u−1，最优改为走 1.25、1.75 格，代价 4.875。","question":"滑台从 0 出发，两拍后必须到 3 格。两拍的位移命令都可取小数，绝对值至多 2 格。基本代价为两次位移的平方和，若首拍结束时超过 1 格，每超出一格另罚 0.4 单位。哪份计划的代价最低？","options":["先走 1.5 格，再走 1.5 格","先走 1.4 格，再走 1.6 格","先走 1 格，再走 2 格"],"answer":1,"why":"设首拍位移为 u。要让末拍补齐 3 格且每拍至多走 2 格，须有 1≤u≤2。把 0.4(u−1) 加到平方和里，配方得 2(u−1.4)²＋4.68，最优首拍为 1.4 格。先走 1 格把软罚当成了限位，代价为 5。每拍 1.5 格只优化了位移平方和，加罚后代价为 4.70。","trap":"先从必须到达的终点和限幅找可行区间，再把软罚计入目标。","title":"代价设计与约束边界","page":385,"example":391,"exercise":404},{"ch":17,"anchor":"当首拍还有负载选择时如何更新","check":"原例滑台在 1 格，余一拍要接近 3 格，动作绝对值至多 2 格。扰动以各半概率取 0 或 −0.5 格，动作须在获知扰动前选定。动作平方加四倍期望终点偏差平方，得 u²＋2(u−2)²＋2(u−2.5)²。导数为 10u−18，最优 u＝1.8。若先看到扰动，两支分别取 1.6 和 2。","question":"滑台已在 1 格，只剩一拍。动作 u 可连续取值且绝对值至多 2 格。选定动作后，以 1/4 的概率向后扰动 1.5 格，其余时候无扰动。代价是动作平方加四倍终点到 3 格的偏差平方。要使期望代价最低，应走多少？","options":["1.9 格","2 格","1.7 格"],"answer":0,"why":"两种情形必须共用一个 u，期望代价为 u²＋3(u−2)²＋(u−3.5)²。其导数是 10u−19，最小值在 u＝1.9，处于限幅内。若先知道扰动，两种动作会是 1.6 和 2，按概率平均才得到 1.7 格。直接走满 2 格只照顾较坏情形，会增加期望代价。","trap":"在树形图上先标动作发生的时刻，再决定两条扰动分支能否各选一个动作。","title":"两步决策与贝尔曼递推","page":410,"example":416,"exercise":428},{"ch":18,"anchor":"中间偏差也收费时系数会怎样","check":"误差 e 每拍更新为 e＋u。原例每拍罚当前误差平方和动作平方，终点也罚误差平方。若余下代价系数为 P，本拍对 u 配方后得到新系数 1＋P÷(1＋P)。从终点系数 1 倒推，余一拍为 1.5，余两拍为 1.6。当前误差 −3 且还剩两拍时，首拍动作为 −1.5×(−3)÷2.5＝1.8。","question":"滑台还剩两拍，误差初值为 −4，每拍按 e＋u 更新误差，动作没有限幅。每拍先按动作前的误差 e 收 e²，再按动作 u 收 2u²。两拍结束后还要收 3 倍末误差平方。怎样选首拍动作才能使总代价最小？","options":["44/21 格","3/2 格","12/5 格"],"answer":0,"why":"只剩一拍时，最小化 e²＋2u²＋3(e＋u)²，把余下代价化成 (11/5)e²。倒推到首拍，当前 e² 已确定，最优动作是 −(11/5)e÷(2＋11/5)，代入 −4 得 44/21。12/5 直接用了末拍的反馈系数。3/2 漏收了下一拍开始时的误差平方。","trap":"倒推时先把当前状态的固定费用写下来，它会进入上一拍看到的价值系数。","title":"线性二次调节与分离原理","page":434,"example":440,"exercise":453},{"ch":19,"anchor":"能否给不确定性留足余量","check":"滑台从 0 出发，两拍后到 3 格，每拍位移绝对值至多 2 格。首拍实际位置是名义位置加 [−0.5,0.5] 格的扰动，且实际必须落在 [1,1.2]。由下沿要求名义位置至少是 1＋0.5＝1.5，由上沿要求至多是 1.2−0.5＝0.7。两条约束没有交集，末拍重算也救不了首拍。","question":"滑台从 0 出发，两拍后必须到 3 格，每拍位移命令绝对值至多 2 格。第一拍实际位置等于名义位置加上 [−0.15,0.15] 格内的任意误差，并且必须落在 [1,1.4] 格的平台上。第二拍先读到准确位置，再下达没有扰动的位移命令。哪些首拍名义位置能保证完成任务？","options":["[1,1.4] 格","[1.15,1.25] 格","[1.15,1.4] 格"],"answer":1,"why":"名义位置 x 的实际最小值为 x−0.15，最大值为 x＋0.15。要求最小值至少 1、最大值至多 1.4，得 1.15≤x≤1.25。平台上每个实际位置都可用 1.6 至 2 格的末拍位移补到 3 格。[1,1.4] 没给扰动留余量，[1.15,1.4] 只保证不会跌出平台下沿。","trap":"用允许的两端扰动分别检查平台下沿和上沿，再检查余下动作够不够。","title":"受限条件下的滚动预测控制","page":459,"example":466,"exercise":479},{"ch":20,"anchor":"预测准确和选择正确有时分离","check":"原例要补 1 格，可选命令 1 或 2，位移为命令乘增益 g，代价为终点误差平方。真实 g＝0.6 时，两动作代价是 (1−0.6)²＝0.16 与 (1−1.2)²＝0.04，应选 2。误估为 0.8 时，两动作预测代价是 0.04 与 0.36，会选 1，于是真实代价多 0.12。","question":"滑台要补 1 格，只能发位移命令 1 或 2。设实际位移是命令 u 乘增益 g，总代价是未补齐的误差平方加 0.05u²。控制器用估计增益 0.75 选动作，真实增益为 0.55。与按真实增益选出的最优动作相比，这次实际多付多少代价？","options":["0.0425","0","0.3375"],"answer":0,"why":"用 0.75 预测，命令 1 与 2 的代价分别是 0.1125 与 0.45，控制器选 1。改用真实增益 0.55 核算，代价分别为 0.2525 与 0.21，真实最优动作是 2，故多付 0.2525−0.21＝0.0425。误选了动作，代价差不会是零。0.3375 是预测模型里两动作的差。","trap":"选择动作时用当时可知的估计模型，事后比较真实代价时把两个动作都放回真实模型。","title":"从已知模型走向强化学习","page":484,"example":490,"exercise":505},{"ch":21,"anchor":"用传播距离检查轮数预算","check":"四个词元从 (0,0,0,8) 开始。每轮同时把各值换成旧值与右邻旧值的平均，最右值保持不变。逐轮得到 (0,0,4,8)、(0,2,6,8)、(1,4,7,8)。最右非零值每轮最多向左影响一个位置，第三轮才影响首值。","question":"一批观测有 6 个词元，只有最右词元初值非零。每轮各位置同步取自身与右邻旧值的平均，最右值不变。内部每轮耗时 3 毫秒，每批读入和写出共耗时 4 毫秒，观测间隔 18 毫秒。必须在下一次观测前交付受最右词元影响的首词元。最早何时能交付，能否赶上？","options":["15 毫秒，赶得上","19 毫秒，赶不上","16 毫秒，赶得上"],"answer":1,"why":"最右到最左相隔 5 条邻边，同步更新每轮只能跨 1 条，至少需 5 轮。连同读写共耗时 5×3＋4＝19 毫秒，超过 18 毫秒。15 毫秒不含读写，16 毫秒只够完成 4 轮和读写，此时最左值仍为零。","trap":"先数影响要走的邻边，再把读写列在轮次成本之外一并入账。","title":"区分时间、词元与循环深度","page":511,"example":515,"exercise":530},{"ch":22,"anchor":"暂态放大先看两个方向如何相接","check":"从误差 (0,1) 出发，每轮映射为 (0.5a＋2b,0.5b)。前四轮 a 依次为 2、2、1.5、1，b 依次为 0.5、0.25、0.125、0.0625。第一轮误差长度平方为 2²＋0.5²＝4.25，已超过长度上限 1.5 的平方 2.25。两个特征值都是 0.5，长期仍衰减。","question":"把二维误差的更新改为 (a,b)→(0.5a＋3b,0.5b)，从 (1,−1) 开始。比较初值（第 0 轮）和前三轮更新得到的欧氏长度，也就是 √(a²＋b²)。哪一轮最长？","options":["第 2 轮","第 1 轮","第 0 轮"],"answer":0,"why":"依次代入得 (−2.5,−0.5)、(−2.75,−0.25)、(−2.125,−0.125)。从第 0 到第 3 轮的长度平方分别为 2、6.5、7.625、4.53125。第 2 轮最大。第 0 轮以后 b 虽然持续缩小，耦合仍把误差送进 a。第 1 轮已经放大，但还没到峰值。","trap":"遇到两方向耦合，至少逐轮核对两个分量，不能用特征值或单个分量替代峰值验算。","title":"迭代映射、不动点与暂态放大","page":536,"example":540,"exercise":558},{"ch":23,"anchor":"先说明连续时间是如实测量还是建模变量","check":"从 h＝0 出发，连续方程 h′＝1−0.5h 的解为 2−2e^(−τ/2)，在 τ＝3 时约为 1.554。显式欧拉步长为 1 时，每步更新为 0.5h＋1，三步得到 1.75。步长改为 0.5，每步为 0.75h＋0.5，六步到同一时刻，结果 2−2×0.75⁶≈1.644。","question":"仍求 h′＝1−0.5h，初值 h＝0。选显式欧拉法，每步把旧值加上 4 倍的旧值处导数，也就是步长取 4。走完 3 步后 h 是多少？沿用这个步长反复计算，会向平衡值 2 收敛吗？","options":["等于 4，会收敛","等于 4，不收敛","约等于 1.995，会收敛"],"answer":1,"why":"欧拉更新为 h＋4(1−0.5h)＝4−h，三步依次为 4、0、4。每步把误差 h−2 变号，绝对值保持 2，所以持续振荡。正确描述离散输出还要看步长。约 1.995 是连续解在时刻 12 的值。","trap":"先求离散误差每轮乘几，再判断它是否趋零。","title":"连续演化与隐式平衡求解","page":564,"example":568,"exercise":586},{"ch":24,"anchor":"对读出函数做一次真正的复合","check":"原例的状态更新是 (a,b)→(a,b＋a²)。把 a、b、a² 作为三个读出，就能用固定规则更新为 (a,b＋a²,a²)。从 (2,1) 开始，读出为 (2,1,4)，第一轮到 (2,5,4)，第二轮到 (2,9,4)。补入平方读出后，下一轮的三个读出仍可由这三个旧读出线性组合得到。","question":"把内部状态更新改为 (a,b)→(2a,b＋a²)，右端一律取更新前的值。初态为 (1,0)，记录三个读出 (a,b,a²)。更新两轮后，三个读出依次是多少？","options":["(4,20,16)","(4,5,16)","(4,2,16)"],"answer":1,"why":"每轮把 a 乘 2，a² 就乘 4。同时 b 加上旧 a²。因此从 (1,0,1) 到 (2,1,4)，再到 (4,5,16)。(4,2,16) 把旧例中固定的平方项继续当作常数，(4,20,16) 则在每轮先翻倍 a，再误用新 a 的平方更新 b。","trap":"把每个读出与整个状态映射复合一次，标清读到的是旧状态还是新状态。","title":"库普曼算子与观测干预","page":592,"example":596,"exercise":612},{"ch":25,"anchor":"用净收益写出一轮选择","check":"原例中类似当前状态的样本里，追加一轮有 0.10 的概率把错答改对，有 0.03 的概率把对答改错。每题正确值 20，期望正确性收益是 20×(0.10−0.03)＝1.4。扣掉这一轮的成本 1，还剩净收益 0.4，按一轮规则应继续。","question":"在 80 个与当前题相似的校准样本中，多算一轮曾把 9 道错题改对，也把 4 道对题改错。取这些频率作为本题的概率估计。答对值 20 单位，答错值 0。下一轮成本 1.5 单位，只能在现在停止或再算一轮中二选一。应当怎样选？","options":["继续，净收益为 0.75 单位","停止，继续的净收益为 −0.25 单位","继续，净收益为 1.25 单位"],"answer":1,"why":"改对和改错都以 80 道相似题为分母。正确性带来的期望收益为 20×(9−4)÷80＝1.25，扣成本后是 1.25−1.5＝−0.25，故停止。0.75 漏掉了改错的损失，1.25 漏扣了计算成本。","trap":"同时计入被救回和被改坏的题，再按同一单位扣计算成本。","title":"自适应停止与算力预算分配","page":619,"example":623,"exercise":640},{"ch":26,"anchor":"把计算量与墙上时钟分开","check":"原例两题固定各算 4 轮。早停改成分别算 2、4 轮。若串行每轮 2 毫秒，固定为 8×2＝16 毫秒，早停为 6×2＝12 毫秒。若两题同批启动，每轮批耗时 3 毫秒直到最后一题结束，两方案都历经 4 轮，整批都是 12 毫秒。","question":"有 3 道题，固定策略每题算 5 轮，早停策略依次算 2、2、4 轮。忽略读写开销。串行设备依次算题，每个题轮 2 毫秒。并行设备同时开始这 3 题，只要还有题在算，每一轮固定耗时 3 毫秒。相较固定策略，早停分别节省多少串行总时间和并行整批时间？","options":["串行节省 14 毫秒，整批节省 3 毫秒","串行节省 14 毫秒，整批节省 0 毫秒","串行节省 7 毫秒，整批节省 3 毫秒"],"answer":0,"why":"串行由 5＋5＋5＝15 个题轮降为 2＋2＋4＝8，节省 (15−8)×2＝14 毫秒。整批结束由最晚停下的题决定，从第 5 轮提前到第 4 轮，节省 (5−4)×3＝3 毫秒。写成 0 忽略了最长轮数已减少，写成 7 把省掉的题轮直接当成了毫秒。","trap":"串行求和，整批取最长，再分别按题设给定的每轮耗时换算。","title":"指标拆解与停止规则评测","page":647,"example":654,"exercise":669}]</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const rows=JSON.parse(el('data').textContent);
+const names=['状态空间与估计','采样与信号','反馈与稳定性','最优控制','迭代与停止决策'];
+const pdf='03/现代控制论-校读稿.pdf',key='btb.control.v1',keys='ABC';
+const pad=n=>String(n).padStart(2,'0');
+const narrow=()=>window.matchMedia('(max-width:880px)').matches;
+const notes={
+ 1:'把记录里的时间步长减半，两份只记录位置的存档仍能区分速度吗？',
+ 2:'把小车的步长从 0.6 秒调到 1.2 秒。观察模态变号和位置变号，试着说明为什么它们不总是同时发生。',
+ 4:'同一个位置读数抄两次，和隔一拍再量一次，得到的信息一样吗？先写出两行测量方程。',
+ 5:'把同一条测量再发一次，留意读数是否共享一个误差源。把重复消息当成独立证据，会让估计显得过于精确。',
+ 14:'先画出采样、计算、写入控制量的时间点。一步递推用的是哪一拍的输入？',
+ 23:'比较固定迭代次数和残差阈值这两种停止方式。检查相邻两次状态的差以及代回原方程的残差。'
+};
+const labs={1:'两拍能走到哪里',2:'步长与稳定性',3:'中途会放大多少',4:'快门间隔与速度',5:'房温与新息',6:'照片晚到的120毫秒',11:'读表与反馈',14:'半秒里的两种误差'};
+let current=0,answers=Array(rows.length).fill(null),redo=false;
+const valid=i=>Number.isInteger(i)&&i>=0&&i<rows.length;
+function fromHash(){
+ const m=/^#ch(\d{1,2})$/.exec(location.hash);
+ return m&&valid(Number(m[1])-1)?Number(m[1])-1:null;
+}
+function noStore(){el('memory').textContent='浏览器未能保存记录，本页关闭后可能丢失。'}
+try{
+ const saved=JSON.parse(localStorage.getItem(key)||'null');
+ if(saved&&valid(saved.current)&&Array.isArray(saved.answers)&&saved.answers.length===rows.length&&saved.answers.every(a=>a===null||[0,1,2].includes(a))){
+  current=saved.current;answers=saved.answers;
+ }
+}catch{noStore()}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify({current,answers}));}catch{noStore()}
+}
+function mark(i){return answers[i]===null?'':answers[i]===rows[i].answer?'ok':'miss'}
+const navs=[];
+names.forEach((name,g)=>{
+ const head=document.createElement('h3'),grid=document.createElement('div');
+ head.textContent=name;grid.className='navgrid';
+ for(let i=g*5;i<(g===4?26:(g+1)*5);i++){
+  const b=document.createElement('button');b.title=rows[i].title;
+  b.onclick=()=>go(i);navs.push(b);grid.append(b);
+ }
+ el('groups').append(head,grid);
+});
+function link(id,name,n){
+ const a=el(id);a.href=pdf+'#page='+n;a.textContent=name+' '+n+' 页 ↗';
+}
+function draw(){
+ const r=rows[current],a=redo?null:answers[current];
+ let right=0,miss=0;
+ navs.forEach((b,i)=>{
+  const state=mark(i),label=state==='ok'?'已答对':state?'需重练':'未答';
+  if(state==='ok')right++;else if(state)miss++;
+  b.className=state;b.setAttribute('aria-current',String(i===current));
+  b.textContent=pad(i+1)+(state==='ok'?'✓':state?'×':'');
+  b.setAttribute('aria-label','第 '+(i+1)+' 章 '+rows[i].title+' '+label);
+ });
+ el('score').textContent='已答对 '+right+' / '+rows.length;
+ el('left').textContent=(rows.length-right-miss)+' 题未答 · '+miss+' 题待重练';
+ el('progress').value=right;
+ el('wrong').disabled=!miss;el('wrong').textContent='重练错题 · '+miss;
+ el('navlabel').textContent='选章　'+pad(r.ch)+' / '+rows.length;
+ el('chapter').textContent=names[Math.min(4,Math.floor(current/5))]+'　·　第 '+pad(r.ch)+' 章';
+ el('title').textContent=r.title;el('question').textContent=r.question;
+ el('anchor').textContent='原例复算 · '+r.anchor;el('check').textContent=r.check;
+ el('note').hidden=!notes[r.ch];el('correction').textContent=notes[r.ch]||'';
+ link('open','章首',r.page);link('example','原例',r.example);link('practice','综合实验',r.exercise);
+ el('htmlRead').href='03/正文.html#ch'+r.ch;
+ el('labRead').hidden=!labs[r.ch];
+ if(labs[r.ch]){el('labRead').href='../交互式实验/'+labs[r.ch]+'.html';el('labRead').textContent='动手试 · '+labs[r.ch]}
+ el('choices').replaceChildren();
+ r.options.forEach((option,i)=>{
+  const b=document.createElement('button'),k=document.createElement('b'),v=document.createElement('span'),result=document.createElement('span');
+  b.className='choice';k.textContent=keys[i];v.textContent=option;
+  if(a!==null){
+   b.disabled=true;
+   if(i===r.answer){b.className+=' ok';result.textContent=i===a?'✓ 答对':'✓ 正解'}
+   else if(i===a){b.className+=' miss';result.textContent='× 所选'}
+  }
+  b.append(k,v,result);
+  b.onclick=()=>{if(a!==null)return;answers[current]=i;redo=false;save();draw();el('feedback').focus()};
+  el('choices').append(b);
+ });
+ el('feedback').hidden=a===null;
+ el('feedback').className='feedback '+mark(current);
+ el('verdict').textContent=a===null?'':a===r.answer?'答对了，看看推导。':'选了 '+keys[a]+'，正确答案是 '+keys[r.answer]+'。';
+ el('why').textContent=a===null?'':r.why;el('trap').textContent=a===null?'':r.trap;
+ el('prev').disabled=current===0;el('retry').disabled=a===null;
+ el('next').textContent=current+1<rows.length?'下一章 →':right===rows.length?'回到首章 ↺':'继续练习 →';
+}
+function go(i,retry=false,focus=true){
+ if(!valid(i))return;
+ current=i;redo=retry;el('worked').open=false;
+ if(narrow())el('nav').open=false;
+ if(location.hash!=='#ch'+pad(i+1)){
+  try{history.replaceState(null,'','#ch'+pad(i+1))}catch{}
+ }
+ draw();save();
+ if(focus){el('title').focus();el('title').scrollIntoView({block:'nearest'})}
+}
+function findNext(predicate){
+ for(let k=1;k<=rows.length;k++){
+  const i=(current+k)%rows.length;if(predicate(i))return i;
+ }
+ return 0;
+}
+el('prev').onclick=()=>go(current-1);
+el('next').onclick=()=>{
+ if(current+1<rows.length)go(current+1);
+ else{const i=findNext(n=>mark(n)!=='ok');go(i,mark(i)==='miss')}
+};
+el('wrong').onclick=()=>go(findNext(n=>mark(n)==='miss'),true);
+el('retry').onclick=()=>go(current,true);
+el('reset').onclick=()=>{
+ if(window.confirm('清空本浏览器中的 26 章答题记录？')){
+  answers.fill(null);go(0);
+ }
+};
+window.addEventListener('hashchange',()=>{const i=fromHash();if(i!==null)go(i)});
+go(fromHash()??current,false,false);
+</script>
+</body></html>

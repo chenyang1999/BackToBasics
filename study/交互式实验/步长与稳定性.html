@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>步长一大，小车怎么越摆越远？ · 回归基本功</title>
+<style>
+:root{--ink:#142f3c;--teal:#006b63;--mist:#e1f3ec;--orange:#ae4313;--line:#d3ddda;--muted:#465f69}
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:var(--ink);font:16px/1.72 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}a{color:var(--teal);text-underline-offset:4px}header{border-bottom:1px solid var(--line)}.wrap{width:min(1130px,93vw);margin:auto}.bar,nav,.row,.legend,.results{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}.bar,.row{justify-content:space-between}.bar{padding:16px 0;font-size:14px}.bar strong{letter-spacing:2px;color:var(--teal);font-size:17px}
+main{padding:32px 0 45px}h1,h2,p,figure{margin:0}h1{font-size:clamp(27px,3.5vw,41px);line-height:1.28}h2{font-size:19px}.lead,figcaption,small{color:var(--muted)}.lead{margin:12px 0 24px;max-width:850px}section,.card,details{border:1px solid var(--line);border-radius:14px;background:white;padding:22px}.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px}.panel{display:flex;flex-direction:column;gap:17px}button,select{font:inherit;color:inherit;padding:8px 10px;border:1px solid #a8bdbb;border-radius:8px;background:white;min-height:43px;cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--mist);color:#00554e;border-color:var(--teal)}:focus-visible{outline:3px solid #dd841c;outline-offset:3px}select{width:100%;margin-top:5px;font-size:15px}input{width:100%;margin:8px 0 3px;accent-color:var(--teal);height:23px}output{font-weight:750;color:var(--teal);font-variant-numeric:tabular-nums}.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}label{font-weight:650}small{font-size:13px}
+.legend{margin:10px 0 0;font-size:14px}.real{color:var(--teal)}.step{color:var(--orange)}svg{width:100%;height:auto;display:block}.results{border-top:1px solid var(--line);padding:14px 0 8px;gap:12px 30px}.results b{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}figcaption{font-size:14px;padding-bottom:12px}.verdict{border-left:4px solid var(--teal);padding:12px 15px;background:var(--mist);border-radius:4px 9px 9px 4px;margin-top:14px}.verdict.warn{border-left-color:var(--orange);background:#fdf0e5}.verdict p{font-size:15px;margin-top:3px}section,details{margin-top:18px}.matrix{overflow:auto;margin:12px 0}table{border-collapse:collapse;min-width:610px;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:7px;text-align:right}th{color:var(--muted);font-size:14px}td:first-child,th:first-child{text-align:left}tbody tr:nth-child(2n){background:#f7faf9}.math{font-family:Georgia,serif;color:var(--teal);font-size:19px}.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px 25px}.steps h2{margin:12px 0 6px}summary{cursor:pointer;font-weight:650}details p{margin-top:10px}footer{margin-top:20px;color:var(--muted);font-size:14px}
+@media(max-width:850px){.layout,.steps{grid-template-columns:1fr}.panel{display:grid;grid-template-columns:1fr 1fr;gap:13px}.panel>div:first-child{grid-column:1/-1}section,.card,details{padding:16px}main{padding-top:20px}.results b{font-size:17px}.results{gap:9px 14px}.panel select{font-size:14px}}@media(max-width:490px){.panel{grid-template-columns:1fr}.bar,nav{gap:6px 14px}.lead{font-size:15px;margin-bottom:12px}.results b{font-size:16px}.results{font-size:13px}.legend{font-size:13px}th,td{padding:5px}table{font-size:14px;min-width:540px}}
+</style></head>
+<body>
+<header><div class="wrap bar"><strong>回归基本功　/　控制论实验</strong><nav><a href="../基础正文/03/正文.html#ch2">第 2 章正文</a><a href="../基础正文/现代控制论逐章自测.html#ch02">做本章自测</a><a href="../基础正文/全系列正文.html">十系列目录</a></nav></div></header>
+<main class="wrap">
+<h1>步长一大，小车怎么越摆越远？</h1>
+<p class="lead">同一辆小车，从离平衡点 1 米处静止释放。弹簧把它拉回去，阻尼让它慢下来。先看第 2 拍，再把步长从 1.2 秒调到 0.6 秒。谁让小车越过了原点？</p>
+<div class="layout"><div class="card panel">
+<div><div class="row"><label for="h">每拍间隔 h</label><output id="hLabel" for="h"></output></div>
+<input id="h" type="range" min="5" max="130" step="5" value="120" aria-label="每拍间隔，单位百分之一秒">
+<div class="presets"><button id="short">0.6 秒</button><button id="edge">1.0 秒</button><button id="long">1.2 秒</button></div></div>
+<div><label for="solver">递推方法</label><select id="solver"><option value="fe">前向欧拉</option><option value="rk">显式中点法 RK2</option><option value="be">后向欧拉</option></select></div>
+<div><label for="start">初始条件</label><select id="start"><option value="0">静止释放</option><option value="-1">只留慢模态</option><option value="-2">只留快模态</option></select><small id="init"></small></div>
+<div><div class="row"><label for="n">观察到第几拍</label><output id="nLabel" for="n"></output></div>
+<input id="n" type="range" min="3" max="10" value="6" step="1"></div><button id="reset">恢复书中设定</button>
+</div>
+<figure class="card">
+<div class="row"><h2>小车位置随时间的变化</h2><small id="range"></small></div>
+<div class="legend"><span class="real">━ 连续方程的精确解</span><span class="step" id="method"></span></div>
+<svg id="plot" viewBox="0 0 720 310" role="img" aria-label="小车精确位置与数值位置，逐拍数据见下表"></svg>
+<figcaption>实线给出连续轨迹。圆点是每拍算出的数，点间虚线只用于对照。横轴为秒，纵轴为米，坐标范围随数据调整。</figcaption>
+<div class="results"><div>慢模态每拍乘<b id="slow"></b></div><div>快模态每拍乘<b id="fast"></b></div><div>末拍位置差（米）<b id="err"></b></div></div>
+<div class="verdict" id="box" aria-live="polite"><strong id="state"></strong><p id="explain"></p></div>
+</figure></div>
+<section><h2>逐拍对照</h2><p>位置以米计，速度以米每秒计。差值用数值位置减去同一时刻的精确位置。</p>
+<div class="matrix" tabindex="0"><table><thead><tr><th>拍数</th><th>时间（秒）</th><th>精确位置</th><th>数值位置</th><th>位置差</th><th>精确速度</th><th>数值速度</th></tr></thead><tbody id="body"></tbody></table></div></section>
+<details open><summary>手算一拍，看看分歧从哪里开始</summary>
+<div class="steps"><div><h2>1　先解方程</h2><p>小车质量 1 kg，阻尼系数 3 N·s/m，弹簧刚度 2 N/m。撤去外力，运动方程化为 p″ + 3p′ + 2p = 0。按秒、米取数值，两个衰减率是 −1 和 −2。</p>
+<p class="math">p(t) = a e<sup>−t</sup> + b e<sup>−2t</sup></p><p>初始位置为 1，初速为 v₀。由 a + b = 1，−a − 2b = v₀，解得 a = 2 + v₀，b = −1 − v₀。初速为 −1 时，快模态的系数 b 为零。</p></div>
+<div><h2>2　再换递推方法</h2><p>设 z 等于步长乘以某个衰减率。精确解每拍乘 e<sup>z</sup>。在不同方法里，这个乘数分别取下列值。</p>
+<p>前向欧拉　1 + z<br>显式中点法　1 + z + z²/2<br>后向欧拉　1/(1 − z)</p><p>把两个分量分别乘 k 次，再相加就得到第 k 拍位置。若前向欧拉取 h = 1.2 秒，静止释放后第 2 拍的位置是 2 × (−0.2)² − (−1.4)² = −1.88 米。</p></div></div></details>
+<details><summary>挑战题　同一个递推程序，能不能一次收敛、一次发散？</summary>
+<p>固定前向欧拉和 1.2 秒步长。先静止释放，再选「只留慢模态」。后者在精确算术下只剩每拍乘 −0.2 的那项，位置逐渐靠近零。静止释放时还含有乘 −1.4 的分量，幅度不断增长。仅靠一条恰好避开不稳定方向的轨迹，很容易错判整个算法。真实浮点运算中的微小误差也可能重新激发这个方向。</p></details>
+<footer>这是方程仿真。<a href="../基础正文/现代控制论逐章自测.html#ch02">回到第 2 章自测</a>　<a href="../LICENSE">许可</a></footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const method={fe:'前向欧拉',rk:'显式中点法 RK2',be:'后向欧拉'};
+function solve(h,v,n,mode){
+ const a=2+v,b=-1-v,M=z=>mode==='fe'?1+z:mode==='rk'?1+z+z*z/2:1/(1-z);
+ const slow=M(-h),fast=M(-2*h);
+ const state=(x,y)=>[a*x+b*y,-a*x-2*b*y];
+ const exact=t=>state(Math.exp(-t),Math.exp(-2*t));
+ const data=Array.from({length:n+1},(_,k)=>{
+  const [p,u]=exact(k*h),[q,w]=state(slow**k,fast**k);
+  return {k,t:k*h,p,u,q,w,d:q-p}
+ });
+ return {a,b,slow,fast,data,exact}
+}
+const num=(x,j=6)=>Math.abs(x)<0.5*10**-j?(0).toFixed(j):x.toFixed(j);
+function render(){
+ const h=+$('h').value/100,v=+$('start').value,n=+$('n').value,m=$('solver').value;
+ const {a,b,slow,fast,data,exact}=solve(h,v,n,m);
+ $('hLabel').textContent=num(h,2)+' 秒';$('nLabel').textContent=n+' 拍';
+ $('range').textContent='0 至 '+num(n*h,2)+' 秒';
+ $('init').textContent='初速 '+v+' 米/秒，a = '+a+'，b = '+b;
+ $('h').setAttribute('aria-valuetext',num(h,2)+' 秒');
+ $('method').textContent='● '+method[m];
+ $('slow').textContent=num(slow,4);$('fast').textContent=num(fast,4);$('err').textContent=num(data[n].d);
+ $('body').innerHTML=data.map(r=>'<tr>'+[r.k,num(r.t,2),...[r.p,r.q,r.d,r.u,r.w].map(q=>num(q))].map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+ const hi=Math.max(1,...data.map(r=>r.q)),lo=Math.min(0,...data.map(r=>r.q)),span=hi-lo;
+ const X=t=>80+612*t/(n*h),Y=p=>258-228*(p-lo)/span;
+ let svg='<g font-size="18" fill="#455869">';
+ for(let k=0;k<=4;k++){const p=lo+span*k/4;svg+='<path d="M80 '+Y(p)+'h612" stroke="#d7dfde"/><text text-anchor="end" x="70" y="'+(Y(p)+6)+'">'+num(p,2)+'</text>'}
+ for(let k=0;k<=n;k++)if(k%Math.ceil(n/5)===0||k===n)svg+='<text x="'+X(k*h)+'" y="293" text-anchor="middle">'+num(k*h,2)+'</text>';
+ svg+='</g><path d="M80 '+Y(0)+'h612" stroke="#607a84"/>';
+ const point=(t,p)=>X(t)+','+Y(p);
+ svg+='<polyline fill="none" stroke="#006b63" stroke-width="4" points="'+Array.from({length:481},(_,j)=>{const t=j*n*h/480;return point(t,exact(t)[0])}).join(' ')+'"/>';
+ svg+='<polyline fill="none" stroke="#ae4313" stroke-dasharray="8 5" stroke-width="2.8" points="'+data.map(r=>point(r.t,r.q)).join(' ')+'"/>';
+ $('plot').innerHTML=svg+data.map(r=>'<circle cx="'+X(r.t)+'" cy="'+Y(r.q)+'" r="6" stroke="white" stroke-width="2" fill="#ae4313"><title>第 '+r.k+' 拍，'+num(r.q)+' 米</title></circle>').join('');
+ const amp=Math.abs(fast),active=b!==0;
+ $('box').className='verdict'+(amp>=1?' warn':'');
+ $('state').textContent=amp>1?'快模态会放大':amp===1?'快模态卡在稳定边界':'两种模态都会衰减';
+ $('explain').textContent=(!active?'初速恰好消掉了快模态，这条轨迹只剩慢模态。切回静止释放，就能检验另一方向。':
+ amp>1?'每拍把快模态放大到原来的 '+num(amp,3)+' 倍。'+(fast<0?'负号还让它逐拍换向。':'它保持同一符号。'):
+ amp===1?(fast<0?'快模态等幅换向，位置不会收敛到零。':'快模态保持原值，位置不会收敛到零。'):
+ fast<0?'快模态换向且衰减。位置由两项相加，未必每拍都变号。':'对照精确解，看看每拍的误差。递推收敛也可能把衰减速度算错。');
+ for(const [id,x] of Object.entries({short:60,edge:100,long:120}))$(id).setAttribute('aria-pressed',String(+$('h').value===x));
+}
+for(const name of ['solver','start','n','h'])$(name).oninput=render;
+for(const [id,x] of Object.entries({short:60,edge:100,long:120}))$(id).onclick=()=>{$('h').value=x;render()};
+$('reset').onclick=()=>{$('h').value=120;$('n').value=6;$('solver').value='fe';$('start').value=0;render()};
+render();
+</script></body></html>
