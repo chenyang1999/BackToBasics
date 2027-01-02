@@ -87,6 +87,8 @@ s=s.replace('## 从这里开始',intro+'## 从这里开始').replace('## 学科�
 ## 学科地图''')
 s=s.replace('三个独立实验在 labs 目录','七个独立实验在 labs 目录').replace('## 许可','''## 一起编书
 
+使用 AI 辅助编书时，可先读[模型选用建议](教材编写规范/模型选用建议.md)，也可以[按任务选模型，复制任务说明](https://chenyang1999.github.io/BackToBasics/教材编写规范/选模型.html)。
+
 [编写约定](AGENTS.md) · [写作与审稿](教材编写规范/写作与审稿.md) · [源稿](src/discrete) · [绘图程序](tools) · [插图与 Mermaid](插图资源库) · [工作流](.agents/skills) · [编译说明](PDF编译系统) · [任务进度](项目进度管理/状态.md)
 
 ## 许可''')
