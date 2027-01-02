@@ -2,7 +2,7 @@
 
 [打开学习版](https://chenyang1999.github.io/BackToBasics/study/) · [520 页联读本](https://chenyang1999.github.io/BackToBasics/study/通读本.html) · [联读 PDF](通读本-联读版.pdf) · [架构对照](https://chenyang1999.github.io/BackToBasics/study/架构对照.html) · [按章检索](https://chenyang1999.github.io/BackToBasics/study/基础正文/全系列正文.html) · [编写进度与甘特图](https://chenyang1999.github.io/BackToBasics/study/编写进度.html) · [离散卷 PDF](../Discrete.pdf) · [逐章自测](https://chenyang1999.github.io/BackToBasics/study/基础正文/离散逐章自测.html)
 
-共 568 章，约 291.2 万汉字。整册公式校读 PDF 共 7,750 页，正文 7,698 页。下表列出含封面和目录的整册页数。每册都能在线阅读或下载 Markdown。
+共 568 章，约 291.7 万汉字。整册公式校读 PDF 共 7,759 页，正文 7,707 页。下表列出含封面和目录的整册页数。每册都能在线阅读或下载 Markdown。
 
 |系列|章节|网页|可编辑原文|公式校读 PDF|
 |---|---:|---|---|---|
@@ -12,10 +12,10 @@
 |04 人工智能|53|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/04/正文.html)|[Markdown](基础正文/04/合订稿.md)|[804 页](基础正文/04/人工智能-校读稿.pdf)|
 |05 电子与芯片|70|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/05/正文.html)|[Markdown](基础正文/05/合订稿.md)|[737 页](基础正文/05/电子与芯片-校读稿.pdf)|
 |06 机械与工业设计|88|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/06/正文.html)|[Markdown](基础正文/06/合订稿.md)|[923 页](基础正文/06/机械与工业设计-校读稿.pdf)|
-|07 游戏与图形学|40|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/07/正文.html)|[Markdown](基础正文/07/合订稿.md)|[649 页](基础正文/07/游戏与图形学-校读稿.pdf)|
+|07 游戏与图形学|40|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/07/正文.html)|[Markdown](基础正文/07/合订稿.md)|[655 页](基础正文/07/游戏与图形学-校读稿.pdf)|
 |08 量化金融|48|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/08/正文.html)|[Markdown](基础正文/08/合订稿.md)|[675 页](基础正文/08/量化金融-校读稿.pdf)|
 |09 认知与意识科学|25|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/09/正文.html)|[Markdown](基础正文/09/合订稿.md)|[645 页](基础正文/09/认知与意识科学-校读稿.pdf)|
-|10 其他交叉学科|108|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/10/正文.html)|[Markdown](基础正文/10/合订稿.md)|[964 页](基础正文/10/其他交叉学科-校读稿.pdf)|
+|10 其他交叉学科|108|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/10/正文.html)|[Markdown](基础正文/10/合订稿.md)|[967 页](基础正文/10/其他交叉学科-校读稿.pdf)|
 
 ## 配套练习
 
