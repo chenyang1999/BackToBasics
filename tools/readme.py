@@ -18,7 +18,7 @@ page='''<p align="center"><img src="media/graduation.webp" alt="钻木取火一�
 
 ## 最近更新
 
-**2027-01-02** · 新增 [《把经验写进模型》· 参数化记忆图解讲义，202 页](Parametric-Memory.pdf) 和 [记忆门槛交互练习](https://chenyang1999.github.io/BackToBasics/labs/memory.html)。同一句话转述十遍，算几条证据？第 49 页看重复写入怎样放大误差，第 81 页起读八个应用的实验设计。练习用 64 个虚构案例，拖动门槛就能看见哪些题改对了、哪些题改错了。
+**2027-01-02** · 《把经验写进模型》参数化记忆图解讲义，202 页。可选 [网页版](https://chenyang1999.github.io/BackToBasics/Parametric-Memory.html)、[Markdown 源稿](Parametric-Memory.md) 或 [PDF](Parametric-Memory.pdf)。同一句话转述十遍，算几条证据？[第 49 页](https://chenyang1999.github.io/BackToBasics/Parametric-Memory.html#p049) 展示重复写入怎样放大误差，[第 81 页](https://chenyang1999.github.io/BackToBasics/Parametric-Memory.html#p081) 起介绍八个应用的实验设计。[记忆门槛交互练习](https://chenyang1999.github.io/BackToBasics/labs/memory.html) 用 64 个虚构案例，拖动门槛就能看见哪些题改对了、哪些题改错了。
 
 ## 从这里开始
 
