@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两拍能走到哪里 · 回归基本功 03.3</title>
+<style>
+:root{--ink:#132e43;--teal:#00786f;--rust:#b24622;--quiet:#486375;--pale:#e5f4f0;--mist:#f2f6f6;--line:#cddddd;--warm:#fff2e8}
+*{box-sizing:border-box}
+body{margin:0;background:#fafbf8;color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:92%;max-width:1100px;margin:auto}
+header{background:var(--ink);color:white;padding:22px 0}
+.eyebrow{font-size:13px;font-weight:650;color:#8de2cf;letter-spacing:.09em}
+header a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;letter-spacing:normal}
+h1,h2,figure,p{margin:0}
+h1{font-size:clamp(25px,3.5vw,37px);line-height:1.35;margin:9px 0}
+h2{font-size:20px;line-height:1.45}
+h2 i{font:normal 650 14px system-ui;color:var(--teal);margin-right:11px}
+header p{color:#d0e3e8;font-size:15px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+main{padding-top:20px}
+.top,.pair{display:grid;grid-template-columns:minmax(315px,4.45fr) minmax(0,7fr);gap:20px}
+.pair{grid-template-columns:minmax(0,7fr) minmax(0,4.45fr)}
+.panel{padding:20px;border:1px solid var(--line);border-radius:12px;background:white;min-width:0}
+.next{margin-top:20px}
+.hint,figcaption,footer{font-size:14px;color:var(--quiet)}
+.hint{margin-top:8px}
+button,input{font:inherit;color:inherit}
+button,input[type=range],summary,label[for]{cursor:pointer}
+button{border-radius:6px;border:1px solid #a8bfbe;background:white;font-size:14px;font-weight:580;padding:6px 10px;min-height:40px}
+button:not(:disabled):not([aria-pressed=true]):hover{border-color:var(--teal);color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible{outline:3px solid #cf793d;outline-offset:3px}
+.control{padding-top:13px;margin-top:12px;border-top:1px solid var(--line);font-size:15px}
+output{color:var(--teal);font-weight:700}
+input[type=range]{display:block;width:100%;height:26px;margin:6px 0;accent-color:var(--teal)}
+.buttons{display:flex;gap:6px;flex-wrap:wrap}
+.buttons button{flex:1;padding:5px 6px;white-space:normal}
+.callout{border-left:3px solid var(--teal);padding:10px 13px;background:var(--pale);font-size:15px;margin-top:12px}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:15px}
+summary{color:var(--teal);font-weight:620}
+details p{margin-top:7px}
+table{border-collapse:collapse;width:100%;margin-top:13px;table-layout:fixed;font-size:15px;text-align:right}
+th,td{padding:6px 5px;border-bottom:1px solid #e1ebec}
+th:first-child{text-align:center;width:14%}
+th{font-weight:560}
+thead{background:var(--mist)}
+.quiz p{margin:10px 0 12px;font-size:15px}
+footer{padding:16px 0 24px}
+@media(max-width:830px){
+.top,.pair{grid-template-columns:1fr;gap:14px}
+.panel{padding:16px}
+main{padding-top:14px}
+.next{margin-top:14px}
+}
+@media(max-width:600px){
+.wrap{width:94%}
+.panel{padding:14px 12px}
+header{padding:18px 6px}
+header p{font-size:14px}
+h2{font-size:18px}
+h2 i{margin-right:8px}
+.control{font-size:14px}
+table{font-size:clamp(11px,3.2vw,15px)}
+th,td{padding:7px 2px}
+.callout,details,.quiz p{font-size:14px}
+}
+@media print{
+body,header{color:var(--ink);background:white}
+header p,.eyebrow{color:var(--quiet)}
+.wrap{width:100%}.panel,table{break-inside:avoid}
+}
+#setups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:16px}
+#setups button{padding:8px 3px}
+#setups span,.modes b{display:block;font-variant-numeric:tabular-nums;font-size:14px}
+#setups span{font-weight:450}
+.modes{margin-top:8px}
+.modes button{padding:8px 2px;font-size:14px}
+.modes b{font-weight:560;margin-top:3px}
+button:disabled,input:disabled{opacity:.6;cursor:default}
+.bounds{display:flex;justify-content:space-between;font-size:13px;color:var(--quiet)}
+#plot{display:block;width:100%;max-height:510px;user-select:none;cursor:crosshair}
+#handle{cursor:grab;touch-action:none}
+#handle:active{cursor:grabbing}
+.key{display:flex;flex-wrap:wrap;gap:4px 13px;margin:10px 0;font-size:14px}
+.fixed{color:var(--teal)}
+.route{color:var(--rust)}
+#point{font-size:15px;font-weight:650;color:var(--teal)}
+#commands{font-weight:650;margin-top:10px}
+#explain,#answer{color:var(--quiet);font-size:15px;margin-top:7px}
+#path tr:last-child{color:var(--teal);font-weight:630;background:var(--pale)}
+#path th:first-child{width:15%}
+#path tr td[colspan]{text-align:left;color:var(--rust);background:var(--warm);font-weight:500}
+#strips{margin-top:10px}
+.strip{display:flex;gap:16px;align-items:center;font-size:14px;line-height:2.2}
+.strip span{width:145px;flex-shrink:0}
+.track{position:relative;flex:1;background:#dbe7ea;height:3px}
+.track:before{position:absolute;content:"";height:16px;width:1px;top:-6px;left:50%;background:#b0c5c5}
+.track i{position:absolute;top:-2px;height:7px;border-radius:6px;background:var(--teal)}
+.track i:before,.track i:after{content:"";position:absolute;height:9px;width:9px;top:-1px;left:-4.5px;border-radius:50%;background:var(--teal)}
+.track i:after{left:auto;right:-4.5px}
+.strip:last-child{color:var(--rust);font-weight:660}
+.strip:last-child .track i,.strip:last-child .track i:before,.strip:last-child .track i:after{background:var(--rust)}
+#intersect{margin-top:6px;font-size:15px}
+@media(max-width:600px){
+#plot{margin:0 -6px;width:calc(100% + 12px)}
+#point,#setups button,#setups span,.modes button,.modes b,.key{font-size:13px}
+.strip{gap:8px;font-size:13px}
+.strip span{width:125px}
+#path,#answer,#intersect,#explain{font-size:14px}
+}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="line eyebrow"><span>回归基本功　/　03.3　两拍能走到哪里</span><a href="../03-现代控制论/State-Space-28.pdf#page=152">第 17 章 · 可达集合 ↗</a></div>
+<h1>交接时，能正好走到这里吗？</h1>
+<p>都从原点出发，每拍只能下一次指令。试着把目标从四个角挪到中间，再给同一根推杆多一拍时间。</p>
+</div></header>
+<main class="wrap">
+<noscript>请启用 JavaScript。本页的计算和图形均可离线使用。</noscript>
+<div class="top">
+<section class="panel">
+<div class="line"><h2><i>01</i>选一个目标</h2><button id="reset" type="button">恢复例题</button></div>
+<div id="setups" role="group" aria-label="载入目标及对应的演示方式">
+<button type="button" data-preset="gap">两角之间<span>(0, 1)</span></button>
+<button type="button" data-preset="edge">多给一拍<span>(1, −0.75)</span></button>
+<button type="button" data-preset="many">换条路走<span>(1, 0)</span></button>
+<button type="button" data-preset="out">再往下移<span>(1, −1)</span></button>
+<button type="button" data-preset="button">一正一反<span>(1, −0.5)</span></button>
+<button type="button" data-preset="full">连续推满<span>(2, 1.75)</span></button>
+</div>
+<div class="control">
+<div class="line"><label for="p">横坐标 p</label><output id="pText" for="p"></output></div>
+<input type="range" id="p" min="-2.5" max="2.5" step="0.05" value="0">
+<div class="bounds"><span>−2.5</span><span>0</span><span>2.5</span></div>
+</div>
+<div class="control">
+<div class="line"><label for="q">纵坐标 q</label><output id="qText" for="q"></output></div>
+<input type="range" id="q" min="-2" max="2" step="0.05" value="1">
+<div class="bounds"><span>−2</span><span>0</span><span>2</span></div>
+</div>
+<div class="control">选择要重放的走法
+<div role="group" aria-label="选中一种走法查看路径" class="buttons modes">
+<button type="button" data-mode="buttons">两拍按钮<b id="buttonsFlag"></b></button>
+<button type="button" data-mode="two">两拍推杆<b id="twoFlag"></b></button>
+<button type="button" data-mode="three">三拍推杆<b id="threeFlag"></b></button>
+</div>
+<p class="hint">按钮每拍必须按 −1 或 +1。推杆每拍可取 −1 到 1 之间任意实数，含两端。必须在指定拍数结束时到达。</p>
+</div>
+<div class="control">
+<div class="line"><label for="s">三拍推杆的第一拍 s</label><output id="sText" for="s"></output></div>
+<input type="range" id="s" min="-1" max="1" step="0.05" value="0">
+<div class="bounds"><span id="lo"></span><span id="hi"></span></div>
+<p id="sHint" class="hint"></p>
+</div>
+</section>
+<figure class="panel">
+<div class="line"><h2><i>02</i>找出目标所在的位置</h2><span id="point"></span></div>
+<div class="key"><span>● 两拍按钮</span><span class="fixed">深绿　两拍推杆</span><span>浅蓝　三拍推杆</span><span class="route">◎ 目标</span></div>
+<svg id="plot" viewBox="0 0 580 482" aria-labelledby="plotTitle plotDesc" role="img"></svg>
+<figcaption>每个小格宽、高均为 0.25。点图或拖动橙圈选目标，坐标吸附到 0.05 格。橙色箭头只连接相邻整数拍，重合时看下表。着色区域包括边界。</figcaption>
+<p class="callout" id="result" role="status"></p>
+</figure>
+</div>
+<div class="pair next">
+<section class="panel" id="route">
+<h2><i>03</i>按指令逐拍重放</h2>
+<p id="commands" aria-live="polite"></p>
+<table id="path" aria-label="沿选定走法逐拍更新状态"><thead><tr><th scope="col">拍号</th><th scope="col">刚用的指令</th><th scope="col">p</th><th scope="col">q</th></tr></thead><tbody id="ledger"></tbody></table>
+<p id="explain"></p>
+<details id="method"><summary>如何从目标倒推指令？</summary>
+<p>每拍从旧状态 (p, q) 同时更新。下一拍的第一栏为 p/2 + q，第二栏为 q/2 + u。横纵都用格，初始状态 (0, 0)。只检查交接时的终点，不限制中途的位置，不求最小能量。</p>
+<p>两拍后 p = u₀，q = u₀/2 + u₁。所以给定目标时，只有 u₀ = p、u₁ = q − p/2 这一组候选。若指令只能取两个端点，能去的只有图上四个实心点。</p>
+<p>多给一拍，原先的指令还要再经历一次更新。三拍后 p = u₀ + u₁，q = u₀/4 + u₁/2 + u₂。先选定 s = u₀，其余两次就得取 u₁ = p − s 和 u₂ = q − p/2 + s/4。</p>
+</details>
+</section>
+<section class="panel">
+<h2><i>04</i>三拍时，第一拍有多大余地？</h2>
+<p class="hint">把每次指令都限制在 [−1, 1]，反推出三段允许的 s。文字给出完整区间，图条只画落在 [−1, 1] 内的部分，从左到右是 −1、0、1。</p>
+<div id="strips"></div>
+<p id="intersect"></p>
+<details id="bounds"><summary>三段区间从哪里来？</summary>
+<p>第一拍直接限制 s。第二拍要求 −1 ≤ p − s ≤ 1，整理得 p − 1 ≤ s ≤ p + 1。第三拍要求 −1 ≤ q − p/2 + s/4 ≤ 1，移项并乘四，得到以 2p − 4q 为中心、左右各四格的一段。</p>
+</details>
+</section>
+</div>
+<section class="panel next quiz">
+<h2><i>05</i>早到一拍，原地等就行吗？</h2>
+<p>目标固定在 (0, 1)。如果第一拍就推到 +1，第二拍还能正好停在 (0, 1) 吗？允许使用连续推杆。</p>
+<div class="buttons" role="group" aria-label="选择第二拍的指令">
+<button type="button" data-answer="stay">推 +0.5 就能停住</button>
+<button type="button" data-answer="zero">松开就能停住</button>
+<button type="button" data-answer="no">没有这样的指令</button>
+</div>
+<p id="answer" role="status">先算第二拍的第一栏，检查最后一次操纵还能改变哪一栏。</p>
+<button id="trial" type="button">看恰好两拍到达的方案</button>
+</section>
+<footer>《状态空间、观测与估计》 · 第 17 章　/　离线教学模型，仅按整数拍更新</footer>
+</main>
+<script>
+'use strict';
+const presets={
+  gap:[0,1,'two'], edge:[1,-.75,'three'], many:[1,0,'three'],
+  out:[1,-1,'three'], button:[1,-.5,'buttons'], full:[2,1.75,'three']
+};
+const names={buttons:'两拍按钮',two:'两拍推杆',three:'三拍推杆'};
+const corners=[[-1,-1.5],[1,-.5],[1,1.5],[-1,.5]];
+const hexagon=[[-2,-1.75],[0,-1.25],[2,-.25],[2,1.75],[0,1.25],[-2,.25]];
+const num=x=>String(Number(x.toFixed(5))).replace('-','−');
+const pair=(p,q)=>'('+num(p)+', '+num(q)+')';
+const list=xs=>'('+xs.map(num).join(', ')+')';
+const range=(a,b)=>'['+num(a)+', '+num(b)+']';
+const X=x=>288+96*x, Y=y=>231-96*y;
+function snap(x,y) {
+  const clip=(v,r)=>Math.min(r,Math.max(-r,Math.round(20*v)/20));
+  return [clip((x-288)/96,2.5),clip((231-y)/96,2)];
+}
+function walk(inputs) {
+  let p=0,q=0;
+  const path=[[0,0]];
+  for(const u of inputs) {
+    [p,q]=[p/2+q,q/2+u];
+    path.push([p,q]);
+  }
+  return path;
+}
+function solve(p,q,mode,s=null) {
+  // Targets and the optional first command lie on the 1/20 display grid.
+  // Use multiples of 1/80 for the last command. Equality at the edges is exact.
+  if(!Object.hasOwn(names,mode) || ![p,q].every(v=>Number.isFinite(v) && v===Math.round(20*v)/20) ||
+     Math.abs(p)>2.5 || Math.abs(q)>2) throw new RangeError('目标或方式不在演示范围内');
+  const P=Math.round(20*p),Q=Math.round(20*q);
+  const base=2*Q-P;
+  const bounds=[[-20,20],[P-20,P+20],[-2*base-80,-2*base+80]];
+  const low=Math.max(...bounds.map(edge=>edge[0])), high=Math.min(...bounds.map(edge=>edge[1]));
+  const flags={buttons:Math.abs(P)===20 && Math.abs(base)===40,
+               two:Math.abs(P)<=20 && Math.abs(base)<=40,three:low<=high};
+  const lo=low/20,hi=high/20;
+  if(s!==null && (!Number.isFinite(s) || s!==Math.round(20*s)/20 || s<lo || s>hi))
+    throw new RangeError('第一拍指令不在交集内');
+  const S=s===null?Math.round((low+high)/2):Math.round(20*s);
+  const two=[P/20,base/40];
+  const three=flags.three?[S/20,(P-S)/20,(2*base+S)/80]:null;
+  const inputs=flags[mode]?(mode==='three'?three:two):null;
+  const path=inputs?walk(inputs):[];
+  return {p,q,mode,flags,lo,hi,bounds:bounds.map(ab=>ab.map(x=>x/20)),
+          two,three,inputs,path};
+}
+function chart(z) {
+  const poly=points=>points.map(([p,q])=>X(p)+','+Y(q)).join(' ');
+  let svg='<title id="plotTitle">两拍按钮落点、两拍与三拍推杆可达集合</title>';
+  svg+='<desc id="plotDesc">目标 '+pair(z.p,z.q)+'，'+names[z.mode]+(z.inputs?'可达。依次输入 '+list(z.inputs):'不可达。')+'</desc>';
+  svg+='<polygon data-hull="three" points="'+poly(hexagon)+'" fill="#e1edf8" stroke="#537998" stroke-width="3"/>';
+  svg+='<polygon data-hull="two" points="'+poly(corners)+'" fill="#a9ded1" stroke="#00786f" stroke-width="3"/>';
+  svg+='<g stroke="#486375" stroke-opacity=".28">';
+  for(let j=-10;j<=10;++j) {
+    const x=X(j/4);
+    svg+='<path d="M'+x+' 39V423" stroke-width="'+(j%4===0?'1.6':'.75')+'"/>';
+  }
+  for(let j=-8;j<=8;++j) {
+    const y=Y(j/4);
+    svg+='<path d="M48 '+y+'H528" stroke-width="'+(j%4===0?'1.6':'.75')+'"/>';
+  }
+  svg+='</g><path d="M48 231H540M288 423V28" fill="none" stroke="#486375" stroke-width="1.9"/>';
+  svg+='<g fill="#486375" font-size="19.5" text-anchor="middle">';
+  for(let j=-5;j<=5;++j) svg+='<text x="'+X(j/2)+'" y="458">'+num(j/2)+'</text>';
+  for(let j=-4;j<=4;++j) svg+='<text x="22" y="'+(Y(j/2)+6)+'">'+num(j/2)+'</text>';
+  svg+='<text x="556" y="237">p</text><text x="288" y="18">q</text></g>';
+  for(const [p,q] of corners) svg+='<circle data-button="true" cx="'+X(p)+'" cy="'+Y(q)+'" r="6.5" fill="#132e43" stroke="white" stroke-width="1.5"/>';
+  svg+='<path d="M280 231H296M288 223V239" stroke="#132e43" stroke-width="3.2"/>';
+  for(let i=1; i<z.path.length; ++i) {
+    const [p,q]=z.path[i-1],[r,t]=z.path[i];
+    const x=X(p),y=Y(q),xx=X(r),yy=Y(t);
+    const d=Math.hypot(xx-x,yy-y);
+    if(!d) continue;
+    const u=(xx-x)/d,v=(yy-y)/d;
+    const size=Math.min(11,.35*d),off=Math.min(5,.17*d);
+    const fx=xx-u*off,fy=yy-v*off;
+    const l=fx-size*u,m=fy-size*v,w=.46*size;
+    svg+='<path data-step="'+i+'" d="M'+x+' '+y+'L'+l+' '+m+'" stroke="#b24622" stroke-width="3.4"/>';
+    svg+='<polygon points="'+fx+','+fy+' '+(l-w*v)+','+(m+w*u)+' '+(l+w*v)+','+(m-w*u)+'" fill="#b24622"/>';
+  }
+  z.path.forEach(([p,q],i)=>{
+    if(i===z.path.length-1) return;
+    svg+='<circle data-state="'+i+'" cx="'+X(p)+'" cy="'+Y(q)+'" r="4.8" stroke="white" stroke-width="1.4" fill="#b24622"><title>第 '+i+' 拍 '+pair(p,q)+'</title></circle>';
+  });
+  const x=X(z.p),y=Y(z.q);
+  svg+='<circle id="goal" cx="'+x+'" cy="'+y+'" r="11.5" stroke="#b24622" stroke-width="3.5" fill="none"/>';
+  svg+='<circle id="handle" cx="'+x+'" cy="'+y+'" r="24" fill="transparent"><title>拖动目标 '+pair(z.p,z.q)+'</title></circle>';
+  return svg;
+}
+function strips(z) {
+  return [...z.bounds,[z.lo,z.hi]].map(([left,right],i)=>{
+    const x=Math.max(-1,left),y=Math.min(1,right);
+    const bar=x>y?'':'<i style="left:'+(x+1)*50+'%;width:'+(y-x)*50+'%"></i>';
+    const label=['u₀','u₁','u₂','交集'][i]+'　'+(left>right?'空':range(left,right));
+    return '<div class="strip"><span>'+label+'</span><div class="track">'+bar+'</div></div>';
+  }).join('');
+}
+function result(z) {
+  const {mode,inputs,lo,hi,two}=z;
+  if(mode==='buttons') {
+    if(inputs) return '目标恰好落在黑点上。两拍都按到端点就能到达。';
+    return '两拍按钮够不到。要到这里，指令只能是 '+list(two)+'，其中至少一次不等于 −1 或 +1。';
+  }
+  if(mode==='two') {
+    if(inputs) return '两拍推杆能到。第 1 拍先把 '+num(two[0])+' 放进第二栏，第 2 拍它才会传到第一栏。';
+    const fail=two.map((x,j)=>Math.abs(x)>1?'第 '+(j+1)+' 拍需要 '+num(x):'').filter(Boolean);
+    return '两拍推杆够不到。'+fail.join('，')+'，超出允许范围。';
+  }
+  if(!inputs) return '三拍推杆也够不到。第一拍同时需要 s ≥ '+num(lo)+' 和 s ≤ '+num(hi)+'，没有交集。';
+  if(lo===hi) return '三拍推杆恰好只有一条路。三段区间只在 s = '+num(lo)+' 相交。';
+  return '三拍推杆可达。第一拍可以在 '+range(lo,hi)+' 中任选。调节 s，看看哪几行改变，哪一行不动。';
+}
+function ledger(z) {
+  if(!z.inputs) return '<tr><td colspan="4">没有满足限制的指令，无法重放到这个目标。</td></tr>';
+  return z.path.map(([p,q],i)=>'<tr><th scope="row">'+i+'</th><td>'+(i===0?'—':num(z.inputs[i-1]))+'</td><td>'+num(p)+'</td><td>'+num(q)+'</td></tr>').join('');
+}
+if(typeof document!=='undefined') {
+  const $=id=>document.getElementById(id), svg=$('plot');
+  const group=k=>Array.from(document.querySelectorAll('[data-'+k+']'));
+  const buttons=group('preset'), modes=group('mode'), quiz=group('answer');
+  const press=(el,value)=>el.setAttribute('aria-pressed', String(value));
+  const prompt=$('answer').textContent;
+  let mode='two';
+  function render(s=null) {
+    const p=Number($('p').value), q=Number($('q').value);
+    const z=solve(p,q,mode,s);
+    for(const btn of buttons) {
+      const [a,b]=presets[btn.dataset.preset];
+      press(btn,p===a && q===b);
+    }
+    for(const btn of modes) {
+      const key=btn.dataset.mode;
+      press(btn,key===mode);
+      $(key+'Flag').textContent=z.flags[key]?'可达':'不可达';
+    }
+    $('pText').textContent=num(p)+' 格';$('qText').textContent=num(q)+' 格';
+    $('point').textContent='目标 '+pair(p,q);
+    const canChange=z.three && z.lo<z.hi;
+    $('s').disabled=!canChange;
+    $('s').min=z.three?String(z.lo):'-1';
+    $('s').max=z.three?String(z.hi):'1';
+    $('s').value=z.three?String(z.three[0]):'0';
+    $('lo').textContent=z.three?num(z.lo):'';
+    $('hi').textContent=canChange?num(z.hi):'';
+    $('sText').textContent=z.three?num(z.three[0]):'无解';
+    $('sHint').textContent=canChange?'拖动 s 会切到三拍推杆。滑块每次移动 0.05，实际可选整段区间。':
+      z.three?'交集只有一个点，第一拍已确定。':'三段区间没有交集，不能选择第一拍。';
+    svg.innerHTML=chart(z);
+    $('result').textContent=result(z);
+    $('commands').textContent=names[mode]+(z.inputs?'　'+list(z.inputs):'　不可达');
+    $('ledger').innerHTML=ledger(z);
+    $('explain').textContent=mode==='three'?
+      '三拍分配为 (s, p − s, q − p/2 + s/4)。第 04 节的约束都要同时满足。':
+      '倒推两拍得到 '+list(z.two)+'。'+(mode==='buttons'?'指令只能取 −1 或 +1。':'两项都在 [−1, 1] 内才可以执行。');
+    $('strips').innerHTML=strips(z);
+    $('intersect').textContent='最大左端点 '+num(z.lo)+'，最小右端点 '+num(z.hi)+'。'+
+      (!z.three?'左端更大，无解。':z.lo===z.hi?'两端相同，只有一解。':'两端之间的每个数都能用。');
+  }
+  function choose(p,q,key) {
+    $('p').value=String(p);$('q').value=String(q);
+    mode=key;render();
+  }
+  for(const key of ['p','q']) $(key).addEventListener('input',()=>render());
+  $('s').addEventListener('input',()=>{mode='three';render(Number($('s').value))});
+  for(const button of buttons) button.addEventListener('click',()=>choose(...presets[button.dataset.preset]));
+  for(const button of modes) button.addEventListener('click',()=>{
+    mode=button.dataset.mode;
+    render($('s').disabled?null:Number($('s').value));
+  });
+  function move(e) {
+    const ct=svg.getScreenCTM();if(!ct) return;
+    const point=svg.createSVGPoint();
+    point.x=e.clientX;point.y=e.clientY;
+    const local=point.matrixTransform(ct.inverse());
+    const [p,q]=snap(local.x,local.y);
+    if(p!==+$('p').value || q!==+$('q').value) choose(p,q,mode);
+  }
+  let active=null;
+  svg.addEventListener('pointerdown',e=>{
+    if(e.button!==0 || active!==null) return;
+    if(e.target.id!=='handle') {move(e);return}
+    e.preventDefault();
+    active=e.pointerId;svg.setPointerCapture(active);
+  });
+  svg.addEventListener('pointermove',e=>{if(active===e.pointerId) move(e)});
+  for(const type of ['pointerup','pointercancel','lostpointercapture']) {
+    svg.addEventListener(type,e=>{if(e.pointerId===active) active=null});
+  }
+  for(const btn of quiz) btn.addEventListener('click',()=>{
+    quiz.forEach(item=>press(item,item===btn));
+    $('answer').textContent=(btn.dataset.answer==='no'?'答对了。':'再读第一栏。')+
+      '第一拍已经到 (0, 1)，第二拍第一栏必定变成 0/2 + 1 = 1。若指定第二拍到 (0, 1)，应该先松开，再推满。';
+  });
+  $('trial').addEventListener('click',()=>{choose(...presets.gap);$('p').focus()});
+  $('reset').addEventListener('click',()=>{
+    quiz.forEach(btn=>press(btn,false));
+    $('answer').textContent=prompt;
+    $('bounds').open=false;$('method').open=false;
+    choose(...presets.gap);
+  });
+  render();
+}
+</script>
+</body></html>

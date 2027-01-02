@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>读表与反馈 · 回归基本功 03.3</title>
+<style>
+:root{--ink:#132e43;--teal:#00786f;--rust:#b24622;--quiet:#486375;--pale:#e5f4f0;--line:#cddddd;--warm:#fff2e8}
+*{box-sizing:border-box}
+body{margin:0;background:#fafbf8;color:var(--ink);font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:92%;max-width:1100px;margin:auto}
+header{background:var(--ink);color:white;padding:20px 0}
+header a{color:#a3eadb;text-underline-offset:4px}
+header p{color:#d0e3e8}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(26px,4.2vw,38px);line-height:1.25;margin:8px 0}
+h2{font-size:20px}
+main{display:grid;gap:16px;padding:20px 0}
+.panel{padding:18px;border:1px solid var(--line);border-radius:12px;background:white;min-width:0}
+.settings,.playback,.key{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.settings label{display:grid;gap:4px;flex:1 1 160px;min-width:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:20px;font-weight:700;margin-bottom:8px;padding:0}
+.playback{margin-top:14px;align-items:center}
+.scrub{flex:1 1 160px}
+.scrub label{display:block}
+button,select,input{font:inherit;color:inherit}
+button,select{padding:5px 10px;min-height:44px;border:1px solid #a8bfbe;border-radius:6px;background:white}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
+input[type=range]{display:block;width:100%;height:26px;margin:0;accent-color:var(--teal)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+svg{width:100%;max-height:340px;display:block}
+.key{gap:4px 18px;font-size:14px}
+.legend-both{color:var(--teal)}
+.legend-late{color:var(--rust)}
+.note{color:var(--quiet);font-size:14px;margin-top:8px}
+output{color:var(--teal);font-weight:700}
+.callout{border-left:3px solid var(--teal);padding:8px 10px;background:var(--pale);margin-top:10px}
+.callout[data-state=warning]{border-color:var(--rust);background:var(--warm)}
+.tables{display:grid;gap:12px;margin-top:8px}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:4px 0}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px}
+th:first-child{text-align:left}
+tr[aria-current=true]{background:var(--pale)}
+@media(max-width:520px){.wrap{width:94%}.panel{padding:12px}.settings label{flex-basis:100%}.scrub{flex-basis:100%;order:-1}th,td{font-size:13px;padding:5px 4px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="../03-现代控制论/State-Space-28.pdf#page=222">返回《状态空间、观测与估计》第 222 页</a>
+<h1>读表与反馈</h1>
+<p>同一个起点，直接读两栏、先读再推、先推后读，各要几拍才能让两栏都停在零？</p>
+</div></header>
+<main class="wrap">
+<section class="panel" aria-label="回放设置">
+<fieldset>
+<legend>设置同一台机器</legend>
+<div class="settings">
+<label for="start">真实起点 (p, q)
+<select id="start"><option value="4,0" selected>(4, 0)</option><option value="64,0">(64, 0)</option><option value="0,2">(0, 2)</option></select>
+</label>
+<label for="limit">输入限幅
+<select id="limit"><option value="none" selected>不限幅</option><option value="one">−1 至 1</option></select>
+</label>
+<label for="source">预测器记入
+<select id="source"><option value="actual" selected>实际输入</option><option value="request">请求值</option></select>
+</label>
+<button id="reset" type="button">恢复默认</button>
+</div>
+</fieldset>
+<div class="playback">
+<button id="previous" type="button">上一拍</button>
+<div class="scrub">
+<label for="beat">回放位置　<output id="beat-label" for="beat" aria-live="polite">第 6 拍</output></label>
+<input id="beat" type="range" min="0" max="6" step="1" value="6">
+</div>
+<button id="next" type="button">下一拍</button>
+</div>
+<p class="note">三种方案同步回放。真实起点由读者设置，控制器只能使用各自及时取得的读数。所有表中的预测都从 (0, 0) 开始。</p>
+</section>
+<figure class="panel" aria-labelledby="chart-heading">
+<h2 id="chart-heading">第一栏 p 的轨迹</h2>
+<svg viewBox="0 0 540 284" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">三种读表时序的第一栏轨迹</title>
+<desc id="chart-desc">各拍精确数值见下表。</desc>
+<g id="chart-marks"></g>
+</svg>
+<figcaption class="key">
+<span class="legend-both">● 直接读两栏</span>
+<span>■ 先读再推（虚线）</span>
+<span class="legend-late">▲ 先推后读</span>
+</figcaption>
+<p class="callout" id="observed" aria-live="polite"></p>
+<p class="callout" id="bound"></p>
+</figure>
+<section class="panel" aria-labelledby="table-heading">
+<h2 id="table-heading">逐拍记录</h2>
+<p class="note">每行先写拍首的真状态和预测，再写请求和这拍实际执行的输入。表中的预测在三条路线都同步计算，只有「先推后读」用它决定请求；「先读再推」从第 1 拍起用两笔读数和上一拍的实际输入重建状态。</p>
+<div class="tables" id="records"></div>
+</section>
+<section class="panel" aria-labelledby="model-heading">
+<h2 id="model-heading">怎样走到下一拍</h2>
+<p>p′ = p/2 + q，q′ = q/2 + 实际输入。已知两栏时，请求为 −p/4 − q。先读再推时，第 0 拍先等，从第 1 拍起补算第二栏。先推后读时，先把预测的两栏代入同一公式锁定请求，再用 r = p − 预测 p 修正下一拍：在预测的两栏分别加 r 和 r/4。</p>
+<noscript><p>请启用浏览器的 JavaScript，以回放三种读表顺序。</p></noscript>
+</section>
+</main>
+<script>
+"use strict";
+
+const FINAL_BEAT = 6;
+const modes = [
+  { id: "both", name: "直接读两栏", color: "#00786f" },
+  { id: "early", name: "先读再推", color: "#132e43" },
+  { id: "late", name: "先推后读", color: "#b24622" }
+];
+
+function step([p, q], input) {
+  return [p / 2 + q, q / 2 + input];
+}
+
+function feedback([p, q]) {
+  return -p / 4 - q;
+}
+
+function simulate(mode, initial, limited, source) {
+  let truth = initial.slice();
+  let prediction = [0, 0];
+  const rows = [];
+  for (let k = 0; k <= FINAL_BEAT; k++) {
+    let request;
+    if (mode === "both") {
+      request = feedback(truth);
+    } else if (mode === "early") {
+      const previous = rows[k - 1];
+      // 先用两次 p 重建上一拍 q，再用实际输入补到本拍。
+      request = previous
+        ? feedback([truth[0], (truth[0] - previous.truth[0] / 2) / 2 + previous.actual])
+        : 0;
+    } else {
+      request = feedback(prediction);
+    }
+    const actual = limited ? Math.max(-1, Math.min(1, request)) : request;
+    const residual = truth[0] - prediction[0];
+    rows.push({ truth, prediction, request, actual, residual });
+    const propagated = step(prediction, source === "actual" ? actual : request);
+    prediction = [propagated[0] + residual, propagated[1] + residual / 4];
+    truth = step(truth, actual);
+  }
+  return rows;
+}
+
+function numberText(value) {
+  if (value === 0 || Number.isInteger(value)) return String(value);
+  let denominator = 1;
+  // h=1、整数初值及二进递推，表内数值均能写成有限的二进分数。
+  while (!Number.isInteger(value * denominator)) denominator *= 2;
+  return `${value * denominator}/${denominator}`;
+}
+
+function pairText(values) {
+  return `(${values.map(numberText).join(", ")})`;
+}
+
+function renderPlot(series, current) {
+  const all = series.flatMap(({rows}) => rows.map(({truth}) => truth[0]));
+  const low = Math.floor(Math.min(0, ...all));
+  const high = Math.ceil(Math.max(1, ...all));
+  const x = k => 51 + k * 74;
+  const y = p => 231 - (p - low) * 200 / (high - low);
+  const ticks = [...new Set([low, 0, high, ...[1, 2, 3].map(i => Math.round(low + i * (high - low) / 4))])]
+    .sort((a, b) => a - b);
+  let marks = '<text x="22" y="20" fill="#486375">p</text><text x="510" y="260" fill="#486375">拍</text>';
+  for (const tick of ticks) {
+    marks += `<path d="M51 ${y(tick)}H495" fill="none" stroke="${tick === 0 ? "#809899" : "#dce7e8"}"/>
+      <text x="42" y="${y(tick) + 5}" text-anchor="end" fill="#486375">${tick}</text>`;
+  }
+  for (let k = 0; k <= FINAL_BEAT; k++) {
+    marks += `<path d="M${x(k)} 31V231" stroke="${k === current ? "#809899" : "#dce7e8"}"/>
+      <text x="${x(k)}" y="259" text-anchor="middle" fill="#486375">${k}</text>`;
+  }
+  for (const {id, color, rows} of series) {
+    const points = rows.slice(0, current + 1).map(({truth}, k) => [x(k), y(truth[0])]);
+    const dash = id === "early" ? ' stroke-dasharray="8 5"' : "";
+    marks += `<polyline points="${points.map(point => point.join(",")).join(" ")}" fill="none" stroke="${color}" stroke-width="2"${dash}/>`;
+    for (const [cx, cy] of points) {
+      if (id === "both") {
+        marks += `<circle cx="${cx}" cy="${cy}" r="8" fill="white" stroke="${color}" stroke-width="2"/>`;
+      } else if (id === "early") {
+        marks += `<rect x="${cx - 5}" y="${cy - 5}" width="10" height="10" fill="white" stroke="${color}" stroke-width="2"/>`;
+      } else {
+        marks += `<path d="M${cx} ${cy - 4} l4 7 h-8 Z" fill="${color}"/>`;
+      }
+    }
+  }
+  byId("chart-marks").innerHTML = marks;
+}
+
+function renderTables(series, current) {
+  byId("records").innerHTML = series.map(({name, rows}) => {
+    const contents = rows.slice(0, current + 1).map((row, k) => {
+      const selected = k === current ? ' aria-current="true"' : "";
+      return `<tr${selected}><th scope="row">${k}</th><td>${pairText(row.truth)}</td>
+        <td>${pairText(row.prediction)}</td><td>${numberText(row.request)}</td>
+        <td>${numberText(row.actual)}</td><td>${numberText(row.residual)}</td></tr>`;
+    }).join("");
+    return `<div class="table-scroll" tabindex="0" role="region" aria-label="${name}逐拍记录">
+      <table><caption>${name}</caption><thead><tr><th scope="col">拍</th>
+      <th scope="col">真状态</th><th scope="col">预测</th><th scope="col">请求</th>
+      <th scope="col">实际输入</th><th scope="col">残差</th></tr></thead><tbody>${contents}</tbody></table></div>`;
+  }).join("");
+}
+
+function byId(id) {
+  return document.getElementById(id);
+}
+
+function render() {
+  const current = Number(byId("beat").value);
+  const initial = byId("start").value.split(",").map(Number);
+  const limited = byId("limit").value === "one";
+  const source = byId("source").value;
+  const series = modes.map(mode => ({ ...mode, rows: simulate(mode.id, initial, limited, source) }));
+  byId("beat-label").textContent = `第 ${current} 拍`;
+  byId("previous").disabled = current === 0;
+  byId("next").disabled = current === FINAL_BEAT;
+  renderPlot(series, current);
+  renderTables(series, current);
+
+  byId("observed").textContent = `本次从 ${pairText(initial)} 出发，看到第 ${current} 拍。按两栏同时为零计，` +
+    series.map(({name, rows}) => {
+      const first = rows.slice(0, current + 1).findIndex(({truth}) => truth.every(value => value === 0));
+      return `${name}${first < 0 ? "尚未同零" : `首次同零在第 ${first} 拍`}`;
+    }).join("；") + "。";
+  const bound = byId("bound");
+  bound.dataset.state = limited ? "warning" : "ideal";
+  if (limited) {
+    bound.textContent = "限幅后不能沿用理想模型的拍数保证。从 (64, 0) 出发，即使能读两栏，任何合规输入都只能让第 4 拍的 p 落在 [5/4, 27/4]，无法清零。" +
+      (source === "request" ? " 预测用请求值时，一旦请求被截断，两边的输入记录就会不同。" : "");
+  } else {
+    bound.textContent = "无噪声、不限幅时，三种时序对应的全体未知初态最坏拍数是 2、3、4。" +
+      (source === "request" ? " 当前不限幅，请求值与实际输入相同。" : "") +
+      " 给定起点这一轮可能更早同零；上面的读数只描述当前回放。";
+  }
+}
+
+function moveBeat(delta) {
+  const beat = byId("beat");
+  beat.value = String(Math.max(0, Math.min(FINAL_BEAT, Number(beat.value) + delta)));
+  render();
+}
+
+for (const id of ["start", "limit", "source"]) byId(id).addEventListener("change", render);
+byId("beat").addEventListener("input", render);
+byId("previous").addEventListener("click", () => moveBeat(-1));
+byId("next").addEventListener("click", () => moveBeat(1));
+byId("reset").addEventListener("click", () => {
+  byId("start").value = "4,0";
+  byId("limit").value = "none";
+  byId("source").value = "actual";
+  byId("beat").value = String(FINAL_BEAT);
+  render();
+});
+render();
+</script>
+</body>
+</html>

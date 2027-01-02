@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>房温与新息 · 回归基本功 03.3</title>
+<style>
+:root{--ink:#132E43;--teal:#00786F;--rust:#B24622;--quiet:#476374;--line:#cddddd;--mist:#f2f6f6;--pale:#e5f4f0;--warm:#fff2e8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fafbf8;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1100px;width:92%;margin:auto}
+header{background:var(--ink);color:white;padding:25px 0 26px}
+.eyebrow{font-size:13px;letter-spacing:.09em;color:#8de2cf;font-weight:650}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(25px,4vw,37px);line-height:1.35;margin:9px 0 10px}
+header p{color:#d0e3e8;font-size:15px}
+h2{font-size:20px;line-height:1.4}
+h3{font-size:16px}
+h2 i{color:var(--teal);font:normal 600 14px system-ui;margin-right:12px}
+p{max-width:60em}
+section,figure,aside{min-width:0}
+main{padding:22px 0 6px}
+.layout{display:grid;grid-template-columns:minmax(290px,4.4fr) minmax(0,7fr);gap:22px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:21px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+button,input{font:inherit;color:inherit}
+button,summary,input[type=range],label[for]{cursor:pointer}
+button{background:white;border:1px solid #a8bfbe;border-radius:6px;padding:6px 10px;font-weight:580;font-size:14px}
+button:hover{border-color:var(--teal);color:var(--teal)}
+:focus-visible{outline:3px solid #cf793d;outline-offset:3px}
+.choices{margin:14px 0;display:grid;gap:6px}
+.choice{display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid var(--line);font-size:15px;border-radius:7px;cursor:pointer}
+.choice:has(input:checked){background:var(--pale);border-color:var(--teal);font-weight:630}
+.choice.wrong:has(input:checked){background:var(--warm);border-color:var(--rust)}
+.choice input{accent-color:var(--teal);height:17px;width:17px;margin:0}
+.wrong input{accent-color:var(--rust)}
+.choice small{margin-left:auto;font-size:12px;color:var(--quiet);font-weight:400}
+.controls{border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+output{font-weight:700;color:var(--teal)}
+input[type=range]{display:block;accent-color:var(--teal);width:100%;margin:3px 0 9px;height:25px}
+.hint,figcaption,footer{font-size:14px;color:var(--quiet)}
+.summary{display:flex;flex-wrap:wrap;gap:9px 18px;padding:12px 0 2px;color:var(--quiet);font-size:13px;justify-content:space-between}
+.summary b{display:block;font-size:clamp(20px,2.5vw,27px);line-height:1.4;color:var(--ink);font-weight:580}
+.summary div:first-child b{color:var(--teal)}
+#plot{display:block;width:100%;height:auto;max-height:275px;overflow:visible}
+.legend{display:flex;gap:5px 17px;flex-wrap:wrap;justify-content:center;margin:3px 0 8px;font-size:13px}
+.legend b{font-size:17px;line-height:1;color:var(--teal);vertical-align:middle;margin-right:4px}
+.legend .original b{color:var(--rust)}
+.legend .prior b{color:var(--quiet)}
+.callout{margin-top:10px;padding:11px 14px;background:var(--pale);border-left:3px solid var(--teal);font-size:14px}
+.alert{background:var(--warm);border-color:var(--rust)}
+.next{margin-top:22px}
+.section-intro{margin:8px 0 15px}
+#ledger{font-size:15px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:right}
+th,td{border-bottom:1px solid #e1ebec;padding:7px 12px}
+th{font-weight:550}
+th:first-child{text-align:left;width:25%}
+thead,tfoot{background:var(--mist)}
+td.focus,th.focus{color:var(--teal);background:var(--pale)}
+td.bad,th.bad{background:var(--warm);color:var(--rust)}
+.bar{height:4px;background:#d1e8e3;display:block;margin-top:4px}
+.bar em{display:block;background:var(--teal);height:100%}
+.formula{font-family:"Times New Roman",serif;font-size:1.16em}
+details{border-top:1px solid var(--line);margin-top:15px;padding-top:13px;font-size:15px}
+summary{color:var(--teal);font-weight:600}
+details p{margin:6px 0}
+#compare .on{background:var(--pale);font-weight:650}
+.pair{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px}
+.pair table{font-size:14px}
+.pair th,.pair td{padding:8px 5px}
+.pair th:first-child{width:26%}
+#quiz{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+#quiz button[aria-pressed=true]{color:white;background:var(--teal)}
+#answer{font-size:15px;color:var(--quiet)}
+footer{padding:17px 0 26px}
+@media(max-width:820px){
+.layout,.pair{grid-template-columns:1fr;gap:14px}
+.next{margin-top:14px}
+.panel{padding:16px}
+main{padding-top:14px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.controls .hint{grid-column:1/-1}
+.choices{grid-template-columns:repeat(3,1fr)}
+.choice{flex-wrap:wrap;gap:5px;padding:9px}
+.choice small{display:none}
+}
+@media(max-width:560px){
+.wrap{width:94%}
+header{padding:19px 6px}
+header p{font-size:14px}
+h2{font-size:18px}
+h2 i{margin-right:7px}
+.panel{padding:14px 12px}
+.choices{gap:4px}
+.choice{justify-content:center;text-align:center;font-size:13px;padding:8px 3px}
+.choice input{height:14px;width:14px}
+.controls{gap:0 14px;font-size:14px}
+.controls label .labelwide{display:none}
+.summary{gap:2px 6px;font-size:12px}
+.summary b{font-size:19px}
+.legend{gap:4px 9px;font-size:12px}
+.legend b{font-size:14px}
+#ledger,.pair table{font-size:clamp(11px,3.3vw,14px)}
+th,td,.pair th,.pair td{padding:7px 3px}
+th:first-child{width:22%}
+.hint,.callout,figcaption,details,#answer,.pair p{font-size:14px}
+}
+@media print{.panel,details,table{break-inside:avoid}.wrap{width:100%}header{color:var(--ink);padding:0}header p,.eyebrow{color:var(--quiet)}body{background:white}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">回归基本功　/　03.3　房温与新息</div>
+<h1>温度计有一拍没亮。该填零吗？</h1>
+<p>加热器持续打开，每两分钟记一次温升。第 2 分钟收到 A 包的 2.2 度，第 4 分钟断线，第 6 分钟收到 C 包的 4.3 度。</p>
+</div></header>
+<main class="wrap">
+<noscript>本实验需要浏览器启用 JavaScript，运行时无需联网。</noscript>
+<div class="layout">
+<section class="panel">
+<div class="line"><h2 id="choose"><i>01</i>处理同一份记录</h2><button id="reset" type="button">恢复例题</button></div>
+<div class="choices" role="radiogroup" aria-labelledby="choose">
+<label class="choice"><input type="radio" name="mode" id="base" value="base" checked>保留空白<small>第 2 拍只预测</small></label>
+<label class="choice wrong"><input type="radio" name="mode" id="zero" value="zero">错填零<small>虚构一次观测</small></label>
+<label class="choice wrong"><input type="radio" name="mode" id="dup" value="dup">重复用 A<small>同一拍修正两次</small></label>
+</div>
+<div class="controls">
+<div><div class="line"><label for="Q">过程方差 Q<span class="labelwide">（每拍）</span></label><output id="qv" for="Q">0.04</output></div>
+<input id="Q" type="range" min="0" max="0.50" step="0.01" value="0.04"></div>
+<div><div class="line"><label for="R">测量方差 R</label><output id="rv" for="R">0.25</output></div>
+<input id="R" type="range" min="0.01" max="1.00" step="0.01" value="0.25"></div>
+<p class="hint">单位均为摄氏度的平方。先固定 Q，把 R 调大。第一拍的读数和预测都没变，猜猜新息、增益中哪一个会变。</p>
+</div>
+</section>
+<figure class="panel">
+<h2><i>02</i>看修正把温升推向哪边</h2>
+<div class="summary" aria-live="polite" aria-atomic="true">
+<div>末温估计（°C）<b id="end"></b></div><div>温升估计（°C）<b id="rise"></b></div><div>报告方差（°C²）<b id="variance"></b></div>
+</div>
+<svg id="plot" viewBox="0 0 500 228" role="img" aria-label="每两分钟一次预测，收到读数后在同一时刻修正"></svg>
+<div class="legend"><span class="prior"><b>○</b>修正前预测</span><span><b>●</b>拍末估计</span><span class="original"><b>◆</b>原始读数</span><span id="invented" class="original" hidden><b>×</b>错填的零</span></div>
+<figcaption>虚线表示从上拍估计推到下一拍预测。竖线表示同一时刻改变估计。图中没有真实温度轨迹。</figcaption>
+<div class="callout" id="explain"></div>
+</figure>
+</div>
+<section class="panel next">
+<h2><i>03</i>按列算一遍新息与增益</h2>
+<p class="hint section-intro">温升等于室温减去 20 °C。开机时温升趋向 10 度，时间常数为 10 分钟。起始温升估计为 0，误差方差为 1。只在展示时舍入。</p>
+<div id="ledger"></div>
+<div class="callout" id="math"></div>
+<details id="details"><summary>展开卡尔曼递推，复算每一行</summary>
+<p><b>预测一次。</b>每拍先把上一拍的估计和方差往前推两分钟。保留比例 <span class="formula">a = exp(−2/10) ≈ 0.818731</span>，于是 <span class="formula">x̂⁻ = a x̂⁺<sub>上拍</sub> + 10(1 − a)</span>，<span class="formula">P⁻ = a² P⁺<sub>上拍</sub> + Q</span>。</p>
+<p><b>只有新观测才修正。</b>新息 <span class="formula">ν = z − x̂⁻</span>，增益 <span class="formula">K = P⁻/(P⁻ + R)</span>。更新后 <span class="formula">x̂⁺ = x̂⁻ + Kν</span>，<span class="formula">P⁺ = (1 − K) P⁻</span>。测量噪声与预测误差独立、均值为零时，上式给出了线性更新中的最小均方误差增益。</p>
+<p><b>断线时直接保留预测。</b>本例假定传输故障独立于房温。若过热必定引起断线，没收到包本身就含有信息，处理办法需要改变。</p>
+</details>
+</section>
+<div class="pair next">
+<section class="panel">
+<h2><i>04</i>比较三份报告</h2>
+<p class="section-intro hint">三行使用相同的 Q 和 R，底色标出你正在看的那一行。</p>
+<table><thead><tr><th scope="col">处理</th><th scope="col">首拍 P⁺</th><th scope="col">末温升</th><th scope="col">末拍 P⁺</th></tr></thead><tbody id="compare"></tbody></table>
+<p class="callout alert">程序会把额外修正当作独立证据，压低报告方差。错填和重复都破坏了这个前提。没有真实室温，无法判断哪一行碰巧估得最准。</p>
+</section>
+<aside class="panel">
+<h2><i>05</i>自测 · 这次真的收到了包</h2>
+<p class="section-intro">另做一次实验。预测温升 4 度，预测方差 1。独立仪器恰好也报 4 度，测量方差 1。修正后的温升和方差分别是多少？</p>
+<div id="quiz"><button type="button" aria-pressed="false" data-choice="skip">4 和 1</button><button type="button" aria-pressed="false" data-choice="half">4 和 0.5</button><button type="button" aria-pressed="false" data-choice="exact">4 和 0</button></div>
+<p id="answer" role="status">选一个答案，检查新息为零和没有观测的区别。</p>
+</aside>
+</div>
+<footer>《状态空间、观测与估计》 · 第 4 章与实验自测　/　虚构数据，离线运行</footer>
+</main>
+<script>
+"use strict";
+function simulate(mode, Q, R) {
+  if (!['base','zero','dup'].includes(mode) || !Number.isFinite(Q) || !Number.isFinite(R) || Q < 0 || R <= 0) {
+    throw new RangeError('需要有效模式、非负过程方差和正测量方差');
+  }
+  const a = Math.exp(-2/10), raw = [2.2,null,4.3], rows = [];
+  let x = 0, p = 1;
+  for (let i=0; i<raw.length; i++) {
+    const prior = a*x + 10*(1-a), priorP = a*a*p + Q;
+    x = prior;
+    p = priorP;
+    const steps = [];
+    // 一拍只预测一次。副本沿用 A 的更新结果，不再次推进时间。
+    const used = (i===1 && mode==='zero') ? 0 : raw[i];
+    const count = (i===0 && mode==='dup') ? 2 : 1;
+    for (let j=0; j<count; j++) {
+      const before = x, beforeP = p;
+      const nu = used===null ? null : used-before;
+      const K = used===null ? null : beforeP/(beforeP+R);
+      if (used!==null) {
+        x = before + K*nu;
+        p = (1-K)*beforeP;
+      }
+      const bad = j===1 || (i===1 && mode==='zero');
+      const label = j===1 ? 'A 副本' : ['2 分','4 分','6 分'][i];
+      steps.push({time:(i+1)*2, label, bad, before, beforeP, used, nu, K, x, p});
+    }
+    rows.push({time:(i+1)*2, raw:raw[i], prior, priorP, nu:steps[0].nu, K:steps[0].K, x, p, steps});
+  }
+  return rows;
+}
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  const num = value => value===null ? '—' : value.toFixed(4).replace('-','−');
+  const signed = value => value===null ? '—' : (value>0 ? '+' : '') + num(value);
+  const modes = {base:'保留空白',zero:'错填零',dup:'重复用 A'};
+  const radios = Array.from(document.querySelectorAll('input[name="mode"]'));
+  const quiz = Array.from(document.querySelectorAll('[data-choice]'));
+  const prompt = $('answer').textContent;
+  function draw(rows, mode) {
+    const X = n=>43+n*136, Y = t=>192-t*32;
+    let svg = '<title>第六分钟估计温升 '+num(rows[2].x)+' 度</title>';
+    svg += '<g font-size="15" fill="#476374"><text x="9" y="16">温升 / °C</text>';
+    for (let i=0;i<=5;i++) {
+      svg += '<path stroke="#d9e5e3" d="M43 '+Y(i)+'H470"/><text x="28" y="'+(Y(i)+5)+'" text-anchor="end">'+i+'</text>';
+    }
+    for (let i=0;i<=3;i++) {
+      svg += '<text x="'+X(i)+'" y="219" text-anchor="middle">'+(i*2)+' 分</text>';
+    }
+    svg += '</g><circle cx="43" cy="192" r="4.4" fill="#00786F"/>';
+    rows.forEach((row,i)=>{
+      const x = X(i+1), prev = i===0 ? 0 : rows[i-1].x;
+      const y = Y(row.x), before = Y(row.prior);
+      svg += '<path fill="none" stroke="#476374" stroke-width="2" stroke-dasharray="6 4" d="M'+X(i)+' '+Y(prev)+' L'+x+' '+before+'"/>';
+      svg += '<path stroke="#00786F" stroke-width="4" d="M'+x+' '+before+'V'+y+'"/>';
+      svg += '<circle cx="'+x+'" cy="'+before+'" r="7.5" fill="white" stroke="#476374" stroke-width="1.8"/>';
+      svg += '<circle cx="'+x+'" cy="'+y+'" r="4.9" fill="#00786F"/>';
+      const labelX = x-14, labelY = y-before>16 ? y-6 : Math.min(before,y)-8;
+      svg += '<text fill="#00786F" font-size="16" font-weight="600" text-anchor="end" x="'+labelX+'" y="'+labelY+'">'+row.x.toFixed(2)+'</text>';
+      if (row.raw!==null) {
+        const z = Y(row.raw);
+        svg += '<path stroke="#B24622" stroke-width="1.2" d="M'+x+' '+z+'h11"/>';
+        svg += '<path fill="#B24622" d="M'+(x+15)+' '+(z-5)+'l5 5 -5 5 -5 -5Z"/>';
+      } else if (mode==='zero') {
+        svg += '<path stroke="#B24622" stroke-width="3" d="M'+(x+10)+' 187l10 10m0 -10l-10 10"/>';
+      }
+    });
+    $('plot').innerHTML = svg;
+    $('invented').hidden = mode!=='zero';
+  }
+  function ledger(rows) {
+    const columns = rows.flatMap(row=>row.steps);
+    const lines = [
+      ['修正前',s=>num(s.before)],['方差 P⁻',s=>num(s.beforeP)],
+      ['采用值',s=>s.used===null ? '缺测' : s.used.toFixed(1)],
+      ['新息 ν',s=>signed(s.nu)],
+      ['增益 K',s=>s.K===null ? '—' : num(s.K)+'<span class="bar"><em style="width:'+(s.K*100)+'%"></em></span>'],
+      ['修正后',s=>num(s.x)],['方差 P⁺',s=>num(s.p)]
+    ];
+    let html = '<table aria-label="每拍的修正明细"><thead><tr><th scope="col">时刻</th>';
+    for (const s of columns) html += '<th scope="col" class="'+(s.bad?'bad':'')+'">'+s.label+'</th>';
+    html += '</tr></thead><tbody>';
+    for (const [label,value] of lines) {
+      html += '<tr><th scope="row">'+label+'</th>';
+      for (const step of columns) {
+        const cls = step.bad ? 'bad' : (label==='新息 ν'||label==='增益 K') ? 'focus' : '';
+        html += '<td class="'+cls+'">'+value(step)+'</td>';
+      }
+      html += '</tr>';
+    }
+    $('ledger').innerHTML = html+'</tbody></table>';
+  }
+  function render() {
+    const mode = radios.find(r=>r.checked).value;
+    const q = +$('Q').value, r = +$('R').value;
+    const rows = simulate(mode,q,r), first = rows[0].steps[0], last = rows[2];
+    $('qv').textContent = q.toFixed(2);
+    $('rv').textContent = r.toFixed(2);
+    $('end').textContent = num(20+last.x);
+    $('rise').textContent = num(last.x);
+    $('variance').textContent = num(last.p);
+    draw(rows,mode);
+    ledger(rows);
+    $('explain').className = mode==='base' ? 'callout' : 'callout alert';
+    $('explain').textContent = mode==='base'
+      ? '第 4 分钟没有读数，预测和估计重合。保留温升 '+num(rows[1].x)+' 度，方差 '+num(rows[1].p)+'。'
+      : mode==='zero'
+        ? '填 0 相当于声称室温回到 20 °C。这个虚构的读数把第 4 分钟的温升估计从 '+num(rows[1].prior)+' 拉到 '+num(rows[1].x)+' 度。'
+        : '同一份 A 包在第 2 分钟用两次。报告方差从 '+num(first.p)+' 进一步压到 '+num(rows[0].p)+'，实际上没有多出一次采样。';
+    $('math').textContent = '首拍读到 A 时，新息为 2.2 − '+num(first.before)+' ≈ '+num(first.nu)+' 度，增益为 '+num(first.K)+'。估计向上修正 '+num(first.nu*first.K)+' 度。固定 Q 调高 R，首拍新息保持不变，增益减小。'+(mode==='dup'?'表中 A 副本与左列同在第 2 分钟。':'');
+    $('compare').innerHTML = Object.entries(modes).map(([key,name])=>{
+      const results=simulate(key,q,r);
+      return '<tr class="'+(key===mode?'on':'')+'"><th scope="row">'+name+'</th><td>'+num(results[0].p)+'</td><td>'+num(results[2].x)+'</td><td>'+num(results[2].p)+'</td></tr>';
+    }).join('');
+  }
+  radios.forEach(r=>r.addEventListener('change',render));
+  ['Q','R'].forEach(id=>$(id).addEventListener('input',render));
+  quiz.forEach(button=>button.addEventListener('click',()=>{
+    quiz.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    const intro={skip:'若是漏测，才会保留方差 1。',half:'答对了。',exact:'测量仍有误差，方差不会清零。'};
+    $('answer').textContent = intro[button.dataset.choice]+'新息为 4 − 4 = 0，增益为 1/(1 + 1) = 0.5。温升仍是 4 度，但独立的观测把方差降到 (1 − 0.5) × 1 = 0.5。';
+  }));
+  $('reset').addEventListener('click',()=>{
+    $('base').checked=true;
+    $('Q').value='0.04';
+    $('R').value='0.25';
+    $('details').open=false;
+    quiz.forEach(b=>b.setAttribute('aria-pressed','false'));
+    $('answer').textContent=prompt;
+    render();
+  });
+  render();
+}
+</script>
+</body>
+</html>

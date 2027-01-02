@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>半秒里的两种误差 · 回归基本功 03.3</title>
+<style>
+:root{--ink:#132e43;--teal:#00786f;--rust:#b24622;--quiet:#486375;--pale:#e5f4f0;--mist:#f2f6f6;--line:#cddddd;--warm:#fff2e8}
+*{box-sizing:border-box}
+body{margin:0;background:#fafbf8;color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:92%;max-width:1100px;margin:auto}
+header{background:var(--ink);color:white;padding:22px 0}
+.eyebrow{font-size:13px;font-weight:650;color:#8de2cf;letter-spacing:.09em}
+header a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;letter-spacing:normal}
+h1,h2,figure,p{margin:0}
+h1{font-size:clamp(25px,3.5vw,37px);line-height:1.35;margin:9px 0}
+h2{font-size:20px;line-height:1.45}
+h2 i{font:normal 650 14px system-ui;color:var(--teal);margin-right:11px}
+header p{color:#d0e3e8;font-size:15px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+main{padding-top:20px}
+.top,.pair{display:grid;grid-template-columns:minmax(315px,4.45fr) minmax(0,7fr);gap:20px}
+.pair{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.panel{padding:20px;border:1px solid var(--line);border-radius:12px;background:white;min-width:0}
+.next{margin-top:20px}
+.hint,figcaption,footer{font-size:14px;color:var(--quiet)}
+.hint{margin-top:8px}
+button,input{font:inherit;color:inherit}
+button,input[type=range],summary,label[for]{cursor:pointer}
+button{border-radius:6px;border:1px solid #a8bfbe;background:white;font-size:14px;font-weight:580;padding:6px 10px;min-height:36px}
+button:hover{border-color:var(--teal);color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible{outline:3px solid #cf793d;outline-offset:3px}
+.control{padding-top:13px;margin-top:12px;border-top:1px solid var(--line);font-size:15px}
+output{color:var(--teal);font-weight:700}
+input[type=range]{display:block;width:100%;height:26px;margin:6px 0;accent-color:var(--teal)}
+.buttons{display:flex;gap:6px;flex-wrap:wrap}
+.buttons button{flex:1;padding:5px 6px;white-space:nowrap}
+.summary{margin:13px 0 1px;font-size:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.summary b{font-size:clamp(19px,2.3vw,26px);font-weight:590;display:block;line-height:1.4}
+.original{color:var(--rust)}
+.linear{color:var(--teal)}
+#plot{width:100%;height:auto;display:block;max-height:264px}
+#readout{padding:10px 12px;margin-top:12px;background:var(--mist);font-size:14px}
+.delta{display:grid;grid-template-columns:160px 1fr 132px;align-items:center;column-gap:14px}
+.delta b{text-align:right;font-size:20px;font-weight:610}
+.delta span{font-size:15px;font-weight:600}
+.delta svg{width:100%;height:38px;display:block}
+#arrows{margin:12px 0 8px}
+.delta:last-child{border-top:1px solid var(--line);padding-top:4px}
+.callout{border-left:3px solid var(--teal);padding:10px 13px;background:var(--pale);font-size:15px;margin-top:12px}
+.warm{background:var(--warm);border-color:var(--rust)}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:15px}
+summary{color:var(--teal);font-weight:620}
+details p{margin-top:7px}
+.formula{font:1.12em/1.6 "Times New Roman",serif}
+table{border-collapse:collapse;width:100%;margin-top:13px;table-layout:fixed;font-size:15px;text-align:right}
+th,td{padding:6px 5px;border-bottom:1px solid #e1ebec}
+th:first-child{text-align:center;width:14%}
+th{font-weight:560}
+thead{background:var(--mist)}
+tr[aria-current=true]{background:var(--pale);color:var(--teal);font-weight:650}
+.quiz p{margin:10px 0 12px;font-size:15px}
+#answer{color:var(--quiet)}
+footer{padding:16px 0 24px}
+@media(max-width:830px){
+.top,.pair{grid-template-columns:1fr;gap:14px}
+.panel{padding:16px}
+main{padding-top:14px}
+.next{margin-top:14px}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+}
+@media(max-width:600px){
+.wrap{width:94%}
+.panel{padding:14px 12px}
+header{padding:18px 6px}
+header p{font-size:14px}
+h2{font-size:18px}
+h2 i{margin-right:8px}
+.sliders{display:block}
+.control{font-size:14px}
+.summary{font-size:clamp(11px,3.2vw,14px);gap:2px}
+.summary b{font-size:clamp(16px,4.8vw,22px)}
+.delta{grid-template-columns:auto 1fr;column-gap:6px}
+.delta b{font-size:17px}
+.delta svg{grid-row:2;grid-column:1/-1;height:27px}
+.delta span{font-size:14px}
+.delta+.delta{margin-top:6px}
+table{font-size:clamp(11px,3.2vw,15px)}
+th,td{padding:7px 2px}
+.callout,details,.quiz p{font-size:14px}
+}
+@media print{
+body,header{color:var(--ink);background:white}
+header p,.eyebrow{color:var(--quiet)}
+.wrap{width:100%}.panel,table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="line eyebrow"><span>回归基本功　/　03.3　半秒里的两种误差</span><a href="../03-现代控制论/State-Space-28.pdf#page=86">第 11 章 · 第 9–10 节 ↗</a></div>
+<h1>多走四步，为什么反而离得更远？</h1>
+<p>让同一个旋钮走半秒。先从四步切到八步，比较欧拉终点到两条曲线的距离。三条轨迹都由方程算出，没有接入相机或实测数据。</p>
+</div></header>
+<main class="wrap">
+<noscript>请在浏览器中启用 JavaScript。计算和作图均可离线完成。</noscript>
+<div class="top">
+<section class="panel">
+<div class="line"><h2><i>01</i>把半秒分成几步</h2><button type="button" id="reset">恢复例题</button></div>
+<p class="hint">从正上方附近出发，保持平衡输入 4，输入偏差为零。三条路线的初速度都是 0.2 弧度/秒。</p>
+<div class="sliders">
+<div class="control">
+<div class="line"><label for="steps">欧拉步数 n</label><output id="count" for="steps"></output></div>
+<input id="steps" type="range" min="1" max="32" value="4" step="1">
+<div class="buttons" role="group" aria-label="直接选择步数">
+<button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="4">4</button><button type="button" data-n="8">8</button><button type="button" data-n="16">16</button><button type="button" data-n="32">32</button>
+</div>
+</div>
+<div class="control">
+<div class="line"><label for="angle">初始角度偏差 d₀</label><output id="initial" for="angle"></output></div>
+<input id="angle" type="range" min="2" max="10" value="10" step="1">
+<div class="buttons" role="group" aria-label="直接选择初始角度偏差">
+<button type="button" data-d="10">原题 0.10</button><button type="button" data-d="2">换起点 0.02</button>
+</div>
+</div>
+</div>
+<p id="readout"></p>
+</section>
+<figure class="panel">
+<h2><i>02</i>看半秒后的角度偏差</h2>
+<div class="summary" aria-live="polite" aria-atomic="true">
+<div class="original">━ 原方程 D<b id="D"></b></div>
+<div class="linear">┄ 线性解 L<b id="L"></b></div>
+<div>● 欧拉 E<sub>n</sub><b id="E"></b></div>
+</div>
+<svg id="plot" viewBox="0 0 540 252" role="img" aria-label="三条轨迹的角度偏差随时间变化"></svg>
+<figcaption>上方三个数的单位都是弧度。橙线由原方程细分求解，绿虚线由线性方程直接算出。深蓝点是线性欧拉每步的存档，细线只连接存档。</figcaption>
+</figure>
+</div>
+<section class="panel next">
+<h2><i>03</i>从原方程的终点出发，把两段差值接起来</h2>
+<p class="hint">把 D 放在中间的竖线上。先从 D 走到 L，再从 L 走到 E<sub>n</sub>。向右为正，向左为负。三行共用同一刻度，数字以弧度计。</p>
+<div id="arrows" aria-live="polite" aria-atomic="true"></div>
+<p class="hint" id="scale"></p>
+<p class="callout" id="explain" role="status"></p>
+<details id="method">
+<summary>展开计算方法，复核原方程的参考值</summary>
+<p>三条路线都用 <span class="formula">d′ = v</span>，时间以秒计。原方程保留 <span class="formula">v′ = −v + 4(1 − cos d)</span>。在每个小区间上，用经典四阶龙格库塔法同时更新角度和速度。橙线取半秒分成 512 份的结果，每四份画一个点。</p>
+<p>线性化后只剩 <span class="formula">v′ = −v</span>。指数解给出 <span class="formula">d(t) = d₀ + 0.2(1 − e<sup>−t</sup>)</span>。欧拉法则取 <span class="formula">h = 0.5/n</span>，用上一步的两个旧值同时更新 <span class="formula">d ← d + hv</span> 和 <span class="formula">v ← v − hv</span>。</p>
+<p id="validation"></p>
+<p>原方程比线性方程多出的加速度项始终非负。速度差从零开始，乘上正的积分因子后不会减小，故角度差 D − L 也不会为负。推导见第 11 章第 10 节。</p>
+</details>
+</section>
+<div class="pair next">
+<section class="panel">
+<h2><i>04</i>对照同一起点的各步数</h2>
+<p class="hint">当前行以浅绿标出。所有角度与误差均以弧度计，先用未舍入的值相减，最后显示六位小数。</p>
+<table aria-label="各步数的欧拉终点、步进误差与总误差">
+<thead><tr><th scope="col">步数</th><th scope="col">E<sub>n</sub></th><th scope="col">E<sub>n</sub> − L</th><th scope="col">E<sub>n</sub> − D</th></tr></thead>
+<tbody id="compare"></tbody>
+</table>
+<p id="contrast" class="hint"></p>
+</section>
+<section class="panel quiz">
+<h2><i>05</i>换个起点，结论还一样吗？</h2>
+<p>原题从 0.10 弧度出发。现在改成 0.02 弧度，把四步和八步各算一次。哪次离原方程的终点更近？</p>
+<div class="buttons" role="group" aria-label="选择答案">
+<button type="button" data-answer="4" aria-pressed="false">四步</button>
+<button type="button" data-answer="8" aria-pressed="false">八步</button>
+<button type="button" data-answer="same" aria-pressed="false">一样近</button>
+</div>
+<p id="answer" role="status">先猜，再对照表中最后一列的绝对值。选答案不会改变上面的起点。</p>
+<button type="button" id="trial">载入 0.02 弧度，先走四步</button>
+</section>
+</div>
+<footer>《状态空间、观测与估计》 · 第 11 章　/　教学模拟，离线运行</footer>
+</main>
+<script>
+"use strict";
+const T = 0.5, V0 = 0.2;
+const presets = [1, 2, 4, 8, 16, 32];
+
+function fine(d0, parts, nonlinear = true) {
+  const dt = T / parts;
+  const rhs = (d,v) => [v, -v + (nonlinear ? 4 * (1 - Math.cos(d)) : 0)];
+  let d = d0, v = V0;
+  const points = [[0, d]];
+  for (let i = 1; i <= parts; ++i) {
+    const [a,b] = rhs(d, v);
+    const [c,e] = rhs(d + dt*a/2, v + dt*b/2);
+    const [f,g] = rhs(d + dt*c/2, v + dt*e/2);
+    const [j,k] = rhs(d + dt*f, v + dt*g);
+    d += dt * (a + 2*c + 2*f + j) / 6;
+    v += dt * (b + 2*e + 2*g + k) / 6;
+    if (i % 4 === 0) points.push([dt*i, d]);
+  }
+  return {d,v,points};
+}
+function reference(d0) {
+  if (!Number.isFinite(d0) || d0 < 0.02 || d0 > 0.1) throw new RangeError("角度超出实验范围");
+  const full = fine(d0,512), coarse = fine(d0,256), check = fine(d0,512,false);
+  const linear = full.points.map(([t]) => [t, d0 - V0 * Math.expm1(-t)]);
+  const L = linear[linear.length-1][1];
+  const checkError = Math.max(Math.abs(L-check.d), Math.abs(V0*Math.exp(-T)-check.v));
+  return {d0, D:full.d, L, coarse:coarse.d, checkError, curve:full.points, linear};
+}
+function run(ref,n) {
+  if (!Number.isInteger(n) || n < 1 || n > 32) throw new RangeError("步数必须在 1 到 32 之间");
+  const h = T / n, points = [[0,ref.d0]];
+  let d = ref.d0, v = V0;
+  for (let i = 1; i <= n; ++i) {
+    d += h*v;
+    v -= h*v;
+    points.push([i*h,d]);
+  }
+  return {n, h, points, E:d, step:d-ref.L, model:ref.L-ref.D, total:d-ref.D};
+}
+function signed(x) {
+  const value = Math.abs(x).toFixed(6);
+  return (Number(value) === 0 ? "" : x < 0 ? "−" : "+") + value;
+}
+function plot(ref,row) {
+  const X = t => 58 + 920*t, Y = d => 196 - 1580*(d-ref.d0);
+  let svg = '<title>半秒内的角度偏差，初始值 '+ref.d0.toFixed(2)+' 弧度，欧拉走 '+row.n+' 步</title>';
+  svg += '<g font-size="16" fill="#486375"><text x="2" y="18">角度偏差 / 弧度</text><text x="288" y="247" text-anchor="middle">时间 / 秒</text>';
+  for (let i=0; i<=5; i++) {
+    const d = ref.d0 + i/50, x = X(i/10), y = Y(d);
+    svg += '<path stroke="#d9e5e3" d="M58 '+y+'H518"/><text x="47" y="'+(y+5)+'" text-anchor="end">'+d.toFixed(2)+'</text>';
+    svg += '<text x="'+x+'" y="222" text-anchor="middle">'+(i/10).toFixed(1)+'</text>';
+  }
+  svg += '</g>';
+  function trace(name,points,style) {
+    return '<polyline data-series="'+name+'" fill="none" '+style+' points="'+points.map(([t,d])=>X(t).toFixed(3)+','+Y(d).toFixed(3)).join(' ')+'"/>';
+  }
+  svg += trace('D',ref.curve,'stroke="#b24622" stroke-width="3.5"');
+  svg += trace('L',ref.linear,'stroke="#00786f" stroke-width="3" stroke-dasharray="7 5"');
+  svg += trace('E',row.points,'stroke="#132e43" stroke-width="1.4"');
+  for (const [t,d] of row.points) {
+    svg += '<circle cx="'+X(t)+'" cy="'+Y(d)+'" r="'+(row.n>16?2.5:3.6)+'" fill="#132e43" stroke="white" stroke-width="0.85"><title>'+t.toFixed(5)+' 秒，'+d.toFixed(6)+' 弧度</title></circle>';
+  }
+  return svg;
+}
+function arrows(row) {
+  // 每条箭头以相同的横坐标表示同一个值。小于一个箭头宽的差值按真实长度收短。
+  const span = Math.max(0.005, Math.abs(row.total)*1.1, Math.abs(row.model)*1.1);
+  const x = d => 50 + d*50/span;
+  const parts = [
+    ['原模型到线性解', '模型误差　L − D', 0, row.model, row.model, '#b24622'],
+    ['线性解到欧拉', '步进误差　Eₙ − L', row.model, row.total, row.step, '#00786f'],
+    ['原模型到欧拉', '总误差　Eₙ − D', 0, row.total, row.total, '#132e43']
+  ];
+  const html = parts.map(([title,label,start,end,value,color])=>{
+    const a = x(start), b = x(end);
+    const tip = Math.sign(b-a) * Math.min(Math.abs(b-a)*0.7, 1.7);
+    let s = '<div class="delta" style="color:'+color+'"><span>'+label+'</span>';
+    s += '<svg aria-hidden="true" viewBox="0 0 100 20" preserveAspectRatio="none"><title>'+title+'</title>';
+    s += '<path stroke="#dce6e6" stroke-width=".4" d="M0 10H100M0 7V13M25 7V13M75 7V13M100 7V13"/>';
+    s += '<path stroke="#799699" stroke-width=".35" d="M50 0V20"/>';
+    s += '<path fill="'+color+'" data-start="'+a+'" data-end="'+b+'" d="M'+a+' 8H'+(b-tip)+'V5L'+b+' 10L'+(b-tip)+' 15V12H'+a+'Z"/></svg>';
+    return s+'<b>'+signed(value)+'</b></div>';
+  }).join('');
+  return {html,span};
+}
+function explain(row) {
+  const side = row.total < 0 ? '小于' : '大于';
+  const ratio = (100 * Math.min(-row.model, row.step) / Math.max(-row.model, row.step)).toFixed(1);
+  return '模型误差向左，步进误差向右。较小的一项抵消了较大一项的 '+ratio+'%。走 '+row.n+' 步后，欧拉终点'+side+'原方程的参考值，差 '+Math.abs(row.total).toFixed(6)+' 弧度。';
+}
+
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  const nButtons = Array.from(document.querySelectorAll('[data-n]'));
+  const dButtons = Array.from(document.querySelectorAll('[data-d]'));
+  const quiz = Array.from(document.querySelectorAll('[data-answer]'));
+  const prompt = $('answer').textContent;
+  let ref;
+  function render() {
+    const d0 = Number($('angle').value)/100, n = Number($('steps').value);
+    if (!ref || ref.d0 !== d0) ref = reference(d0);
+    const row = run(ref,n);
+    $('initial').textContent = d0.toFixed(2)+' 弧度';
+    $('angle').setAttribute('aria-valuetext',$('initial').textContent);
+    $('count').textContent = n+' 步';
+    $('steps').setAttribute('aria-valuetext',$('count').textContent);
+    nButtons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));
+    dButtons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.d===Number($('angle').value))));
+    $('readout').textContent = '每步 0.5 ÷ '+n+' ≈ '+row.h.toFixed(6)+' 秒。调步数只影响欧拉法。改起点会让三条轨迹一起重算。';
+    $('D').textContent = ref.D.toFixed(6);
+    $('L').textContent = ref.L.toFixed(6);
+    $('E').textContent = row.E.toFixed(6);
+    $('plot').innerHTML = plot(ref,row);
+    const bars = arrows(row);
+    $('arrows').innerHTML = bars.html;
+    $('scale').textContent = '横轴以 D 为零点，每一格约 '+(bars.span/2).toFixed(6)+' 弧度。切换步数时刻度会自动调整。';
+    $('explain').textContent = explain(row);
+    $('explain').className = row.total < 0 ? 'callout warm' : 'callout';
+    $('validation').textContent = '当前起点下，分成 256 份得到 '+ref.coarse.toFixed(10)+' 弧度，512 份得到 '+ref.D.toFixed(10)+' 弧度。去掉余弦修正项再用 512 份复算，末角度与末速度分别按弧度和弧度每秒计，与指数解相减后，两个绝对差中较大的约为 '+ref.checkError.toExponential(2)+'。步长减半后数值接近，仍需误差界才能严格保证末位。';
+    const four = Math.abs(run(ref,4).total), eight = Math.abs(run(ref,8).total);
+    $('contrast').textContent = '四步与八步的总误差绝对值分别为 '+four.toFixed(6)+' 和 '+eight.toFixed(6)+' 弧度。八步的步进误差更小，'+(four<eight?'但四步离原方程的终点更近。':'同时也更接近原方程的终点。');
+    const counts = presets.includes(n) ? presets : [...presets,n].sort((a,b)=>a-b);
+    $('compare').innerHTML = counts.map(m=>{
+      const r = run(ref,m);
+      return '<tr aria-current="'+(m===n)+'"><th scope="row">'+m+'</th><td>'+r.E.toFixed(6)+'</td><td>'+signed(r.step)+'</td><td>'+signed(r.total)+'</td></tr>';
+    }).join('');
+  }
+  function set(n,d) {
+    $('steps').value = String(n);
+    $('angle').value = String(d);
+    render();
+  }
+  $('angle').addEventListener('input',render);
+  $('steps').addEventListener('input',render);
+  nButtons.forEach(b=>b.addEventListener('click',()=>set(b.dataset.n,$('angle').value)));
+  dButtons.forEach(b=>b.addEventListener('click',()=>set($('steps').value,b.dataset.d)));
+  quiz.forEach(button=>button.addEventListener('click',()=>{
+    const other = reference(.02);
+    const four = run(other,4), eight = run(other,8);
+    quiz.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    const intro = button.dataset.answer==='8' ? '答对了。' : '再比一次绝对值。';
+    $('answer').textContent = intro+'起点为 0.02 时，模型误差仅 '+signed(four.model)+' 弧度。四步的总误差为 '+signed(four.total)+'，八步为 '+signed(eight.total)+' 弧度。八步更近。原题中四步的优势来自抵消，换起点后就消失了。';
+  }));
+  $('trial').addEventListener('click',()=>{
+    set(4,2);
+    $('steps').focus();
+  });
+  $('reset').addEventListener('click',()=>{
+    $('method').open = false;
+    quiz.forEach(b=>b.setAttribute('aria-pressed','false'));
+    $('answer').textContent = prompt;
+    set(4,10);
+  });
+  render();
+}
+</script>
+</body>
+</html>

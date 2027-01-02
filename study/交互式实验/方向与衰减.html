@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方向与衰减 · 回归基本功 03.3</title>
+<style>
+:root{--ink:#132e43;--teal:#00786f;--rust:#b24622;--quiet:#486375;--pale:#e5f4f0;--mist:#f2f6f6;--line:#cddddd;--warm:#fff2e8}
+*{box-sizing:border-box}
+body{margin:0;background:#fafbf8;color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:92%;max-width:1100px;margin:auto}
+header{background:var(--ink);color:white;padding:22px 0}
+.eyebrow{font-size:13px;font-weight:650;color:#8de2cf;letter-spacing:.09em}
+header a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;letter-spacing:normal}
+h1,h2,figure,p{margin:0}
+h1{font-size:clamp(25px,3.5vw,37px);line-height:1.35;margin:9px 0}
+h2{font-size:20px;line-height:1.45}
+h2 i{font:normal 650 14px system-ui;color:var(--teal);margin-right:11px}
+header p{color:#d0e3e8;font-size:15px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+main{padding-top:20px}
+.top,.pair{display:grid;grid-template-columns:minmax(315px,4.45fr) minmax(0,7fr);gap:20px}
+.pair{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.panel{padding:20px;border:1px solid var(--line);border-radius:12px;background:white;min-width:0}
+.next{margin-top:20px}
+.hint,figcaption,footer{font-size:14px;color:var(--quiet)}
+.hint{margin-top:8px}
+button,input{font:inherit;color:inherit}
+button,input[type=range],summary,label[for]{cursor:pointer}
+button{border-radius:6px;border:1px solid #a8bfbe;background:white;font-size:14px;font-weight:580;padding:6px 10px;min-height:40px}
+button:disabled{cursor:default;opacity:.5}
+button:not(:disabled):hover{border-color:var(--teal);color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible{outline:3px solid #cf793d;outline-offset:3px}
+.control{padding-top:13px;margin-top:12px;border-top:1px solid var(--line);font-size:15px}
+output{color:var(--teal);font-weight:700}
+input[type=range]{display:block;width:100%;height:26px;margin:6px 0;accent-color:var(--teal)}
+.buttons{display:flex;gap:6px;flex-wrap:wrap}
+.buttons button{flex:1;padding:5px 6px;white-space:normal}
+.callout{border-left:3px solid var(--teal);padding:10px 13px;background:var(--pale);font-size:15px;margin-top:12px}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:15px}
+summary{color:var(--teal);font-weight:620}
+details p{margin-top:7px}
+.formula{font:1.12em/1.6 "Times New Roman",serif}
+table{border-collapse:collapse;width:100%;margin-top:13px;table-layout:fixed;font-size:15px;text-align:right}
+th,td{padding:6px 5px;border-bottom:1px solid #e1ebec}
+th:first-child{text-align:center;width:14%}
+th{font-weight:560}
+thead{background:var(--mist)}
+tr[aria-current=true]{background:var(--pale);color:var(--teal);font-weight:650}
+.quiz p{margin:10px 0 12px;font-size:15px}
+#answer{color:var(--quiet)}
+footer{padding:16px 0 24px}
+@media(max-width:830px){
+.top,.pair{grid-template-columns:1fr;gap:14px}
+.panel{padding:16px}
+main{padding-top:14px}
+.next{margin-top:14px}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+}
+@media(max-width:600px){
+.wrap{width:94%}
+.panel{padding:14px 12px}
+header{padding:18px 6px}
+header p{font-size:14px}
+h2{font-size:18px}
+h2 i{margin-right:8px}
+.sliders{display:block}
+.control{font-size:14px}
+table{font-size:clamp(11px,3.2vw,15px)}
+th,td{padding:7px 2px}
+.callout,details,.quiz p{font-size:14px}
+}
+@media print{
+body,header{color:var(--ink);background:white}
+header p,.eyebrow{color:var(--quiet)}
+.wrap{width:100%}.panel,table{break-inside:avoid}
+}
+#setups{margin-top:14px}
+#setups span{display:block;font-weight:450;font-size:13px}
+#plot{display:block;width:100%;height:auto;user-select:none}
+#handle{cursor:grab;touch-action:none}
+#handle:active{cursor:grabbing}
+.key{display:flex;flex-wrap:wrap;gap:3px 15px;font-size:14px;margin-top:8px}
+.fixed{color:var(--teal)}
+.fades{color:var(--rust)}
+#state{font-size:16px;font-weight:630;color:var(--teal)}
+.bounds{display:flex;justify-content:space-between;line-height:1;color:var(--quiet);font-size:13px}
+.controls{margin-top:12px}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
+.card{border-top:3px solid currentColor;padding:10px 12px;background:var(--mist);font-size:14px}
+.card.fixed{background:var(--pale)}
+.card.fades{background:var(--warm)}
+.card b{display:block;font-size:clamp(18px,2vw,23px);line-height:1.6;overflow-wrap:anywhere}
+#sum{font-size:18px;line-height:1.5;text-align:center;margin-top:16px}
+#record th:first-child{width:12%}
+#record th:last-child{width:24%}
+#record th,#record td{white-space:nowrap}
+#record tfoot{background:var(--mist)}
+#record tr[aria-current=true] th{border-left:3px solid var(--teal)}
+@media(max-width:830px){.control:last-child{grid-column:1/-1}}
+@media(max-width:600px){
+.cards{grid-template-columns:1fr;gap:8px}
+.card{display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center;padding:7px 10px}
+.card b{grid-column:2;grid-row:1/3;font-size:16px}
+#state,.card,#setups span,.key{font-size:13px}
+#sum{font-size:16px}
+#record{font-size:clamp(10px,3vw,14px)}
+#record th,#record td{padding:7px 1px}
+#plot{margin:0 -6px;width:calc(100% + 12px)}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="line eyebrow"><span>回归基本功　/　03.3　方向与衰减</span><a href="../03-现代控制论/State-Space-28.pdf#page=101">第 13 章 · 第 1–6 节 ↗</a></div>
+<h1>从同一格松手，最后停在哪里？</h1>
+<p>旋钮在正上方附近运动。甲、乙、丙都从第 4 格出发，只改变初速度。先猜落点，再看哪一支箭头留在原地，哪一支每拍缩短一半。</p>
+</div></header>
+<main class="wrap">
+<noscript>请在浏览器中启用 JavaScript。所有计算与图形均可离线使用。</noscript>
+<div class="top">
+<section class="panel">
+<div class="line"><h2><i>01</i>选一份存档</h2><button id="reset" type="button">恢复例题</button></div>
+<div id="setups" class="buttons" role="group" aria-label="选择起点，保留当前拍数">
+<button type="button" data-preset="A">甲<span>（4，0）</span></button>
+<button type="button" data-preset="B">乙<span>（4，−4）</span></button>
+<button type="button" data-preset="C">丙<span>（4，2）</span></button>
+</div>
+<div class="sliders">
+<div class="control">
+<div class="line"><label for="D">起始角度偏差 D₀</label><output id="dText" for="D"></output></div>
+<input type="range" id="D" min="-4" max="4" value="4" step="1">
+<div class="bounds"><span>−4 格</span><span>0</span><span>4 格</span></div>
+</div>
+<div class="control">
+<div class="line"><label for="W">起始角速度 W₀</label><output id="wText" for="W"></output></div>
+<input type="range" id="W" min="-4" max="4" value="2" step="1">
+<div class="bounds"><span>−4 格</span><span>0</span><span>4 格</span></div>
+</div>
+<div class="control">
+<div class="line"><label for="k">观察到第几拍</label><output id="kText" for="k"></output></div>
+<input type="range" id="k" min="0" max="6" value="2" step="1">
+<div class="buttons controls">
+<button id="back" type="button">退一拍</button><button id="next" type="button">进一拍</button><button id="six" type="button">看第六拍</button>
+</div>
+</div>
+</div>
+<p class="hint">每拍 ln 2 秒，约 0.6931 秒。D 每格为 0.01 弧度，W 每格为 0.01 弧度/秒。可拖动图中空心圆，或用方向键调节上面的滑块。</p>
+</section>
+<figure class="panel">
+<div class="line"><h2><i>02</i>沿着状态点找落脚处</h2><span id="state" aria-live="polite"></span></div>
+<div class="key"><span>○ 起点　● 各拍</span><span class="fixed">□ 极限位置</span><span class="fades">◆ 当前拍</span></div>
+<svg id="plot" viewBox="0 0 584 340" aria-labelledby="plotTitle plotDesc" role="img"></svg>
+<figcaption>横轴 D，纵轴 W。横竖每小格均为 1。青箭头从原点指向落点，橙箭头从落点指向当前拍。灰虚线经过原点，方向为 (1, −1)。靠近落点时，几个标记可能重叠。</figcaption>
+<p class="callout" id="interpret"></p>
+</figure>
+</div>
+<section class="panel next">
+<h2><i>03</i>把当前这一拍拆成两支箭头</h2>
+<div class="cards" aria-live="polite" aria-atomic="true">
+<div class="card fixed"><span>保留方向 r₁ = (1, 0)</span><b id="fixed"></b><span>系数 D₀ + W₀</span></div>
+<div class="card fades"><span>减半方向 r₂ = (1, −1)</span><b id="fades"></b><span>系数 −W₀ × 2<sup>−k</sup></span></div>
+<div class="card"><span>两支箭头相加</span><b id="combined"></b><span id="camera"></span></div>
+</div>
+<p id="sum"></p>
+<p class="hint" id="distance"></p>
+<details id="method"><summary>展开模型、两把尺和计算范围</summary>
+<p>保留维持驱动 4，附加输入为零，只研究正上方附近的线性化自由运动。角度偏差 d 与速度 v 满足 d′ = v，v′ = −v，时间用秒。每隔 ln 2 秒记录一次，速度剩一半。把两栏分别换成格数，每拍按旧值同时更新 D ← D + W/2，W ← W/2。</p>
+<p>两行相加可知 D + W 不变。用 (1, 1) 去读状态，就得到不变的系数。用 (0, −1) 去读，得到每拍减半的系数。它们分别沿 r₁、r₂ 放回去，才是当前状态。两条方向不垂直，不能直接把横坐标 D 当作第一条的系数。</p>
+<p>状态图的距离在格数坐标内计算。换了刻度，长度也会变。相机一栏由线性观测 y = −0.5D 推出，单位为毫米。本页是教学模型计算，没有实测数据。滑块范围只用于演示，不能据此断言实际装置在这一范围内的误差。</p>
+</details>
+</section>
+<div class="pair next">
+<section class="panel">
+<h2><i>04</i>用不变量核对每一拍</h2>
+<p class="hint">浅绿行是当前拍。最后一行给出无限多拍后的极限。相机读数的单位为毫米，D 和 W 用各自的格数。</p>
+<table id="record" aria-label="六拍状态及极限"><thead><tr><th scope="col">拍号</th><th scope="col">D</th><th scope="col">W</th><th scope="col">D + W</th><th scope="col">相机</th></tr></thead>
+<tbody id="ledger"></tbody><tfoot id="limit"></tfoot>
+</table>
+</section>
+<section class="panel quiz">
+<h2><i>05</i>直线轨迹就是特征方向吗？</h2>
+<p>单看丙的记录，从 (4, 2) 走到 (5, 1)，再走到 (5.5, 0.5)。三点连成一条直线。起点向量 (4, 2) 是特征向量吗？</p>
+<div class="buttons" role="group" aria-label="选择判断">
+<button type="button" data-answer="yes" aria-pressed="false">是</button>
+<button type="button" data-answer="no" aria-pressed="false">否</button>
+<button type="button" data-answer="unknown" aria-pressed="false">资料不足</button>
+</div>
+<p id="answer" role="status">先比较两栏从起点到第一拍各乘了几倍。</p>
+<button type="button" id="trial">回到丙的第二拍</button>
+<p class="hint">再试一次，把 D₀ 调到 −2，W₀ 保留 2。第一拍过后，两栏是否都乘了同一个数？</p>
+</section>
+</div>
+<footer>《状态空间、观测与估计》 · 第 13 章　/　教学模拟，离线运行</footer>
+</main>
+<script>
+'use strict';
+const presets = {A:[4,0], B:[4,-4], C:[4,2]};
+const grid = {x:292,y:160,unit:30};
+function num(value,places=7) {
+  return String(Number(value.toFixed(places))).replace('-','−');
+}
+function pair(d,w) { return '('+num(d)+', '+num(w)+')' }
+function simulate(d,w,k) {
+  if (![d,w,k].every(Number.isInteger) || Math.abs(d)>4 || Math.abs(w)>4 || k<0 || k>6)
+    throw new RangeError('起点两栏均为 −4 到 4 的整数，拍号为 0 到 6 的整数');
+  const rows=[], c1=d+w;
+  let D=d, W=w;
+  for(let i=0;i<=6;i++) {
+    rows.push({D,W,y:-D/2});
+    D+=W/2;
+    W/=2;
+  }
+  const c2=-w*2**(-k);
+  return {d,w,k,c1,c2,rows,now:rows[k],seconds:Math.LN2*k};
+}
+function snap(px,py) {
+  const clamp = x => Math.max(-4,Math.min(4,Math.round(x)));
+  return [clamp((px-grid.x)/grid.unit),clamp((grid.y-py)/grid.unit)];
+}
+function graph(z) {
+  const X=d=>grid.x+grid.unit*d, Y=w=>grid.y-grid.unit*w;
+  const {d,w,k,c1,rows,now}=z;
+  const ink='#132e43', teal='#00786f', rust='#b24622';
+  let svg='<title id="plotTitle">第 '+k+' 拍的两条方向分解</title>';
+  svg+='<desc id="plotDesc">从 '+pair(d,w)+' 出发，当前 '+pair(now.D,now.W)+'，极限 '+pair(c1,0)+'。</desc>';
+  svg+='<g stroke="#dce8e7" stroke-width="1">';
+  for(let j=-8;j<=8;j++) svg+='<path d="M'+X(j)+' 40V280"/>';
+  for(let j=-4;j<=4;j++) svg+='<path d="M52 '+Y(j)+'H532"/>';
+  svg+='</g><g fill="#486375" font-size="19" text-anchor="middle">';
+  for(let j=-8;j<=8;j+=2) svg+='<text x="'+X(j)+'" y="310">'+num(j)+'</text>';
+  for(let j=-4;j<=4;j+=2) svg+='<text x="26" y="'+(Y(j)+6)+'">'+num(j)+'</text>';
+  svg+='<text x="565" y="166">D</text><text x="292" y="19">W</text></g>';
+  svg+='<path d="M43 160H548M292 288V27" stroke="#708998" stroke-width="1.6"/>';
+  svg+='<path d="M172 40L412 280" stroke="#708998" stroke-dasharray="6 6" stroke-width="2"/>';
+  // Both axes use the same pixel scale. A short arrowhead shrinks with the vector.
+  function arrow(key,x0,y0,x1,y1,color) {
+    const len=Math.hypot(x1-x0,y1-y0);
+    if(!len) return '';
+    const dx=(x1-x0)/len, dy=(y1-y0)/len, tip=Math.min(13,len*.44);
+    const a=x1-dx*tip,b=y1-dy*tip,r=tip*.52;
+    return '<g data-vector="'+key+'"><line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y1+'" stroke="'+color+'" stroke-width="4"/>'+
+      '<polygon fill="'+color+'" points="'+x1+','+y1+' '+(a-dy*r)+','+(b+dx*r)+' '+(a+dy*r)+','+(b-dx*r)+'"/></g>';
+  }
+  if(w) svg+='<line x1="'+X(d)+'" y1="'+Y(w)+'" x2="'+X(c1)+'" y2="160" stroke="'+rust+'" opacity=".52" stroke-width="2.4" stroke-dasharray="5 4"/>';
+  svg+=arrow('steady',X(0),Y(0),X(c1),Y(0),teal);
+  svg+=arrow('decay',X(c1),Y(0),X(now.D),Y(now.W),rust);
+  svg+='<rect data-limit="true" x="'+(X(c1)-8)+'" y="152" width="16" height="16" stroke="'+teal+'" fill="none" stroke-width="3"/>';
+  for(let i=0;i<=k;++i) {
+    const {D,W}=rows[i];
+    svg+='<circle data-beat="'+i+'" cx="'+X(D)+'" cy="'+Y(W)+'" r="4.8" fill="'+ink+'" stroke="white" stroke-width="1.3"><title>第 '+i+' 拍 '+pair(D,W)+'</title></circle>';
+  }
+  svg+='<path data-now="true" fill="'+rust+'" stroke="white" stroke-width="1.4" d="M'+X(now.D)+' '+Y(now.W)+'m0 -7l7 7 -7 7 -7 -7Z"/>';
+  svg+='<circle fill="none" stroke="'+ink+'" stroke-width="2.6" cx="'+X(d)+'" cy="'+Y(w)+'" r="11.5"/>';
+  svg+='<circle id="handle" cx="'+X(d)+'" cy="'+Y(w)+'" r="35" fill="transparent"><title>拖动起点，两栏各限 −4 到 4 格</title></circle>';
+  return svg;
+}
+function interpret(z) {
+  if(z.w===0) return z.d===0 ? '起点就是原点，两个系数都为零。零向量没有方向，不能用它判断特征值。'
+    : '初速度为零。只有水平方向的分量，所有拍都落在起点 '+pair(z.d,0)+'。';
+  if(z.c1===0) return '两栏之和为零。水平分量消失，状态沿过原点的斜线每拍缩短一半。任意有限拍仍未到达原点。';
+  return '每拍 W 减半，D 逐渐'+(z.w>0?'增大':'减小')+'。所有点都在 D + W = '+num(z.c1)+' 上。这条线和灰虚线平行，落点为 '+pair(z.c1,0)+'。';
+}
+function record(i,D,W,y,active) {
+  return '<tr aria-current="'+active+'"><th scope="row">'+i+'</th><td>'+num(D)+'</td><td>'+num(W)+'</td><td>'+num(D+W)+'</td><td>'+num(y)+'</td></tr>';
+}
+if(typeof document!=='undefined') {
+  const $=id=>document.getElementById(id);
+  const choices=Array.from(document.querySelectorAll('[data-preset]'));
+  const quiz=Array.from(document.querySelectorAll('[data-answer]'));
+  const prompt=$('answer').textContent, svg=$('plot');
+  function render() {
+    const z=simulate(+$('D').value,+$('W').value,+$('k').value);
+    const {d,w,k,c1,c2,now}=z;
+    for(const btn of choices) {
+      const [x,v]=presets[btn.dataset.preset];
+      btn.setAttribute('aria-pressed',String(x===d && v===w));
+    }
+    $('dText').textContent=num(d)+' 格';
+    $('wText').textContent=num(w)+' 格';
+    $('kText').textContent='第 '+k+' 拍 · '+num(z.seconds,4)+' 秒';
+    $('back').disabled=k===0;
+    $('next').disabled=k===6;
+    $('six').disabled=k===6;
+    $('state').textContent='第 '+k+' 拍 '+pair(now.D,now.W);
+    svg.innerHTML=graph(z);
+    $('interpret').textContent=interpret(z);
+    $('fixed').textContent=num(c1)+' × r₁';
+    $('fades').textContent=num(c2)+' × r₂';
+    $('combined').textContent=pair(now.D,now.W);
+    $('camera').textContent='相机 '+num(now.y)+' 毫米';
+    $('sum').textContent=pair(c1,0)+' + '+pair(c2,-c2)+' = '+pair(now.D,now.W);
+    const toOrigin=Math.hypot(now.D,now.W), toLimit=Math.hypot(now.D-c1,now.W);
+    $('distance').textContent='按图上格数计算，当前点离原点约 '+num(toOrigin,5)+' 格，离极限位置约 '+num(toLimit,5)+' 格。'+
+      (w ? '后一段距离每拍减半。' : '两支箭头都不再变化。');
+    $('ledger').innerHTML=z.rows.map(({D,W,y},i)=>record(i,D,W,y,i===k)).join('');
+    $('limit').innerHTML=record('极限',c1,0,-c1/2,false);
+  }
+  function set(d,w,k) {
+    $('D').value=String(d);$('W').value=String(w);$('k').value=String(k);render();
+  }
+  function move(delta) {
+    set(+$('D').value,+$('W').value,Math.max(0,Math.min(6,+$('k').value+delta)));
+  }
+  for(const key of ['D','W','k']) $(key).addEventListener('input',render);
+  for(const b of choices) b.addEventListener('click',()=>set(...presets[b.dataset.preset],+$('k').value));
+  $('back').addEventListener('click',()=>move(-1));
+  $('next').addEventListener('click',()=>move(1));
+  $('six').addEventListener('click',()=>move(6));
+  let drag=null;
+  svg.addEventListener('pointerdown',e=>{
+    if(e.target.id!=='handle' || e.button!==0 || drag!==null) return;
+    e.preventDefault();
+    svg.setPointerCapture(e.pointerId);
+    drag=e.pointerId;
+  });
+  svg.addEventListener('pointermove',e=>{
+    if(e.pointerId!==drag) return;
+    const transform=svg.getScreenCTM();
+    if(!transform) return;
+    const p=svg.createSVGPoint();
+    p.x=e.clientX; p.y=e.clientY;
+    const local=p.matrixTransform(transform.inverse());
+    const [d,w]=snap(local.x,local.y);
+    if(d!==+$('D').value || w!==+$('W').value) set(d,w,+$('k').value);
+  });
+  for(const event of ['pointerup','pointercancel','lostpointercapture']) {
+    svg.addEventListener(event,e=>{if(e.pointerId===drag) drag=null});
+  }
+  for(const b of quiz) b.addEventListener('click',()=>{
+    quiz.forEach(button=>button.setAttribute('aria-pressed',String(button===b)));
+    $('answer').textContent=(b.dataset.answer==='no'?'答对了。':'只看第一拍就能排除。')+
+      '第一栏从 4 到 5，乘了 5/4。第二栏从 2 到 1，乘了 1/2。两栏找不到同一个倍数。丙沿 D + W = 6 运动，这条线没有经过原点。';
+  });
+  $('trial').addEventListener('click',()=>{ set(4,2,2); $('W').focus() });
+  $('reset').addEventListener('click',()=>{
+    $('method').open=false;
+    quiz.forEach(b=>b.setAttribute('aria-pressed','false'));
+    $('answer').textContent=prompt;
+    set(4,2,2);
+  });
+  render();
+}
+</script>
+</body>
+</html>

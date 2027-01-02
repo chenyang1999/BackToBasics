@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快门间隔与速度 · 回归基本功 03.3</title>
+<style>
+:root{--ink:#132e43;--teal:#00786f;--rust:#b24622;--quiet:#486375;--pale:#e5f4f0;--line:#cddddd;--warm:#fff2e8}
+*{box-sizing:border-box}
+body{margin:0;background:#fafbf8;color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:92%;max-width:1100px;margin:auto}
+header{background:var(--ink);color:white;padding:20px 0}
+header a{color:#a3eadb;text-underline-offset:4px;font-size:14px}
+header p{color:#d0e3e8}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(25px,3.5vw,37px);line-height:1.35;margin:8px 0}
+h2{font-size:20px} h3{font-size:16px}
+main{padding:20px 0}
+.panel{padding:18px;border:1px solid var(--line);border-radius:12px;background:white;min-width:0}
+.layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;margin-top:16px}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.hint,figcaption{color:var(--quiet);font-size:14px}
+.buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+button,input{font:inherit;color:inherit}
+button{border-radius:6px;border:1px solid #a8bfbe;background:white;font-size:14px;padding:6px 10px;min-height:42px;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+input[type=range]{display:block;width:100%;margin:4px 0;height:30px;accent-color:var(--teal)}
+:focus-visible{outline:3px solid #cf793d;outline-offset:3px}
+output{color:var(--teal);font-weight:700}
+svg{display:block;width:100%;height:auto}
+figcaption{display:flex;gap:5px 14px;flex-wrap:wrap}
+.teal{color:var(--teal)} .rust{color:var(--rust)}
+table{margin:8px 0;width:100%;border-collapse:collapse;text-align:right}
+th,td{font-size:15px;padding:5px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+fieldset{margin:12px 0 0;padding:0;border:0;min-width:0}
+legend{font-weight:650;padding:0}
+fieldset label{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.biases{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.callout{border-left:3px solid var(--teal);padding:8px 10px;background:var(--pale);margin-top:10px}
+.callout[data-state=warning]{border-color:var(--rust);background:var(--warm)}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+summary{cursor:pointer;color:var(--teal);font-weight:650}
+.formula{margin-top:5px;overflow-wrap:anywhere}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.panel{padding:14px}.wrap{width:94%}}
+@media(max-width:400px){th,td,fieldset label{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="../03-现代控制论/State-Space-28.pdf#page=194">回到《状态空间、观测与估计》第 20 章</a>
+<h1>快门间隔与速度</h1>
+<p>两只旋钮都从两格出发。只拍两张，能分出哪只先向右摆吗？</p>
+</div></header>
+<main class="wrap">
+<section class="panel" aria-labelledby="spacing">
+<div class="bar"><h2 id="spacing"><label for="interval">第二张照片的间隔</label></h2><output id="interval-value" for="interval">250 毫秒</output></div>
+<input id="interval" type="range" min="1" max="1000" step="1" value="250">
+<div class="buttons" aria-label="间隔预设">
+<button type="button" data-ms="1" aria-pressed="false">1 毫秒</button>
+<button type="button" data-ms="125" aria-pressed="false">125 毫秒</button>
+<button type="button" data-ms="250" aria-pressed="true">250 毫秒</button>
+<button type="button" data-ms="490" aria-pressed="false">490 毫秒</button>
+<button type="button" data-ms="500" aria-pressed="false">500 毫秒</button>
+<button type="button" data-ms="750" aria-pressed="false">750 毫秒</button>
+<button type="button" data-ms="1000" aria-pressed="false">1000 毫秒</button>
+</div>
+</section>
+<div class="layout">
+<figure class="panel">
+<h2>一秒内的刻度</h2>
+<svg id="plot" viewBox="0 0 470 287" role="img" aria-labelledby="plot-title plot-desc">
+<title id="plot-title">两条轨迹与两次快门</title>
+<desc id="plot-desc">青线是甲，橙色虚线是乙，竖线标出两次快门。</desc>
+<g fill="none" stroke="#dce7e8">
+<path d="M48 27H436 M48 81H436 M48 135H436 M48 189H436 M48 243H436"/>
+<path d="M48 27V243 M145 27V243 M242 27V243 M339 27V243 M436 27V243"/>
+</g>
+<g fill="#486375" font-size="14" text-anchor="middle">
+<text x="28" y="19">格</text>
+<text x="32" y="32">4</text><text x="32" y="86">2</text><text x="32" y="140">0</text>
+<text x="30" y="194">−2</text><text x="30" y="248">−4</text>
+<text x="48" y="268">0</text><text x="145" y="268">250</text><text x="242" y="268">500</text>
+<text x="339" y="268">750</text><text x="433" y="268">1000</text><text x="424" y="285">毫秒</text>
+</g>
+<path d="M48 27V243" stroke="#132e43" stroke-width="2"/>
+<line id="shutter" x1="145" x2="145" y1="27" y2="243" stroke="#132e43" stroke-dasharray="3 4" stroke-width="2"/>
+<path id="curve-a" fill="none" stroke="#00786f" stroke-width="3"/>
+<path id="curve-b" fill="none" stroke="#b24622" stroke-width="3" stroke-dasharray="8 4"/>
+<circle cx="48" cy="81" r="5" fill="#132e43"/>
+<circle id="dot-b" r="7" fill="white" stroke="#b24622" stroke-width="3"/>
+<circle id="dot-a" r="4.5" fill="#00786f"/>
+</svg>
+<figcaption><span class="teal">实线 · 甲，先向右</span><span class="rust">虚线 · 乙，先向左</span><span>圆点 · 理想读数</span></figcaption>
+</figure>
+<section class="panel" aria-labelledby="photos">
+<h2 id="photos">两张照片</h2>
+<p class="hint">甲的初速度约为 +18.850 格/秒，乙约为 −18.850 格/秒。</p>
+<table>
+<thead><tr><th scope="col">读数（格）</th><th scope="col">第 1 张 · 0 毫秒</th><th scope="col" id="second-time">第 2 张 · 250 毫秒</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="teal">甲</th><td>2.0000</td><td id="true-a">3.0000</td></tr>
+<tr><th scope="row" class="rust">乙</th><td>2.0000</td><td id="true-b">−3.0000</td></tr>
+<tr><th scope="row">带偏差的甲</th><td id="read-first">2.0000</td><td id="read-second">3.0000</td></tr>
+</tbody>
+</table>
+<fieldset>
+<legend>给甲的两笔读数各加一点偏差</legend>
+<p class="hint">每笔可在 ±0.01 格内调整。</p>
+<div class="biases">
+<div><label for="bias-first">第一张 <output id="bias-first-value" for="bias-first">0 格</output></label>
+<input id="bias-first" type="range" value="0" min="-100" max="100" step="1"></div>
+<div><label for="bias-second">第二张 <output id="bias-second-value" for="bias-second">0 格</output></label>
+<input id="bias-second" type="range" value="0" min="-100" max="100" step="1"></div>
+</div>
+<div class="buttons"><button id="flip" type="button">试最不利于辨向的偏差</button><button id="reset" type="button">清零偏差</button></div>
+</fieldset>
+<div class="callout" id="result" data-state="normal">
+<p>反解初速度 <output id="velocity"></output></p>
+<p>最大绝对速度误差 <output id="bound"></output></p>
+<p id="status" aria-live="polite"></p>
+</div>
+<details>
+<summary>两笔怎样反解初速度</summary>
+<p class="formula">令 θ = ωh，ω = 2π 弧度/秒，h 用秒。第一笔估计初位置，第二笔扣去初位置的贡献。先求 q̂₀ = (y₁ − y₀ cos θ)/sin θ，单位是格。因为 q = v/ω，再乘 ω 得到初速度 v̂₀。</p>
+<p class="formula">两笔各可偏 ε = 0.01 格。初速度误差上界为 εω(1 + |cos θ|)/|sin θ|。在 500 或 1000 毫秒，第二张只重复对初位置的约束，反解与误差上界公式都不适用。</p>
+</details>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+const OMEGA = 2 * Math.PI;
+const EPSILON = .01;
+const TRUE_SPEED = 3 * OMEGA;
+
+function angleAt(ms) {
+  // 在题设的四分之一秒网格上使用精确值，尤其不能拿浮点残差当作半圈信息。
+  if (ms % 250 === 0) {
+    const quarter = ms / 250;
+    return {s: [0, 1, 0, -1, 0][quarter], c: [1, 0, -1, 0, 1][quarter]};
+  }
+  const theta = OMEGA * ms / 1000;
+  return {s: Math.sin(theta), c: Math.cos(theta)};
+}
+
+function solve(ms, err0 = 0, err1 = 0) {
+  if (!Number.isInteger(ms) || ms < 1 || ms > 1000) throw new RangeError('间隔须为 1 至 1000 毫秒的整数');
+  if (![err0, err1].every(e => Number.isFinite(e) && Math.abs(e) <= EPSILON)) {
+    throw new RangeError('每笔偏差至多 0.01 格');
+  }
+  const {s, c} = angleAt(ms);
+  const a = 2 * c + 3 * s;
+  const b = 2 * c - 3 * s;
+  const y0 = 2 + err0;
+  const y1 = a + err1;
+  const singular = s === 0;
+  const speed = singular ? null : OMEGA * (y1 - y0 * c) / s;
+  const bound = singular ? null : EPSILON * OMEGA * (1 + Math.abs(c)) / Math.abs(s);
+  return {s, c, a, b, y0, y1, singular, speed, bound};
+}
+
+function leastFavorable(ms) {
+  const {s, c} = angleAt(ms);
+  return [Math.sign(s) * Math.sign(c) * EPSILON, -Math.sign(s) * EPSILON];
+}
+
+function mount(doc) {
+  const el = id => doc.getElementById(id);
+  const interval = el('interval');
+  const first = el('bias-first');
+  const second = el('bias-second');
+  const shortcuts = Array.from(doc.querySelectorAll('[data-ms]'));
+  const x = ms => 48 + 388 * ms / 1000;
+  const y = p => 135 - 27 * p;
+  const units = (n, digits, unit = '') => (Number(n.toFixed(digits)) === 0 ? (0).toFixed(digits) : n.toFixed(digits))
+    .replace('-', '−') + unit;
+
+  function curve(direction) {
+    return Array.from({length: 201}, (_, i) => {
+      const ms = 5 * i;
+      const {s, c} = angleAt(ms);
+      return (i === 0 ? 'M' : 'L') + x(ms).toFixed(2) + ' ' + y(2 * c + direction * 3 * s).toFixed(2);
+    }).join(' ');
+  }
+  el('curve-a').setAttribute('d', curve(1));
+  el('curve-b').setAttribute('d', curve(-1));
+
+  function render() {
+    const ms = Number(interval.value);
+    const err0 = Number(first.value) / 10000;
+    const err1 = Number(second.value) / 10000;
+    const data = solve(ms, err0, err1);
+    const {a, b, y0, y1, singular, speed, bound, c} = data;
+    const intervalText = ms + ' 毫秒';
+    interval.setAttribute('aria-valuetext', intervalText);
+    el('interval-value').textContent = intervalText;
+    el('second-time').textContent = '第 2 张 · ' + intervalText;
+    for (const key of shortcuts) key.setAttribute('aria-pressed', String(Number(key.dataset.ms) === ms));
+    for (const [control, bias] of [[first, err0], [second, err1]]) {
+      const display = units(bias, 4, ' 格');
+      control.setAttribute('aria-valuetext', display);
+      el(control.id + '-value').textContent = display;
+    }
+    const shot = x(ms);
+    const shutter = el('shutter');
+    shutter.setAttribute('x1', shot);
+    shutter.setAttribute('x2', shot);
+    for (const [id, reading] of [['dot-a', a], ['dot-b', b]]) {
+      const dot = el(id);
+      dot.setAttribute('cx', shot);
+      dot.setAttribute('cy', y(reading));
+    }
+    for (const [id, reading] of [['true-a', a], ['true-b', b], ['read-first', y0], ['read-second', y1]]) {
+      el(id).textContent = units(reading, 4);
+    }
+    el('velocity').textContent = singular ? '不可辨' : units(speed, 3, ' 格/秒');
+    el('bound').textContent = singular ? '无有限上界' : units(bound, 3, ' 格/秒');
+    el('flip').disabled = singular;
+    let status = '在 ±0.01 格的误差内，甲仍能判为先向右。';
+    if (singular) {
+      const relation = c < 0 ? '互为相反数' : '相同';
+      status = '整半圈：两张理想读数' + relation + '，甲乙留下同一对照片。';
+    } else if (speed < 0) {
+      status = '方向翻转：甲原本先向右，这两笔却推得先向左。';
+    } else if (bound >= TRUE_SPEED) {
+      status = '仅凭两笔的位置误差上限，无法保证判对方向。';
+    }
+    el('status').textContent = status;
+    el('result').dataset.state = singular || bound >= TRUE_SPEED ? 'warning' : 'normal';
+  }
+  for (const input of [interval, first, second]) input.addEventListener('input', render);
+  for (const button of shortcuts) button.addEventListener('click', () => {
+    interval.value = button.dataset.ms;
+    render();
+  });
+  el('flip').addEventListener('click', () => {
+    const [err0, err1] = leastFavorable(Number(interval.value));
+    first.value = Math.round(err0 * 10000);
+    second.value = Math.round(err1 * 10000);
+    render();
+  });
+  el('reset').addEventListener('click', () => {
+    first.value = 0;
+    second.value = 0;
+    render();
+  });
+  render();
+}
+
+if (typeof document !== 'undefined') mount(document);
+</script>
+</body>
+</html>

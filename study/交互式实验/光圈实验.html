@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光圈实验 · 回归基本功</title>
+<style>
+:root{--navy:#09233c;--ink:#142f47;--muted:#486376;--teal:#00786f;--rust:#ad431c;--line:#d6e2e5;--pale:#e6f4f0;--paper:#f3f6f6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit;font-variant-numeric:tabular-nums}button{border:1px solid #becfd5;background:white;border-radius:7px;cursor:pointer;padding:7px 13px;min-height:42px;font-size:14px;font-weight:600;touch-action:manipulation}
+button:hover{border-color:var(--teal);color:var(--teal)}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e7893b;outline-offset:2px}button.accent,button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+input[type=number]{border:1px solid #b2c6ce;background:white;width:86px;border-radius:6px;padding:5px 7px;text-align:right}input[type=range]{display:block;width:100%;height:28px;margin:4px 0 0;cursor:pointer;accent-color:var(--teal)}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(29px,4vw,43px);letter-spacing:.035em;font-weight:670;line-height:1.25}h2{font-size:clamp(22px,3vw,30px);line-height:1.4}h3{font-size:18px}p{margin-top:8px}small,.small,figcaption,.hint{color:var(--muted);font-size:14px}.wrap{width:min(1100px,calc(100% - 48px));margin:auto}
+header{background:linear-gradient(110deg,#03172b,var(--navy));color:white}header .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;padding-block:28px}header p{color:#cfdee6;margin:7px 0 0;font-size:15px}.series{letter-spacing:.15em;color:#8bdacc;font-weight:600;font-size:13px;margin-bottom:8px}.dial{width:195px;flex:none}
+nav{background:white;border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:22px}nav button{border:0;border-radius:0;padding:14px 3px;font-size:16px;color:var(--muted);border-bottom:3px solid transparent}nav button[aria-pressed=true]{background:white;color:var(--teal);border-color:var(--teal)}
+main{padding:27px 0 20px}.intro{margin-bottom:20px}.intro p{color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(288px,330px) minmax(0,1fr);gap:20px;align-items:start}.panel{padding:22px 24px;background:white;border:1px solid var(--line);border-radius:13px;min-width:0}.head,.ctrl>div,.between{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.control h3{padding-bottom:3px}.ctrl{margin-top:16px}.ctrl label{font-size:15px;font-weight:600}.ctrl small{display:block;margin-top:2px}.rows{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.separator{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.rates{font-weight:600;color:var(--teal)}.metric{display:grid;gap:16px;grid-template-columns:1fr 1.3fr 1fr}.metric span{display:block;color:var(--muted);font-size:14px}.metric strong{display:block;white-space:nowrap;font-size:clamp(21px,2.25vw,29px);font-weight:680;line-height:1.45;letter-spacing:-.025em}.metric strong.teal,.teal{color:var(--teal)}.metric strong.smallNum{font-size:20px;line-height:1.9}.metric strong.rust,.rust{color:var(--rust)}.chart{width:100%;display:block;margin-top:12px;overflow:visible;font-family:inherit}.key{display:flex;flex-wrap:wrap;gap:5px 18px;margin:14px 0 0;font-size:13px;color:var(--muted)}.key span{display:flex;align-items:center;gap:6px}.key i{display:inline-block;width:17px;border-top:3px solid}.key .dash{border-top-style:dashed}.decision{border-left:3px solid var(--teal);background:var(--pale);margin-top:16px;padding:12px 16px}.decision.warn{background:#fff1e9;border-color:var(--rust)}.decision p{margin-top:2px;font-size:15px}.notice{color:var(--rust);font-size:14px}.hint{margin-top:15px}.hint b{color:var(--ink)}details{margin-top:18px;border-top:1px solid var(--line);padding-top:13px;font-size:14px}summary{font-weight:650;cursor:pointer;color:var(--teal)}.formula{background:var(--paper);padding:9px 11px;font-family:ui-monospace,"SF Mono",Consolas,monospace;overflow-wrap:anywhere;line-height:1.8;font-size:13px}.method{display:flex;margin:8px 0;gap:6px}.method button{flex:1;padding:7px 4px}footer{margin-bottom:24px;text-align:center;font-size:13px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:280px minmax(0,1fr);gap:14px}.panel{padding:18px}.wrap{width:calc(100% - 32px)}.metric{grid-template-columns:1fr 1fr;gap:10px}.metric .wide{grid-column:1/-1;grid-row:2}.metric strong.smallNum{font-size:21px;line-height:1.35}.dial{width:150px}}
+@media(max-width:730px){.grid{grid-template-columns:minmax(0,1fr)}.control{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.control .wide{grid-column:1/-1}.ctrl,.control .rows,.control .hint,.control .separator{margin:0}.control .separator{padding-top:8px}.ctrl>div{gap:3px}.intro p{font-size:15px}.intro{margin-bottom:13px}main{padding-top:18px}.dial{display:none}header .wrap{padding-block:20px}nav .wrap{gap:14px}nav button{font-size:15px;padding:10px 2px}.panel{padding:16px}.metric{grid-template-columns:1fr 1.4fr 1fr}.metric .wide{grid-row:auto;grid-column:auto}input[type=number]{width:76px}.ctrl small{font-size:13px}.control .small{font-size:13px}.control .rows button{padding:6px 9px}.control .rows{gap:6px}}
+@media(max-width:530px){.wrap{width:calc(100% - 24px)}.metric{grid-template-columns:1fr 1fr;gap:10px}.metric .wide{grid-column:1/-1;grid-row:2}.ctrl>div{display:block}.ctrl label{display:block;font-size:14px;margin-bottom:3px}.ctrl input[type=number]{width:100%}.control{gap:12px}.key{gap:5px 10px}.decision{padding:11px 12px}.key span{font-size:12px}.decision p{font-size:14px}.metric span{font-size:13px}.panel{padding:14px}nav button{font-size:14px}.series{font-size:12px}}
+@media(max-width:350px){nav button{font-size:13px}nav .wrap{gap:5px}.wrap{width:calc(100% - 16px)}.control{gap:9px}.ctrl label{font-size:13px}.method button{font-size:13px}}
+@media print{header{background:none;color:var(--navy)}header p,.series{color:var(--ink)}nav,.dial,button,input[type=range]{display:none}.grid{display:block}.panel{margin-bottom:12px;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div><div class="series">回归基本功　/　离散结构、概率与实验</div><h1>光圈实验</h1><p>转动旋钮，停在青区。多一圈提示，能多帮几人首次通关？</p></div>
+<svg class="dial" viewBox="0 0 204 108" aria-hidden="true">
+<g fill="none"><path d="M16 96 A86 86 0 0 1 188 96" stroke="#456075" stroke-width="8"/>
+<path d="M111 10.47 A86 86 0 0 1 177 53.9" stroke="#52d3bb" stroke-width="10"/>
+<path d="M26 96 A76 76 0 0 1 178 96" stroke="#7994a2" stroke-dasharray="1 7.5" stroke-width="5"/>
+<circle cx="145" cy="22" r="18" stroke="#88eed4" stroke-width="1.5"/><circle cx="145" cy="22" r="13" stroke="#88eed4" stroke-width="1" opacity=".55"/>
+<path d="M102 96L145 22" stroke="#ff9865" stroke-width="4" stroke-linecap="round"/><circle cx="145" cy="22" r="4" fill="#ff9865"/><circle cx="102" cy="96" r="8" stroke="#adf4e3" stroke-width="3" fill="#102c46"/></g></svg>
+</div></header>
+<nav aria-label="选择实验"><div class="wrap">
+<button id="showAB" aria-controls="ab" aria-pressed="true">第 36 章　比较两版</button>
+<button id="showCover" aria-controls="cover" aria-pressed="false">第 28 章　区间覆盖率</button>
+</div></nav>
+<noscript>请在浏览器中启用 JavaScript。实验在本地运行，不联网。</noscript>
+<main class="wrap">
+<section id="ab" aria-labelledby="abTitle">
+<div class="intro"><h2 id="abTitle">看出了差别，就值得发布吗？</h2>
+<p>A 只显示指针，B 进入青区后点亮光圈。两组随机等分，每位新人只算第一次。先用教材中的 800 人合成数据试一遍。</p></div>
+<div class="grid">
+<aside class="panel control" aria-label="设置两组实验">
+<h3 class="wide">调整实验</h3>
+<div class="ctrl"><div><label for="n">每组人数</label><input id="n" type="number" min="1" max="2000" value="400" step="1"></div><input aria-label="每组人数滑块" id="nr" type="range" min="1" max="2000" value="400"><small id="nt"></small></div>
+<div class="ctrl"><div><label for="t">发布门槛（百分点）</label><input id="t" type="number" min="0" max="50" value="5" step=".1"></div><input aria-label="发布门槛滑块" id="tr" type="range" min="0" max="50" value="5" step=".1"><small>要求区间下端严格超过门槛</small></div>
+<div class="ctrl"><div><label for="a">A　首次成功人数</label><input id="a" type="number" min="0" max="400" step="1" value="200"></div><input aria-label="普通指针首次成功人数滑块" id="ar" type="range" min="0" max="400" value="200"><small class="rates" id="at"></small></div>
+<div class="ctrl"><div><label for="b">B　首次成功人数</label><input id="b" type="number" min="0" max="400" step="1" value="240"></div><input aria-label="光圈首次成功人数滑块" id="br" type="range" min="0" max="400" value="240"><small class="rates" id="bt"></small></div>
+<div class="wide rows"><button id="reset">教材原例</button><button id="more">每组 800 人</button><button id="tiny">小样本</button></div>
+<p class="wide small">修改人数时按原比例换算成功数，四舍五入取整。人数可输入 1 至 2000，门槛可设为 0 至 50。</p>
+</aside>
+<div class="panel">
+<div class="metric"><div><span>差值 B − A（百分点）</span><strong class="teal" id="diff"></strong></div><div class="wide"><span>95% 区间（百分点）</span><strong id="interval" class="smallNum"></strong></div><div><span>双侧 p 值</span><strong id="pval"></strong></div></div>
+<figure><div class="key"><span><i class="teal"></i>区间与点估计</span><span><i></i>无差异</span><span><i class="rust dash"></i>发布门槛</span></div>
+<svg role="img" id="abPlot" class="chart"></svg><figcaption id="abCaption"></figcaption></figure>
+<div aria-live="polite" aria-atomic="true"><div class="decision" id="verdict"><b id="outcome"></b><p id="why"></p></div></div>
+<p class="notice" id="abWarn"></p>
+<p class="hint"><b>动手试一试</b>　先恢复教材原例，只把门槛从 5 改成 3。观察哪些数字没动。再恢复原例，改为每组 800 人，看看区间下端移到了哪里。</p>
+<details><summary>一步步核算差值、区间和检验</summary>
+<p>每组人数为 n，a、b 分别是 A、B 组成功比例。区间使用两组各自的比例估计方差。</p>
+<p class="formula" id="dcalc"></p>
+<p>双侧检验先假设两组成功概率相同，合并两组估计共同概率 q。Φ 表示标准正态分布的累计概率。</p><p class="formula" id="zcalc"></p>
+<p>这是两组独立二项样本的大样本近似。区间用未合并标准误，检验用合并标准误，临界处两者偶尔会给出不同判断。本实验按双侧 p &lt; 0.05 且区间下端超过预设门槛作发布判断，比较时使用未舍入的数。</p>
+<p>两组的成功与失败实测人数、零假设下的期望人数均至少 10 人，作为近似的经验检查。少于 10 或存在边界时，暂停自动判断。调参数只为比较假想方案，实际检验应提前固定样本量、分析方法和门槛。</p>
+</details>
+</div></div></section>
+<section id="cover" hidden aria-labelledby="coTitle">
+<div class="intro"><h2 id="coTitle">95% 的区间，每次都能罩住真值吗？</h2><p>改看一个版本。固定真实通关概率，每一批都重新招募同样多的独立新人。横线是一批人算出的区间，深蓝竖线标出真值。</p></div>
+<div class="grid">
+<aside class="panel control" aria-label="设置重复抽样">
+<h3 class="wide">设置每批抽样</h3>
+<div class="ctrl"><div><label for="m">每批人数</label><input id="m" type="number" min="1" max="300" step="1" value="4"></div><input id="mr" aria-label="每批人数滑块" type="range" min="1" max="300" value="4"><small>1 至 300 人</small></div>
+<div class="ctrl"><div><label for="truth">真实通关率（%）</label><input id="truth" type="number" min="0" max="100" step="1" value="50"></div><input id="truthr" aria-label="真实通关率滑块" type="range" min="0" max="100" value="50"><small>每人独立尝试一次</small></div>
+<div class="wide"><b>区间方法</b><div class="method"><button id="wilson" aria-pressed="true">威尔逊 Wilson</button><button id="wald" aria-pressed="false">沃尔德 Wald</button></div><p class="small">切换方法会沿用同一批样本，便于逐条比较。</p></div>
+<div class="wide rows"><button id="draw1" class="accent">抽 1 批</button><button id="draw100" class="accent">再抽 100 批</button><button id="draw1k">再抽 1000 批</button></div>
+<div class="wide rows separator"><button id="four">4 人原例</button><button id="rare">接近边界</button><button id="many">100 人</button><button id="restart">从头重演</button></div>
+<p class="wide small">更改人数或真值时，按固定种子重新抽 20 批。重演保留当前参数，回到最初 20 批。</p>
+</aside>
+<div class="panel">
+<div class="metric" aria-live="polite"><div><span>模拟覆盖率</span><strong class="teal" id="mc"></strong></div><div class="wide"><span>覆盖批数 / 总批数</span><strong id="counts" class="smallNum"></strong></div><div><span>精确枚举覆盖率</span><strong id="exact"></strong></div></div>
+<figure><div class="key"><span><i class="teal"></i>覆盖</span><span><i class="rust dash"></i>漏掉</span><span><i></i>真实概率</span></div>
+<svg role="img" id="coPlot" class="chart"></svg><figcaption id="coCaption"></figcaption></figure>
+<div class="decision" id="coF"><b id="coH"></b><p id="coWhy"></p></div>
+<p class="hint"><b>动手试一试</b>　选「接近边界」，两种算法各看一次，留意成功人数为零的行。抽更多批能减小模拟误差，能不能让精确枚举的结果也改变？</p>
+<details><summary>查看最近一批的推导和枚举方法</summary><p id="last"></p><p class="formula" id="coCalc"></p>
+<p>记 x = k/n 为样本比例，k 为成功人数。取 z = 1.96。沃尔德区间用 x ± z√[x(1−x)/n]，图中把超出 0 到 1 的部分截去。威尔逊区间保留满足 n(x−q)² ≤ z²q(1−q) 的候选概率 q。</p>
+<p>精确枚举时，逐个让 k 从 0 走到 n。若对应区间含真值 p，就把二项概率 C(n,k) pᵏ(1−p)ⁿ⁻ᵏ 加入总和。端点相等也算覆盖。这里精确计算的是这套近似区间的覆盖率，覆盖率本身未必是 95%。</p>
+<p>模拟采用固定种子 2836 的伪随机数，按实际顺序保留最近 20 批。模拟覆盖率使用重演以来全部批次。不同批次的区间在变化，设定的真值始终不动。</p></details>
+</div></div></section>
+</main>
+<footer class="wrap">回归基本功　·　合成数据教学实验　·　离线计算</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), text=(id,s)=>{$(id).textContent=s};
+const fixed=(n,d=2)=>(Math.abs(n)<.5*10**(-d)?0:n).toFixed(d);
+const sign=(n,d=2)=>(n>0?'+':'')+fixed(n,d);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const pct=x=>fixed(x*100)+'%';
+const Z=1.96;
+const ab={n:400,a:200,b:240,t:5,ra:.5,rb:.6};
+const cov={m:4,truth:50,method:'wilson',hist:[],recent:[],count:0,seed:2836};
+// Stable approximation to the complementary error function for nonnegative arguments.
+function erfc(x){
+ if(x===0)return 1;
+ const t=1/(1+.5*x);
+ const h=[.17087277,-.82215223,1.48851587,-1.13520398,.27886807,-.18628806,.09678418,.37409196,1.00002368].reduce((a,v)=>a*t+v);
+ return Math.min(1,t*Math.exp(-x*x-1.26551223+t*h));
+}
+function compare(n,A,B,threshold){
+ const a=A/n,b=B/n,d=b-a,q=(A+B)/(2*n);
+ const se=Math.sqrt((a*(1-a)+b*(1-b))/n),s0=Math.sqrt(2*q*(1-q)/n);
+ const z=s0>0?d/s0:null,p=z===null?null:erfc(Math.abs(z)/Math.SQRT2);
+ const lo=d-Z*se,hi=d+Z*se,min=Math.min(A,n-A,B,n-B,(A+B)/2,n-(A+B)/2);
+ const ok=min>=10,found=ok&&p<.05,release=found&&lo-threshold/100>1e-12;
+ return {n,A,B,a,b,d,q,se,s0,z,p,lo,hi,min,ok,found,release};
+}
+function pv(p){return p===null?'未定义':p<.0001?'< 0.0001':p<.0501&&p>.0499?p.toFixed(6):p.toFixed(4)}
+function controls(key,state,onchange){
+ const field=$(key),slider=$(key+'r');
+ function commit(raw,final){
+  const low=Number(field.min),high=Number(field.max),v=Number(raw);
+  if(raw===''||!Number.isFinite(v)){
+   if(final)field.value=state[key];
+   return;
+  }
+  if(!final&&(v<low||v>high||!field.validity.valid))return;
+  const scale=field.step==='.1'?10:1;
+  const next=Math.round(clamp(v,low,high)*scale)/scale;
+  slider.value=next;
+  if(final)field.value=next;
+  if(state[key]===next)return;
+  state[key]=next;
+  onchange(key);
+ }
+ field.addEventListener('input',()=>commit(field.value,false));
+ field.addEventListener('change',()=>commit(field.value,true));
+ field.addEventListener('blur',()=>commit(field.value,true));
+ field.addEventListener('keydown',e=>{if(e.key==='Enter')field.blur()});
+ slider.addEventListener('input',()=>commit(slider.value,true));
+}
+function sync(id,val,max){
+ for(const key of [id,id+'r']){
+  const e=$(key);if(max!==undefined)e.max=max;
+  if(e!==document.activeElement||e.type==='range')e.value=val;
+ }
+}
+const ink='#142f47',teal='#00786f',rust='#ad431c',muted='#486376',line='#d6e2e5';
+function segment(x1,y1,x2,y2,stroke,width=1,dash=''){
+ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-dasharray="'+(dash||'none')+'"/>';
+}
+function txt(x,y,s,c=muted,anchor='middle',size=12){
+ return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+anchor+'">'+s+'</text>';
+}
+function dot(x,y,c,r=4){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1.2"/>'}
+function svgBox(id,height){
+ const e=$(id),w=Math.max(230,Math.round(e.getBoundingClientRect().width)||580);
+ e.setAttribute('viewBox','0 0 '+w+' '+height);e.setAttribute('height',height);return [e,w];
+}
+function plotAB(r){
+ const [el,w]=svgBox('abPlot',169),left=24,right=w-24;
+ const l=r.lo*100,h=r.hi*100,m=r.d*100,t=ab.t;
+ const low=Math.min(0,l),high=Math.max(h,t,0);
+ const raw=Math.max(4,high-low)/(w<420?3:6);
+ const step=[.5,1,2,5,10,20,25,50,100,200].find(v=>v>=raw)||200;
+ const from=Math.floor((low-.12*step)/step)*step,to=Math.ceil((high+.12*step)/step)*step;
+ const x=v=>left+(v-from)/(to-from)*(right-left);
+ let s='<rect x="'+x(t)+'" y="26" width="'+(right-x(t))+'" height="91" fill="#e6f4f0"/>';
+ for(let v=from;v<=to;v+=step){
+  s+=segment(x(v),25,x(v),120,line);
+  s+=txt(x(v),136,v>0?'+'+v:String(v),v===0?ink:muted);
+ }
+ s+=segment(left,117,right,117,muted)+segment(x(0),20,x(0),117,ink,2);
+ s+=segment(x(t),19,x(t),117,rust,2.5,'6 4');
+ s+=txt(clamp(x(t),48,w-48),13,'门槛 '+Number(t.toFixed(1)),rust);
+ const color=r.ok?teal:rust;
+ if(r.se>0){
+  s+=segment(x(l),70,x(h),70,color,5)+segment(x(l),60,x(l),80,color,2.5)+segment(x(h),60,x(h),80,color,2.5);
+ }
+ s+=dot(x(m),70,color,7)+txt(clamp(x(m),35,w-35),49,sign(m),color,'middle',14)+txt(w/2,160,'B 相对 A 的变化（百分点）');
+ el.innerHTML=s;el.setAttribute('aria-label','样本差 '+fixed(m)+' 个百分点，门槛 '+t+' 个百分点。'+$('interval').textContent);
+}
+function renderAB(){
+ const {n,a,b,t}=ab,r=compare(n,a,b,t);
+ sync('n',n);sync('t',t);sync('a',a,n);sync('b',b,n);
+ text('nt','两组合计 '+(n*2)+' 人');
+ text('at',pct(r.a)+' 通过 · '+(n-a)+' 人未过');text('bt',pct(r.b)+' 通过 · '+(n-b)+' 人未过');
+ text('diff',sign(100*r.d));text('interval',r.se>0?'['+fixed(r.lo*100)+', '+fixed(r.hi*100)+']':'不作区间判断');
+ text('pval',pv(r.p));
+ $('abWarn').hidden=r.ok;
+ $('verdict').classList.toggle('warn',!r.release);
+ if(!r.ok){
+  text('outcome','样本稀疏，暂停判定');
+  text('why',r.s0===0?'两组全胜或全败，合并标准误为零，不能进行这里的正态检验。':'至少一个格子的计数不足 10。显示的近似值只供核对公式，不能据此决定发布。');
+  text('abWarn','小样本可考虑按实际分组规则进行精确检验。切换至第 28 章，观察边界附近的覆盖问题。');
+ }else{
+  const h=r.release?'两项条件均满足，可按模拟规则发布':r.found?(r.d<0?'B 组更低，不符合发布条件':'检出差异，仍未达到发布条件'):'尚未检出差异，暂缓发布';
+  text('outcome',h);
+  const assoc=r.found?'小于':'不小于';
+  const gap=r.lo*100-t;
+  text('why','双侧 p 值'+assoc+' 0.05。区间下端为 '+fixed(r.lo*100)+' 个百分点，'+(Math.abs(gap)<1e-10?'恰好等于门槛，尚未超过。':(gap>0?'高于':'低于')+'门槛 '+fixed(Math.abs(gap),Math.abs(gap)<.01?5:2)+' 个百分点。')+(r.found?'':'证据不足时，两版仍可能存在差异。'));
+ }
+ text('abCaption',r.se===0?'两组观测方差都为零，图中只画出点估计。':'圆点表示样本差，横线为 95% 近似区间。虚线右侧达到收益要求，整条区间都要落在虚线右侧。');
+ text('dcalc','d = '+b+'/'+n+' − '+a+'/'+n+' = '+fixed(r.d,5)+'。 SE = √[(a(1−a) + b(1−b)) / '+n+'] = '+fixed(r.se,6)+'。'+(r.se>0?' 区间为 d ± 1.96 × SE，即 ['+fixed(r.lo,5)+', '+fixed(r.hi,5)+']。':' 估计方差为零，直接代入的区间退化为一个点。'));
+ text('zcalc','q = '+(a+b)+'/'+(2*n)+' = '+fixed(r.q,5)+'。 SE₀ = √[2q(1−q)/'+n+'] = '+fixed(r.s0,6)+'。'+(r.z===null?' 分母为零。':' z = d/SE₀ = '+fixed(r.z,4)+'。 双侧 p = 2[1−Φ(|z|)]，结果为 '+pv(r.p)+'。'));
+ plotAB(r);
+}
+function updateAB(key){
+ if(key==='n'){
+  ab.a=Math.round(ab.ra*ab.n);ab.b=Math.round(ab.rb*ab.n);
+ }
+ if(key==='a')ab.ra=ab.a/ab.n;
+ if(key==='b')ab.rb=ab.b/ab.n;
+ renderAB();
+}
+function preset(n,a,b,t=5){
+ Object.assign(ab,{n,a,b,t,ra:a/n,rb:b/n});renderAB();
+}
+function ci(n,k,method){
+ const x=k/n,q=Z*Z,w=method==='wilson';
+ const center=w?(x+q/(2*n))/(1+q/n):x;
+ const half=w?Z*Math.sqrt(x*(1-x)/n+q/(4*n*n))/(1+q/n):Z*Math.sqrt(x*(1-x)/n);
+ return {lo:k===0?0:Math.max(0,center-half),hi:k===n?1:Math.min(1,center+half),center,half,x};
+}
+function contains(i,p){return p>=i.lo-1e-12&&p<=i.hi+1e-12}
+function coverage(n,p,method){
+ // n ≤ 300, so all binomial coefficients fit in a finite JavaScript number.
+ let binom=1,prob=0;
+ for(let k=0;k<=n;k++){
+  if(contains(ci(n,k,method),p))prob+=binom*p**k*(1-p)**(n-k);
+  binom*=(n-k)/(k+1);
+ }
+ return clamp(prob,0,1);
+}
+function nextRandom(){
+ cov.seed=(Math.imul(1664525,cov.seed)+1013904223)>>>0;
+ return cov.seed/4294967296;
+}
+function draw(times){
+ const p=cov.truth/100;
+ for(let i=0;i<times;i++){
+  let k=0;
+  for(let j=0;j<cov.m;j++)if(nextRandom()<p)k++;
+  cov.hist[k]++;cov.count++;
+  cov.recent.push(k);if(cov.recent.length>20)cov.recent.shift();
+ }
+ renderCover();
+}
+function replay(){
+ cov.hist=Array(cov.m+1).fill(0);cov.recent=[];cov.count=0;cov.seed=2836;draw(20);
+}
+function plotCover(){
+ const [el,w]=svgBox('coPlot',318),p=cov.truth/100,left=50,right=w-14,x=v=>left+(right-left)*v;
+ let s=txt(0,14,'成功数',muted,'start',12)+txt(clamp(x(p),86,w-35),14,'真值 '+cov.truth+'%',ink);
+ for(const v of [0,.25,.5,.75,1]){
+  s+=segment(x(v),22,x(v),289,line)+txt(x(v),307,Math.round(v*100)+'%',muted,'middle',11);
+ }
+ s+=segment(x(p),20,x(p),290,ink,2);
+ const {m,method}=cov;
+ cov.recent.forEach((k,j)=>{
+  const interval=ci(m,k,method),hit=contains(interval,p),y=31+13*j,c=hit?teal:rust;
+  s+=txt(32,y+3.8,k,c,'end',11);
+  if(interval.hi>interval.lo)s+=segment(x(interval.lo),y,x(interval.hi),y,c,2.3,hit?'':'4 2');
+  s+=dot(x(interval.x),y,c,3.6);
+ });
+ el.innerHTML=s;
+ el.setAttribute('aria-label','最近 20 批，真实概率 '+cov.truth+'%。'+$('coCaption').textContent);
+}
+function renderCover(){
+ const {m,truth,count,hist,recent,method}=cov,p=truth/100;
+ sync('m',m);sync('truth',truth);
+ ['wilson','wald'].forEach(key=>$(key).setAttribute('aria-pressed',String(key===method)));
+ const hit=hist.reduce((a,f,k)=>a+(contains(ci(m,k,method),p)?f:0),0);
+ const expected=coverage(m,p,method),miss=recent.filter(k=>!contains(ci(m,k,method),p)).length;
+ text('mc',pct(hit/count));text('counts',hit+' / '+count);text('exact',pct(expected));
+ text('coCaption','最近 20 批中有 '+miss+' 批漏掉真值。圆点是各批的样本比例。新的一批排在最下方。');
+ const k=recent[recent.length-1],last=ci(m,k,method);
+ text('last','最近一批有 '+k+' 人成功，共 '+m+' 人。样本比例 '+pct(last.x)+'，区间'+(contains(last,p)?'覆盖':'漏掉')+'了真值。');
+ text('coCalc','x = '+k+'/'+m+'，中心 '+fixed(last.center,5)+'，半宽 '+fixed(last.half,5)+'。限制到 [0, 1] 后的区间为 ['+fixed(last.lo,5)+', '+fixed(last.hi,5)+']。');
+ $('coF').classList.toggle('warn',expected<.94);
+ if(m===4&&truth===50){
+  text('coH','为什么两种方法都是 87.50%？');
+  text('coWhy','4 人各有一半机会成功，共 16 种等可能记录。全胜和全败这两种都会漏掉 50%，剩下 14 种都覆盖。两种区间的端点不同，这个真值下覆盖的记录碰巧一样。');
+ }else if(p===0||p===1){
+  text('coH','真值就在边界，结果不会变');
+  text('coWhy','所有批次都'+(p===0?'没有人成功':'全员成功')+'。两种区间都包含这个端点。把真实概率往中间挪一点，再看两种方法的区别。');
+ }else{
+  text('coH','固定真值下，理论覆盖率为 '+pct(expected));
+  const warn=method==='wald'?'全胜或全败时，沃尔德区间缩成一个点。':'威尔逊区间在全胜或全败时仍有宽度。';
+  text('coWhy',warn+(Math.min(m*p,m*(1-p))<10?'预期的成功或失败人数不足 10，正态近似要格外谨慎。':'')+'即使抽得更多，模拟覆盖率接近的是当前枚举值，未必正好是 95%。');
+ }
+ plotCover();
+}
+function show(mode){
+ const first=mode==='ab';
+ $('ab').hidden=!first;$('cover').hidden=first;
+ $('showAB').setAttribute('aria-pressed',String(first));$('showCover').setAttribute('aria-pressed',String(!first));
+ first?renderAB():renderCover();
+}
+['n','t','a','b'].forEach(id=>controls(id,ab,updateAB));
+['m','truth'].forEach(id=>controls(id,cov,replay));
+$('showAB').onclick=()=>show('ab');$('showCover').onclick=()=>show('cover');
+$('reset').onclick=()=>preset(400,200,240);
+$('more').onclick=()=>preset(800,400,480);
+$('tiny').onclick=()=>preset(4,1,4);
+$('restart').onclick=replay;
+for(const n of [1,100,1000])$(n===1000?'draw1k':'draw'+n).onclick=()=>draw(n);
+for(const name of ['wilson','wald'])$(name).onclick=()=>{cov.method=name;renderCover()};
+function scenario(m,truth){Object.assign(cov,{m,truth});replay()}
+$('four').onclick=()=>scenario(4,50);$('many').onclick=()=>scenario(100,60);$('rare').onclick=()=>scenario(12,5);
+window.addEventListener('resize',()=>{if($('ab').hidden)plotCover();else plotAB(compare(ab.n,ab.a,ab.b,ab.t))});
+replay();show(location.hash==='#cover'?'cover':'ab');
+</script>
+</body>
+</html>

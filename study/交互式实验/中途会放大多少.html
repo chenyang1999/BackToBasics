@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中途会放大多少 · 回归基本功 03.3</title>
+<style>
+:root{--ink:#132e43;--teal:#00786f;--rust:#b24622;--quiet:#486375;--pale:#e5f4f0;--mist:#f2f6f6;--line:#cddddd;--warm:#fff2e8}
+*{box-sizing:border-box}
+body{margin:0;background:#fafbf8;color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:92%;max-width:1100px;margin:auto}
+header{background:var(--ink);color:white;padding:22px 0}
+.eyebrow{font-size:13px;font-weight:650;color:#8de2cf;letter-spacing:.09em}
+header a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;letter-spacing:normal}
+h1,h2,figure,p{margin:0}
+h1{font-size:clamp(25px,3.5vw,37px);line-height:1.35;margin:9px 0}
+h2{font-size:20px;line-height:1.45}
+h2 i{font:normal 650 14px system-ui;color:var(--teal);margin-right:11px}
+header p{color:#d0e3e8;font-size:15px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+main{padding-top:20px}
+.top,.pair{display:grid;grid-template-columns:minmax(315px,4.45fr) minmax(0,7fr);gap:20px}
+.pair{grid-template-columns:minmax(0,7fr) minmax(0,4.45fr)}
+.panel{padding:20px;border:1px solid var(--line);border-radius:12px;background:white;min-width:0}
+.next{margin-top:20px}
+.hint,figcaption,footer{font-size:14px;color:var(--quiet)}
+.hint{margin-top:8px}
+button,input{font:inherit;color:inherit}
+button,input[type=range],summary,label[for]{cursor:pointer}
+button{border-radius:6px;border:1px solid #a8bfbe;background:white;font-size:14px;font-weight:580;padding:6px 10px;min-height:40px}
+button:disabled{cursor:default;opacity:.5}
+button:not(:disabled):not([aria-pressed=true]):hover{border-color:var(--teal);color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible{outline:3px solid #cf793d;outline-offset:3px}
+.control{padding-top:13px;margin-top:12px;border-top:1px solid var(--line);font-size:15px}
+output{color:var(--teal);font-weight:700}
+input[type=range]{display:block;width:100%;height:26px;margin:6px 0;accent-color:var(--teal)}
+.buttons{display:flex;gap:6px;flex-wrap:wrap}
+.buttons button{flex:1;padding:5px 6px;white-space:normal}
+.callout{border-left:3px solid var(--teal);padding:10px 13px;background:var(--pale);font-size:15px;margin-top:12px}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:15px}
+summary{color:var(--teal);font-weight:620}
+details p{margin-top:7px}
+table{border-collapse:collapse;width:100%;margin-top:13px;table-layout:fixed;font-size:15px;text-align:right}
+th,td{padding:6px 5px;border-bottom:1px solid #e1ebec}
+th:first-child{text-align:center;width:14%}
+th{font-weight:560}
+thead{background:var(--mist)}
+tr[aria-current=true]{background:var(--pale);color:var(--teal);font-weight:650}
+.quiz p{margin:10px 0 12px;font-size:15px}
+#answer{color:var(--quiet)}
+footer{padding:16px 0 24px}
+@media(max-width:830px){
+.top,.pair{grid-template-columns:1fr;gap:14px}
+.panel{padding:16px}
+main{padding-top:14px}
+.next{margin-top:14px}
+}
+@media(max-width:600px){
+.wrap{width:94%}
+.panel{padding:14px 12px}
+header{padding:18px 6px}
+header p{font-size:14px}
+h2{font-size:18px}
+h2 i{margin-right:8px}
+.control{font-size:14px}
+table{font-size:clamp(11px,3.2vw,15px)}
+th,td{padding:7px 2px}
+.callout,details,.quiz p{font-size:14px}
+}
+@media print{
+body,header{color:var(--ink);background:white}
+header p,.eyebrow{color:var(--quiet)}
+.wrap{width:100%}.panel,table{break-inside:avoid}
+}
+#setups{margin-top:13px}
+.buttons span{display:block;font-weight:420;font-size:13px}
+.control .buttons{margin-top:7px}
+.tight button{padding:5px 4px;font-size:13px}
+.bounds{display:flex;justify-content:space-between;line-height:1;color:var(--quiet);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:14px;margin:12px 0 6px}
+.first{color:var(--teal)}
+.both,.over{color:var(--rust)}
+#plot{display:block;width:100%;height:auto;user-select:none}
+#plot [data-beat]{cursor:pointer}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.card{border-top:3px solid currentColor;padding:10px 12px;background:var(--pale);font-size:14px}
+.card.both{background:var(--warm)}
+.card b{display:block;font-size:clamp(18px,2vw,23px);line-height:1.6}
+.card p{color:var(--ink)}
+#state{font-size:15px;font-weight:620;color:var(--teal)}
+#ledger th{border-left:3px solid transparent}
+#ledger tr[aria-current=true] th{border-left-color:var(--teal)}
+#record th:first-child{width:9%}
+#record th:nth-child(2),#record th:nth-child(3){width:18%}
+#record td span{display:inline-block;margin-left:6px}
+#record td.over{background:var(--warm)}
+#record td.over span{font-weight:bold}
+#read{background:var(--mist);padding:9px 12px;margin-top:10px;font-size:15px}
+#inspect{font-variant-numeric:tabular-nums}
+#focus{font-weight:650}
+@media(max-width:600px){
+#plot{width:calc(100% + 14px);margin:0 -7px}
+.card{padding:7px 8px;font-size:13px}
+.card b{font-size:16px}
+.cards{gap:8px}
+#state,.buttons span,.key,.tight button{font-size:12px}
+#record td,#record th{padding:5px 1px}
+#record td span{display:block;margin:0}
+#record th:first-child{width:10%}
+#record th:nth-child(2),#record th:nth-child(3){width:22%}
+#read{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="line eyebrow"><span>回归基本功　/　03.3　中途会放大多少</span><a href="../03-现代控制论/State-Space-28.pdf#page=126">第 15 章 · 第 1–4 节 ↗</a></div>
+<h1>同一份记录，哪一拍才回到五格以内？</h1>
+<p>甲只量第一栏的绝对值，乙量两栏合起来的长度。两人都允许刚好等于五格。从第 4 拍开始，看看他们能不能同时放行。</p>
+</div></header>
+<main class="wrap">
+<noscript>请启用 JavaScript。所有计算与图形均可离线使用。</noscript>
+<div class="top">
+<section class="panel">
+<div class="line"><h2><i>01</i>从一格远处出发</h2><button type="button" id="reset">恢复例题</button></div>
+<div id="setups" class="buttons" role="group" aria-label="恢复竖直起点并载入一组参数">
+<button type="button" data-preset="fast">减半<span>0.5，10</span></button>
+<button type="button" data-preset="slow">留八成<span>0.8，1</span></button>
+<button type="button" data-preset="off">断开传递<span>0.5，0</span></button>
+</div>
+<div class="control">每拍保留的比例 a
+<div class="buttons" role="group" aria-label="每拍保留的比例">
+<button type="button" data-ratio="0.5">0.5</button>
+<button type="button" data-ratio="0.8">0.8</button>
+</div></div>
+<div class="control">
+<div class="line"><label for="b">第二栏送给第一栏的倍数 b</label><output id="bText" for="b"></output></div>
+<input type="range" id="b" min="0" max="10" step="0.01" value="10">
+<div class="bounds"><span>0</span><span>5</span><span>10</span></div>
+<div class="buttons">
+<button type="button" id="minus">−0.01</button><button type="button" id="five">取 5</button><button type="button" id="plus">+0.01</button>
+</div></div>
+<div class="control">起点 (p₀, q₀)
+<div class="buttons tight" role="group" aria-label="选择初始方向">
+<button type="button" data-start="0">(0, 1)</button>
+<button type="button" data-start="0.6">(+0.6, 0.8)</button>
+<button type="button" data-start="-0.6">(−0.6, 0.8)</button>
+</div></div>
+<div class="control">
+<div class="line"><label for="k">选一拍细看</label><output id="kText" for="k"></output></div>
+<input type="range" id="k" min="0" max="12" step="1" value="4">
+<div class="buttons">
+<button type="button" id="back">退一拍</button><button type="button" id="next">进一拍</button><button type="button" id="four">看第 4 拍</button>
+</div></div>
+<p class="hint">三个预设依次给出 a 和 b，都会从 (0, 1) 出发。改动参数或起点时，图上选中的拍号不变。</p>
+</section>
+<figure class="panel">
+<div class="line"><h2><i>02</i>两把尺逐拍读数</h2><span id="state"></span></div>
+<div class="key"><span class="first">● 甲　|p|</span><span class="both">□ 乙　L = √(p² + q²)</span><span>虚线　5 格</span></div>
+<svg id="plot" viewBox="0 0 588 294" role="img" aria-labelledby="plotTitle plotDesc"></svg>
+<figcaption>横轴为拍号，纵轴为格数，纵轴上限随参数改变。方框与圆点靠得很近时，用下表核对。点图中的一列，或用滑块选拍。</figcaption>
+<div id="read" role="status">
+<p id="focus"></p><p id="inspect"></p>
+</div>
+<div class="cards" aria-live="polite" aria-atomic="true">
+<div class="card first">甲 · 第一栏峰值<b id="peakP"></b><p id="beatsP"></p><p id="overP"></p></div>
+<div class="card both">乙 · 两栏长度峰值<b id="peakL"></b><p id="beatsL"></p><p id="overL"></p></div>
+</div>
+<p class="hint">只检查整数拍。图中从第 0 拍画到第 12 拍，峰值与超限记录都限于这 13 次。不能据此保证两拍之间、往后所有时刻或所有初始方向也都通过。</p>
+</figure>
+</div>
+<div class="pair next">
+<section class="panel">
+<h2><i>03</i>把读数和判定一同留下</h2>
+<p class="hint">浅绿行标出选中的拍。p 和 q 有正负号，甲和乙的读数都非负。显示值保留五位小数，判定和并列比较用舍入前的值。</p>
+<table id="record" aria-label="每拍的状态、两种读数和五格检查"><thead><tr><th scope="col">拍号</th><th scope="col">p</th><th scope="col">q</th><th scope="col">甲 · |p|</th><th scope="col">乙 · L</th></tr></thead>
+<tbody id="ledger"></tbody></table>
+</section>
+<section class="panel quiz">
+<h2><i>04</i>把传递倍数调到五</h2>
+<p>取 a = 0.5，b = 5，从 (0, 1) 出发。第 1、2 拍，甲都读到五格。要求连续通过图中全部检查，谁会放行？</p>
+<div class="buttons" role="group" aria-label="选择放行者">
+<button type="button" data-answer="first">只有甲</button><button type="button" data-answer="both">两人都放行</button><button type="button" data-answer="none">都不放行</button>
+</div>
+<p id="answer" role="status">先想想这两拍的第二栏还剩多少。</p>
+<button type="button" id="trial">载入这道题的第 1 拍</button>
+<details id="sign"><summary>只改一个符号，峰值会挪到哪一拍？</summary>
+<p>选“减半”，把起点先改为 (+0.6, 0.8)，再换成 (−0.6, 0.8)。第 1、2 拍从第二栏传来的贡献都是 8 格。第一栏自带的 ±0.3 到下一拍变成 ±0.15，所以甲的最高读数从第 1 拍的 8.3 格换到第 2 拍的 7.85 格。</p></details>
+<details id="method"><summary>两栏怎样更新，程序怎样识别平局？</summary>
+<p>不再输入。每拍同时取出两个旧值，按 p′ = ap + bq、q′ = aq 写入新值。撇号指下一拍。第一栏不能用已更新的 q。</p>
+<p>第 k 拍（k ≥ 1），第一栏的旧偏差还剩 a<sup>k</sup>p₀，从第二栏传来的 k 笔各剩 ba<sup>k−1</sup>q₀。第二栏还剩 a<sup>k</sup>q₀。程序用这个公式计算，把各拍通分后保留整数分子，再比较 |p| 与 p² + q² 各自的大小。</p>
+<p>已知 a 取 0.5 或 0.8，b 从 0 到 10，每次可调 0.01。两栏都已换算成格。这里用教学模型计算，未引入实测数据。</p>
+</details>
+</section>
+</div>
+<footer>《状态空间、观测与估计》 · 第 15 章　/　教学模拟，离线运行</footer>
+</main>
+<script>
+'use strict';
+const END=12, DEN=10n**BigInt(END+2);
+const presets={fast:[.5,10],slow:[.8,1],off:[.5,0]};
+function simulate(a,b,p0,k) {
+  const cents=Math.round(100*b);
+  if(![.5,.8].includes(a) || ![0,.6,-.6].includes(p0) || !Number.isFinite(b) ||
+     b<0 || b>10 || b!==cents/100 || !Number.isInteger(k) || k<0 || k>END)
+    throw new RangeError('检查保留比例、传递倍数、起点和拍号');
+  const A=BigInt(a*10), B=BigInt(cents), P=BigInt(p0*10), Q=p0===0?10n:8n;
+  const rows=[];
+  for(let j=0;j<=END;++j) {
+    // Common denominator 10^(END+2). Keep exact integer keys for comparisons.
+    const power=A**BigInt(j), scale=10n**BigInt(END-j);
+    const own=10n*P*power*scale;
+    const sent=j===0?0n:BigInt(j)*B*Q*(power/A)*scale;
+    const u=own+sent, v=10n*Q*power*scale;
+    const first=u<0n?-u:u, square=u*u+v*v;
+    const p=Number(u)/Number(DEN), q=Number(v)/Number(DEN);
+    rows.push({j,p,q,first,square,abs:Math.abs(p),length:Math.hypot(p,q),
+      overP:first>5n*DEN,overL:square>25n*DEN*DEN});
+  }
+  function peak(key,value,flag) {
+    const high=rows.reduce((best,row)=>row[key]>best[key]?row:best);
+    return {value:high[value],beats:rows.filter(r=>r[key]===high[key]).map(r=>r.j),
+      over:rows.filter(r=>r[flag]).map(r=>r.j)};
+  }
+  return {a,b,p0,k,rows,now:rows[k],P:peak('first','abs','overP'),L:peak('square','length','overL')};
+}
+function fixed(value) {
+  return value.toFixed(5).replace('-','−');
+}
+function stamps(beats) {
+  const parts=[];
+  for(let i=0;i<beats.length;++i) {
+    const begin=beats[i];
+    while(beats[i+1]===beats[i]+1) ++i;
+    const end=beats[i];
+    parts.push(begin===end?String(begin):begin+(end-begin===1?'、':'–')+end);
+  }
+  return '第 '+parts.join('、')+' 拍';
+}
+function graph(z) {
+  const top=5*Math.ceil(Math.max(5,z.L.value)/5), X=j=>46+j*42, Y=v=>246-212*v/top;
+  let s='<title id="plotTitle">第一栏绝对值和两栏长度，逐拍检查五格界线</title>';
+  s+='<desc id="plotDesc">第 0 至 12 拍。甲在'+stamps(z.P.beats)+'最高，乙在'+stamps(z.L.beats)+'最高。当前第 '+z.k+' 拍。</desc>';
+  s+='<rect fill="#e5f4f0" x="'+(X(z.k)-18)+'" y="18" width="36" height="240" rx="6"/>';
+  s+='<g fill="#486375" font-size="19" text-anchor="middle"><text x="19" y="19">格</text><text x="576" y="280">拍</text>';
+  for(let i=0;i<=END;++i)
+    s+='<text x="'+X(i)+'" y="280"'+(i===z.k?' font-weight="bold" fill="#00786f"':'')+'>'+i+'</text>';
+  for(let i=0;i<=top;++i) {
+    if(top>10 && i%5!==0) continue;
+    if(top===10 && i%2!==0 && i!==5) continue;
+    const y=Y(i);
+    s+='<path d="M35 '+y+'H568" stroke="'+(i===5?'#132e43':i===0?'#6c858f':'#d6e5e6')+'"'+
+      (i===5?' data-limit="5" stroke-dasharray="7 5" stroke-width="2"':'')+'/>';
+    s+='<text x="18" y="'+(y+6)+'">'+i+'</text>';
+  }
+  s+='</g>';
+  for(const r of z.rows) {
+    const x=X(r.j), y=Y(r.abs), t=Y(r.length);
+    s+='<g data-beat="'+r.j+'"><title>第 '+r.j+' 拍，甲 '+fixed(r.abs)+'，乙 '+fixed(r.length)+'</title>';
+    s+='<path d="M'+x+' 246V'+y+'" stroke="#95c7c0" stroke-width="3"/>';
+    s+='<rect x="'+(x-9)+'" y="'+(t-9)+'" width="18" height="18" stroke="#b24622" stroke-width="2.8" fill="none"/>';
+    s+='<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="#00786f" stroke="white" stroke-width="1"/>';
+    s+='<rect x="'+(x-20)+'" y="13" width="40" height="274" fill="transparent"/></g>';
+  }
+  return s;
+}
+function ledger(z) {
+  function mark(value,over) {
+    return '<td class="'+(over?'over':'ok')+'">'+fixed(value)+'<span>'+(over?'超出':'通过')+'</span></td>';
+  }
+  return z.rows.map(r=>'<tr aria-current="'+(r.j===z.k)+'"><th scope="row">'+r.j+'</th><td>'+fixed(r.p)+'</td><td>'+
+    fixed(r.q)+'</td>'+mark(r.abs,r.overP)+mark(r.length,r.overL)+'</tr>').join('');
+}
+function explain(z) {
+  const r=z.now;
+  if(!r.overP && r.overL) return r.first===5n*DEN
+    ? '甲恰好压线。第二栏还没归零，乙量到的长度平方大于 25，须再等一拍看看。'
+    : '第一栏仍小于五格，加上第二栏的平方后，长度平方却超过了 25。';
+  if(z.k===0) return '三个起点的长度都是一格。往前走一拍，第二栏送进来的量会改变第一栏。';
+  if(z.b===0) return z.p0===0?'第一栏一直是零，图中所有整数拍并列。第二栏逐拍缩小。':'没有跨栏传递，两栏都按同一比例缩小。';
+  if(z.P.beats.length>1 && z.P.beats.includes(z.k)) return '甲在'+stamps(z.P.beats)+'读到同一个峰值。第二栏逐拍变小，乙在这几拍里读到的长度并不相等。';
+  return '第一栏要先把带符号的旧偏差和传来的量相加，再取绝对值。乙还计入此时的第二栏。';
+}
+if(typeof document!=='undefined') {
+  const $=id=>document.getElementById(id);
+  const group=key=>Array.from(document.querySelectorAll('[data-'+key+']'));
+  const choices=group('preset'), ratios=group('ratio'), starts=group('start'), quiz=group('answer');
+  const prompt=$('answer').textContent;
+  let a=.5,p0=0;
+  const press=(btn,active)=>btn.setAttribute('aria-pressed',String(active));
+  function render() {
+    const b=Number($('b').value), k=Number($('k').value);
+    const z=simulate(a,b,p0,k), r=z.now;
+    for(const btn of choices) {
+      const pair=presets[btn.dataset.preset];
+      press(btn,a===pair[0] && b===pair[1] && p0===0);
+    }
+    ratios.forEach(btn=>press(btn,Number(btn.dataset.ratio)===a));
+    starts.forEach(btn=>press(btn,Number(btn.dataset.start)===p0));
+    $('bText').textContent=b.toFixed(2);
+    $('kText').textContent='第 '+k+' 拍';
+    $('minus').disabled=b===0; $('plus').disabled=b===10; $('five').disabled=b===5;
+    $('back').disabled=k===0; $('next').disabled=k===END; $('four').disabled=k===4;
+    $('state').textContent='a = '+a+'　b = '+b.toFixed(2);
+    $('plot').innerHTML=graph(z);
+    $('focus').textContent='第 '+k+' 拍　甲 '+fixed(r.abs)+(r.overP?' 超出':' 通过')+'　乙 '+fixed(r.length)+(r.overL?' 超出':' 通过');
+    $('inspect').textContent=explain(z);
+    for(const key of ['P','L']) {
+      const {value,beats,over}=z[key];
+      $('peak'+key).textContent=fixed(value)+' 格';
+      $('beats'+key).textContent=stamps(beats)+(beats.length===1?' 最高':' 并列');
+      $('over'+key).textContent=over.length?'超限于'+stamps(over):'13 次均通过';
+    }
+    $('ledger').innerHTML=ledger(z);
+  }
+  function set(ratio,b,start,k) {
+    a=ratio; p0=start;
+    $('b').value=String(b); $('k').value=String(k);
+    render();
+  }
+  function beat(k) {
+    $('k').value=String(Math.max(0,Math.min(END,k))); render();
+  }
+  function shift(step) {
+    const b=Math.round(Number($('b').value)*100)+step;
+    $('b').value=String(Math.max(0,Math.min(1000,b))/100); render();
+  }
+  $('b').addEventListener('input',render);
+  $('k').addEventListener('input',render);
+  $('minus').addEventListener('click',()=>shift(-1));
+  $('plus').addEventListener('click',()=>shift(1));
+  $('five').addEventListener('click',()=>set(a,5,p0,+$('k').value));
+  $('back').addEventListener('click',()=>beat(+$('k').value-1));
+  $('next').addEventListener('click',()=>beat(+$('k').value+1));
+  $('four').addEventListener('click',()=>beat(4));
+  $('plot').addEventListener('click',e=>{
+    const point=e.target.closest('[data-beat]');
+    if(point) beat(Number(point.dataset.beat));
+  });
+  for(const btn of ratios) btn.addEventListener('click',()=>{a=Number(btn.dataset.ratio);render()});
+  for(const btn of starts) btn.addEventListener('click',()=>{p0=Number(btn.dataset.start);render()});
+  for(const btn of choices) btn.addEventListener('click',()=>set(...presets[btn.dataset.preset],0,+$('k').value));
+  for(const btn of quiz) btn.addEventListener('click',()=>{
+    quiz.forEach(other=>press(other,other===btn));
+    $('answer').textContent=(btn.dataset.answer==='first'?'答对了。':'检查第一拍。')+
+      '甲的峰值是五格，允许等号。乙在第 1、2 拍都超出，因为 q 分别为 0.5 和 0.25。只有甲会放行。';
+  });
+  $('trial').addEventListener('click',()=>{set(.5,5,0,1);$('k').focus()});
+  $('reset').addEventListener('click',()=>{
+    $('method').open=false; $('sign').open=false;
+    quiz.forEach(btn=>press(btn,false)); $('answer').textContent=prompt;
+    set(.5,10,0,4);
+  });
+  render();
+}
+</script>
+</body>
+</html>

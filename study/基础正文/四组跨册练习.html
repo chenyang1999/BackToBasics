@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四组跨册练习 · 回归基本功</title><style>*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#212e35;font:18px/1.96 ui-serif,"Songti SC","Noto Serif CJK SC",serif;overflow-wrap:anywhere}header{display:flex;position:sticky;top:0;background:#133b3f;padding:12px max(4vw,(100vw - 860px)/2);gap:1.4rem;z-index:4;flex-wrap:wrap}header a{color:#f5faf5}header,nav,summary,small,table,input,h1,h2,h3,h4,li{font-family:system-ui,"PingFang SC",sans-serif}header,nav,small,table,input,li{font-size:15px}main{max-width:860px;padding:22px 26px 110px;margin:auto}p{margin:1em 0}a{color:#006d61;text-decoration-thickness:1px;text-underline-offset:.22em}h1,h2,h3,h4{line-height:1.5;scroll-margin-top:92px}h1{font-size:1.84em;margin:2.7em 0 1em;border-top:3px solid #193b43;padding-top:1em}main>h1:first-child{margin-top:.5em;border:none;padding-top:0}h2{font-size:1.45em;margin:2.2em 0 .9em;color:#124740}h3{font-size:1.1em;color:#215b68;margin-top:1.7em}strong{color:#155550}code{font-size:.9em;background:#f1eee6;padding:.1em .25em}table,pre,.math.display{display:block;max-width:100%;overflow-x:auto}table{border-spacing:0;line-height:1.6}th,td{border-bottom:1px solid #d0dbd7;padding:8px 11px;text-align:left}th{background:#e9f1ef}li{margin:.35em 0}li li{margin:.1em 0}ul{padding-left:1.4em}blockquote{margin:1em 0;border-left:3px solid #698d84;padding-left:1em}details{border-bottom:1px solid #cdd9d5;padding:10px 0}summary{cursor:pointer;font-size:16px;color:#134a51}small{color:#536769;font-size:14px}input{width:100%;border:1px solid #90aba3;border-radius:8px;padding:14px;background:white}nav{display:flex;gap:12px;flex-wrap:wrap}section{scroll-margin-top:76px}math[display=block]{overflow:auto;padding:.6em 0} @media(max-width:600px){body{font-size:17px}main{padding:16px 18px 90px}header{gap:.65rem;font-size:14px}h1{font-size:1.55em}h2{font-size:1.25em}td,th{padding:7px 4px;font-size:13px}} @media print{header,nav,input{display:none}body{background:white}h1{break-before:page}h2,h3{break-after:avoid}}
+</style></head><body id="top"><header><a href="全系列正文.html">十系列目录</a><a href="../编写进度.html">进度与甘特图</a><a href="#top">回到选题</a></header><main><h1>四组跨册练习</h1>
+<p>先写下你的判断，再展开答案。每题可以回查推导、核对应用，再试着改变一个条件。所有记录均为教学示例。</p>
+<nav>
+<a href="#logic">数理逻辑与自动推理</a>
+<a href="#quantum">量子物理与量子信息</a>
+<a href="#network">复杂系统与网络科学</a>
+<a href="#privacy">隐私计算与数据治理</a>
+</nav>
+<section id="logic"><h2>01　余额为零，机器怎么会同意出票？</h2><p>一张票两元。余额足够记为 A，有许可记为 P。规格要求两者都成立，程序却只要求有一个成立。机器从零元、无许可开始，投两元会打开许可，退币只清空余额。余票充足，只有请求出票时才检查条件。</p><p><strong>写出两种判断不同的所有情形。能从开机状态走到其中哪一种？如果退币也清除许可，判断不同的情形还剩几种？</strong></p><details><summary>展开推导，核对你的判断</summary><p>A 与 P 一真一假时，两种判断不同。投两元、退币、请求出票，第三步就会在余额为零、许可仍开的情况下出票。前两步分别负责打开许可和清空余额，少一步都凑不出这条轨迹。</p><p>退币同时清许可后，两种表达式仍在原来两种赋值上不一致。若投币、退币和成功出票都让 A 与 P 同时变真或同时变假，失败请求不改变状态，那么从两者都假的初态出发，每一步后它们仍相同。改动消除了这台机器上的可达反例，判断式本身仍值得修正。</p></details><ol>
+<li><a href="01/正文.html#pair-logic-1">列出两种错误赋值</a>　<small>01.7 · 全册第 34 章</small></li>
+<li><a href="10/正文.html#pair-logic-2">回放三步按键</a>　<small>10.18 · 全册第 95 章</small></li>
+<li><a href="10/正文.html#ch96">证明没有更短的反例</a>　<small>10.18 · 全册第 96 章</small></li>
+</ol></section>
+<section id="quantum"><h2>02　把相位反过来，哪台仪器能看出变化？</h2><p>甲、乙两种制备的振幅分别是 (3/5, 4i/5) 和 (3/5, −4i/5)。X 的正方向是 (1, 1)/√2，Y 的正方向是 (1, i)/√2。每个设置都对新制备的样本测量。</p><p><strong>先算两种制备在 X 和 Y 上读到正号的概率。甲在 X 上有 9 次正号，在 Y 上有 19 次，每种设置各测 20 次。能拿 28/40 检验 Y 的理论值吗？</strong></p><details><summary>展开推导，核对你的判断</summary><p>对 X，投影振幅是 (3 ± 4i)/(5√2)，模平方都是 25/50。对 Y，要先把基向量里的 i 取共轭。甲的分子变成 3 + 4，乙的分子变成 3 − 4，正号概率分别为 49/50 和 1/50。</p><p>Y 上的观测比例是 19/20。两种设置各占一半，甲的理论正号比例就变成 (0.50 + 0.98)/2 = 0.74。28/40 只能同这个混合比例对照。单独在 Y 上做 20 次试验，正号次数的期望为 19.6，实际次数只能是整数。</p></details><ol>
+<li><a href="01/正文.html#pair-quantum-1">用共轭内积换基</a>　<small>01.8 · 全册第 43 章</small></li>
+<li><a href="10/正文.html#ch105">核对两组模拟读数</a>　<small>10.17 · 全册第 105 章</small></li>
+<li><a href="10/正文.html#ch108">用有限次试验检验预测</a>　<small>10.17 · 全册第 108 章</small></li>
+</ol></section>
+<section id="network"><h2>03　同一个社团，谁会被漏掉？</h2><p>甲认识另外四人，其他人都只认识甲。每走一步，从当前成员的朋友中等概率选一人。乙是起点，记作第 0 步。</p><p><strong>记录第 1 至 100 步，甲会出现几次？只抄偶数步呢？再换一种招募办法，先均匀点名一人，再请此人随机提名一位朋友，甲被提名的概率是多少？</strong></p><details><summary>展开推导，核对你的判断</summary><p>从乙走一步必到甲，再走一步必到外围。奇数步共有 50 步，全是甲。偶数步上的 50 个名字里没有甲。均匀点名后请人提名时，只有先点到外围才会得到甲，所以概率为 4/5。</p><p>若从四条边的八个方向里等概率抽取一张卡片，四张指向甲，得到 1/2。它也等于这条 100 步路径上甲的占比。只在某一类步数记录，就改变了抽样规则。单靠多走几步无法修正固定选偶数步造成的遗漏。</p></details><ol>
+<li><a href="01/正文.html#pair-network-1">从方向卡片推平稳概率</a>　<small>01.9 · 全册第 37 章</small></li>
+<li><a href="10/正文.html#ch88">核对每一步的到访者</a>　<small>10.15 · 全册第 88 章</small></li>
+<li><a href="10/正文.html#ch91">枚举最小实验</a>　<small>10.15 · 全册第 91 章</small></li>
+</ol></section>
+<section id="privacy"><h2>04　两张汇总表放在一起，多说了什么？</h2><p>两组报名者互不重叠，分别有 40 人和 10 人。按报名号去重后，32 人和 4 人到场。另一次模拟中，A 班四人的总分是 322。一人退出后，余下三人分数不变，总分变为 244。同期另有四人加入 C 班。</p><p><strong>两组到场率的平均数与全场到场率各是多少？两次报告都只列班级汇总，每个班至少三人。读者能算出 A 班退出者的分数吗？</strong></p><details><summary>展开推导，核对你的判断</summary><p>每组给一半权重，结果是 (80% + 40%)/2 = 60%。每位报名者给同样权重，结果是 (32 + 4)/(40 + 10) = 72%。合并前应先明确要描述随机抽到的一个组，还是随机抽到的一个人。</p><p>若知道 A 班唯一的变化是一人退出，322 − 244 = 78 就是这条记录的分数。C 班的新记录没有改变 A 班这条等式。若原有三人也改了成绩，就需要知道他们的合计变化才能确定答案。审查汇总表时，要把读者已经拿到的旧表和已知条件一起列出来。</p></details><ol>
+<li><a href="02/正文.html#pair-privacy-1">合并分子和分母</a>　<small>02.13 · 全册第 64 章</small></li>
+<li><a href="10/正文.html#pair-privacy-2">从扫码次数算到场人数</a>　<small>10.3 · 全册第 26 章</small></li>
+<li><a href="10/正文.html#pair-privacy-3">对照两次班级汇总</a>　<small>10.3 · 全册第 30 章</small></li>
+</ol></section></main></body></html>

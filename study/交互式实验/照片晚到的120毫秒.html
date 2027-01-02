@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>照片晚到的 120 毫秒 · 回归基本功</title>
+<style>
+:root{--ink:#122d44;--sub:#526677;--green:#006e64;--light:#e2f4f0;--rust:#ad4321;--line:#d4dfdf;--paper:#fff;--mist:#f3f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#0d293f;border-top:5px solid #4bc0aa;color:white}header>div,main,footer{max-width:1120px;margin:auto;padding:26px 32px}
+header .cap{color:#9fddd4;font-weight:600;font-size:14px}h1,h2,h3,p{margin:0}h1{margin:9px 0;font-size:clamp(26px,4vw,40px);line-height:1.35}header p{color:#dfebef;max-width:56em}
+header a{float:right;color:#ffd3aa}section,aside,details{background:white;border:1px solid var(--line);border-radius:12px;padding:21px 24px;min-width:0}
+h2{font-size:21px}h3,legend,label,summary{font-size:16px;font-weight:650}button,select{font:inherit;color:inherit;background:white;border:1px solid #9fb6bc;border-radius:6px;padding:6px 12px;cursor:pointer}button:hover{border-color:var(--green);color:var(--green)}
+button.primary{background:var(--green);color:#fff;border-color:var(--green)}:focus-visible{outline:3px solid #e58940;outline-offset:3px}
+main{display:grid;gap:18px}.split{display:grid;grid-template-columns:minmax(258px,30%) minmax(0,1fr);gap:18px}aside{padding:21px 20px}
+.control{margin:17px 0 10px}.flex{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}output{color:var(--green);font-weight:700}
+input[type=range],select{width:100%;accent-color:var(--green);margin:7px 0 0}input[type=range]{height:21px;cursor:grab}
+.dim,small,footer{font-size:14px;color:var(--sub)}.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tools button{font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 8px}.stats div{border-radius:8px;padding:12px 15px;background:var(--light);color:var(--green)}
+.stats div+div{background:#fff0e8;color:var(--rust)}.stats strong{display:block;font-size:clamp(21px,3.1vw,30px);line-height:1.4}.stats b{font-size:14px}
+figure{margin:10px 0 0}svg{width:100%;display:block;max-width:700px;margin:auto}svg text{font-size:13px;fill:var(--sub)}svg .a{fill:var(--green)}svg .b{fill:var(--rust)}
+.verdict{border-left:3px solid var(--green);padding:9px 14px;background:var(--mist);font-size:15px;margin-top:9px}
+.table-wrap{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap;text-align:right}th,td{padding:8px 13px;border-bottom:1px solid var(--line)}th{background:var(--mist);font-size:14px}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:650}tr.ok td:first-child{color:var(--green)}tr.bad td:first-child{color:var(--rust)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:12px}p+p{margin-top:10px}summary{cursor:pointer;color:var(--green)}details[open] summary{margin-bottom:10px}
+footer{padding-top:0}a{color:var(--green)}code{font:14px/1.8 ui-monospace,monospace} 
+@media(max-width:840px){header>div,main,footer{padding:18px 15px}.split,.notes{grid-template-columns:1fr}.split,main{gap:12px}section,aside,details{padding:15px}.control{margin:12px 0}.stats div{padding:9px}.stats b{font-size:13px}svg text{font-size:15px}}
+@media(max-width:480px){header a{float:none;display:block}.stats{gap:7px}.stats div{font-size:13px}.stats strong{font-size:20px}.chart{margin-inline:-10px}th,td{padding:6px 10px}}
+</style>
+<header><div><div class="cap"><a href="../03-现代控制论/State-Space-28.pdf#page=52">回到第 8 章 ↗</a>回归基本功　/　03.3　状态空间、观测与估计</div>
+<h1>照片晚到的 120 毫秒</h1><p>一张 600 毫秒时拍到的照片，720 毫秒才送来。把延迟拉到零，再慢慢增加。哪种算法会把向前的修正变成向后？</p></div></header>
+<main>
+<div class="split">
+<aside>
+<div class="flex"><h2>重放照片</h2><button id="reset">复位</button></div>
+<div class="control"><div class="flex"><label for="lag">送达延迟</label><output id="lagValue" for="lag"></output></div>
+<input id="lag" type="range" min="0" max="240" step="1" value="120"><div class="flex dim"><span>0 毫秒</span><span>240 毫秒</span></div></div>
+<div class="tools"><button id="instant">立即送达</button><button id="flip">试 6.76 米、86 毫秒</button></div>
+<div class="control"><div class="flex"><label for="position">相机读数</label><output id="reading" for="position"></output></div>
+<input id="position" type="range" min="620" max="715" step="1" value="676"><div class="flex dim"><span>6.20 米</span><span>7.15 米</span></div></div>
+<div class="control"><label for="steps">三段驱动时长（毫秒）</label><select id="steps"><option value="change">180 ＋ 250 ＋ 170</option><option value="even">200 ＋ 200 ＋ 200</option><option value="long">100 ＋ 100 ＋ 400</option></select></div>
+<p class="dim">起点 3.88 米，速度 4.2 米/秒。中间丢失两张照片，但触发时刻都保留了。600 毫秒后撤去驱动，车匀速滑行。</p>
+</aside>
+<section><h2>相机读数减去哪一次预测？</h2>
+<div class="stats" aria-live="polite"><div><b>按拍摄时刻 · 实线</b><strong id="validNu"></strong><span id="validText"></span></div>
+<div><b>错按送达时刻 · 虚线</b><strong id="wrongNu"></strong><span id="wrongText"></span></div></div>
+<figure class="chart"><svg id="chart" role="img" aria-label="两种算法的新息随送达延迟的变化" viewBox="0 0 594 232"></svg></figure>
+<p id="decision" class="verdict"></p>
+</section></div>
+<section><h2>把两次估计放在同一时刻比较</h2>
+<p id="arrival" class="dim"></p><div class="table-wrap"><table><thead><tr><th>算法</th><th>更新时刻（毫秒）</th><th>速度增益（每秒）</th><th>当前位置（米）</th><th>当前速度（米/秒）</th><th>位置标准差（米）</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<div class="notes"><p>第一行先回到 600 毫秒的存档，按当时的预测更新，再用新速度走完传输时间。第二行先把车开到送达时刻，才用旧照片更新。它的时间假设有误。</p>
+<p id="equation"></p></div>
+</section>
+<section><h2>再送一份同编号的照片</h2><p>比较的是同一时刻的答案。副本不提供第二份观测，冲突版本需要查明来源。</p>
+<div class="tools"><button class="primary" id="repeat">重发原照片</button><button id="conflict">同编号改高 1 厘米</button><button id="clear">清空重发记录</button></div>
+<p id="event" class="verdict" role="status"></p><p class="dim">修改任意滑块或驱动时长都会重开一轮。</p></section>
+<details><summary>展开逐段预测表，核对协方差</summary>
+<p>u 为位置方差，c 为位置与速度的协方差，w 为速度方差。位置以米计，时间以秒计。每次触发都换一阵独立的风，加速度均值为零、方差为 4。相机读数误差独立，方差为 0.01 平方米。</p>
+<div class="table-wrap"><table><thead><tr><th>时刻（毫秒）</th><th>位置（米）</th><th>u（米²）</th><th>c（米²/秒）</th><th>w（米²/秒²）</th></tr></thead><tbody id="history"></tbody></table></div>
+<p id="gain"></p><p>改变驱动时长时，总时间和位置预测都保持不变。比较表里最后一行的 c 和 w，再回头看速度增益。</p>
+</details>
+<details><summary>验算题与解答</summary>
+<p>采用默认的 180、250、170 毫秒三段驱动。固定读数 6.76 米，延迟 60 毫秒。正确的新息为 0.36 米。错用送达时刻则为 0.36 − 4.2 × 0.06 = 0.108 米，修正仍同向。此时正确重放的位置约 7.03623 米。</p>
+<p>若读数刚好为 6.40 米，拍摄时的新息为零。即使如此，更新仍会缩小方差。只看均值，无法检验是否跳过了更新。</p>
+<p>这次只用一张有效照片，已知触发与送达时刻。如果两者之间还有别的观测，要按拍摄时间重新合入。第 7 节讨论的未知拍摄时差另有模型。</p>
+</details></main>
+<footer>自拟教学实验，未接入真实设备。离线运行，数值仅在显示时舍入。　<a href="../项目进度管理/全系列路线图.html#03.3">全系列路线图</a>　·　<a href="../LICENSE">MITNC-1.1</a></footer>
+<script>
+'use strict';
+const presets={change:[180,250,170],even:[200,200,200],long:[100,100,400]};
+const initial={ms:0,p:3.88,v:4.2,u:2/225,c:1/45,w:5/9};
+function step(a,ms,drive){
+ const h=ms/1000, q=drive?4:0;
+ return {ms:a.ms+ms,p:a.p+h*a.v,v:a.v,u:a.u+2*h*a.c+h*h*a.w+q*h**4/4,
+         c:a.c+h*a.w+q*h**3/2,w:a.w+q*h*h};
+}
+function update(a,z){
+ const S=a.u+.01,k=a.u/S,b=a.c/S,nu=z-a.p;
+ return {ms:a.ms,nu,k,b,p:a.p+k*nu,v:a.v+b*nu,u:a.u*.01/S,c:a.c*.01/S,w:a.w-a.c*b};
+}
+function replay(id,z,d){
+ if(!Object.hasOwn(presets,id)||!Number.isFinite(z)||!Number.isInteger(d)||d<0||d>240) throw Error('无效的重放参数');
+ const rows=[initial];for(const h of presets[id])rows.push(step(rows.at(-1),h,true));
+ const before=rows.at(-1),record=update(before,z),present=step(record,d,false);
+ const late=update(step(before,d,false),z);
+ return {rows,record,present,late,z,d};
+}
+function intake(store,key,value){
+ if(store.has(key))return store.get(key)===value?'duplicate':'conflict';
+ store.set(key,value); return 'accepted';
+}
+function signed(x){return (x>1e-9?'+':x< -1e-9?'−':'')+Math.abs(x).toFixed(4)}
+function graph(a){
+ const start=a.record.nu, end=start-4.2*.24;
+ const max=Math.max(0.2,Math.ceil((start+.065)*5)/5),min=Math.min(-.2,Math.floor((end-.06)*5)/5);
+ const X=ms=>56+ms*2.1,Y=n=>177-148*(n-min)/(max-min);
+ let svg='<text x="12" y="15">新息（米）</text><text x="564" y="225" text-anchor="end">延迟（毫秒）</text>';
+ for(let j=0;j<=4;j++){
+  const ms=j*60,t=X(ms);
+  svg+='<path d="M'+t+' 29V177" stroke="#d4dfdf"/><text x="'+t+'" y="198" text-anchor="middle">'+ms+'</text>';
+ }
+ for(let i=Math.round(min*5);i<=Math.round(max*5);i++){
+  if(i!==0&&i%2!==0) continue;
+  const y=Y(i/5);
+  svg+='<path d="M56 '+y+'H560" stroke="'+(i===0?'#526677':'#d4dfdf')+'"/><text x="45" y="'+(y+4)+'" text-anchor="end">'+(i/5).toFixed(1)+'</text>';
+ }
+ svg+='<path d="M56 '+Y(start)+'H560" fill="none" stroke="#006e64" stroke-width="3"/>';
+ svg+='<path d="M56 '+Y(start)+'L560 '+Y(end)+'" stroke="#ad4321" stroke-width="3" stroke-dasharray="8 5"/>';
+ const x=X(a.d);svg+='<path d="M'+x+' 26V177" stroke="#122d44" stroke-width="1.4"/>';
+ svg+='<circle cx="'+x+'" cy="'+Y(start)+'" r="6" fill="#006e64"/><circle cx="'+x+'" cy="'+Y(a.late.nu)+'" r="4.5" fill="#fff" stroke="#ad4321" stroke-width="2.5"/>';
+ return svg;
+}
+if(typeof document!=='undefined'){
+ const el=id=>document.getElementById(id),put=(id,t)=>el(id).textContent=t;
+ const store=new Map();let last,duplicates,conflicts;
+ const cells=a=>a.map(s=>'<td>'+s+'</td>').join('');
+ function receipt(kind){
+   put('event',kind+'　已采用 '+store.size+' 份，忽略副本 '+duplicates+' 份，隔离冲突 '+conflicts+' 份。当前速度 '+last.present.v.toFixed(5)+' 米/秒。');
+ }
+ function retry(type){
+   const status=intake(store,'C',Math.round(100*last.z)+(type==='conflict'?1:0));
+   if(status==='duplicate'){duplicates++; receipt('记录 C 与原件相同，保持原估计。')}
+   if(status==='conflict'){conflicts++; receipt('记录 C 已存在且读数不同，保留原件，等待核对。')}
+ }
+ function run(){
+  const d=Number(el('lag').value),z=Number(el('position').value)/100;
+  const a=last=replay(el('steps').value,z,d),r=a.record,l=a.late,t=a.present;
+  put('lagValue',d+' 毫秒');put('reading',z.toFixed(2)+' 米');
+  put('validNu',signed(r.nu)+' 米');put('wrongNu',signed(l.nu)+' 米');
+  put('validText',z.toFixed(2)+' − 6.4000');put('wrongText',z.toFixed(2)+' − '+(6.4+4.2*d/1000).toFixed(4));
+  const limit=(z-6.4)/4.2*1000;
+  const direction=r.nu*l.nu < -1e-12?'两种算法的修正方向相反。':Math.abs(r.nu)<1e-9||Math.abs(l.nu)<1e-9?'至少一条新息为零。':'两种算法的修正方向相同。';
+  put('decision',direction+(limit>1e-9?' 延迟超过 '+limit.toFixed(2)+' 毫秒，虚线降到零以下。':limit< -1e-9?' 照片本来就落在预测位置后方。':' 按拍摄时刻更新只缩小不确定度。错按送达时刻更新，延迟只要大于零，新息就会变为负数。'));
+  el('chart').innerHTML=graph(a);
+  put('arrival','当前时刻为 '+t.ms+' 毫秒。以下两行都在这一刻给出位置和速度。');
+  const row=(cls,name,x,s)=>'<tr class="'+cls+'">'+cells([name,x.ms,x.b.toFixed(6),s.p.toFixed(5),s.v.toFixed(5),Math.sqrt(s.u).toFixed(5)])+'</tr>';
+  el('comparison').innerHTML=row('ok','拍摄时更新，再重放',r,t)+row('bad','误当成现在拍摄',l,l);
+  put('equation','按拍摄时刻更新后，位置为 '+r.p.toFixed(5)+' 米，速度为 '+r.v.toFixed(5)+' 米/秒。再走 '+(d/1000).toFixed(3)+' 秒，位置为 '+t.p.toFixed(5)+' 米。');
+  el('history').innerHTML=a.rows.map(s=>'<tr>'+cells([s.ms,s.p.toFixed(3),s.u.toFixed(6),s.c.toFixed(6),s.w.toFixed(6)])+'</tr>').join('');
+  put('gain','拍摄时位置增益 '+r.k.toFixed(6)+'，速度增益 '+r.b.toFixed(6)+' 每秒。');
+  store.clear();duplicates=conflicts=0;intake(store,'C',Math.round(z*100));receipt('原始照片 C 已处理。');
+ }
+ el('lag').oninput=el('position').oninput=el('steps').onchange=run;
+ el('instant').onclick=()=>{el('lag').value=0;run()};
+ el('flip').onclick=()=>{el('position').value=676;el('lag').value=86;run()};
+ el('reset').onclick=()=>{el('lag').value=120;el('position').value=676;el('steps').value='change';run()};
+ el('repeat').onclick=()=>retry('duplicate');el('conflict').onclick=()=>retry('conflict');el('clear').onclick=run;
+ run();
+}
+</script></html>

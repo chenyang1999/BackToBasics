@@ -1,0 +1,818 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>十系列正文 · 回归基本功</title><style>*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#212e35;font:18px/1.96 ui-serif,"Songti SC","Noto Serif CJK SC",serif;overflow-wrap:anywhere}header{display:flex;position:sticky;top:0;background:#133b3f;padding:12px max(4vw,(100vw - 860px)/2);gap:1.4rem;z-index:4;flex-wrap:wrap}header a{color:#f5faf5}header,nav,summary,small,table,input,h1,h2,h3,h4,li{font-family:system-ui,"PingFang SC",sans-serif}header,nav,small,table,input,li{font-size:15px}main{max-width:860px;padding:22px 26px 110px;margin:auto}p{margin:1em 0}a{color:#006d61;text-decoration-thickness:1px;text-underline-offset:.22em}h1,h2,h3,h4{line-height:1.5;scroll-margin-top:92px}h1{font-size:1.84em;margin:2.7em 0 1em;border-top:3px solid #193b43;padding-top:1em}main>h1:first-child{margin-top:.5em;border:none;padding-top:0}h2{font-size:1.45em;margin:2.2em 0 .9em;color:#124740}h3{font-size:1.1em;color:#215b68;margin-top:1.7em}strong{color:#155550}code{font-size:.9em;background:#f1eee6;padding:.1em .25em}table,pre,.math.display{display:block;max-width:100%;overflow-x:auto}table{border-spacing:0;line-height:1.6}th,td{border-bottom:1px solid #d0dbd7;padding:8px 11px;text-align:left}th{background:#e9f1ef}li{margin:.35em 0}li li{margin:.1em 0}ul{padding-left:1.4em}blockquote{margin:1em 0;border-left:3px solid #698d84;padding-left:1em}details{border-bottom:1px solid #cdd9d5;padding:10px 0}summary{cursor:pointer;font-size:16px;color:#134a51}small{color:#536769;font-size:14px}input{width:100%;border:1px solid #90aba3;border-radius:8px;padding:14px;background:white}nav{display:flex;gap:12px;flex-wrap:wrap}section{scroll-margin-top:76px}math[display=block]{overflow:auto;padding:.6em 0} @media(max-width:600px){body{font-size:17px}main{padding:16px 18px 90px}header{gap:.65rem;font-size:14px}h1{font-size:1.55em}h2{font-size:1.25em}td,th{padding:7px 4px;font-size:13px}} @media print{header,nav,input{display:none}body{background:white}h1{break-before:page}h2,h3{break-after:avoid}}
+</style></head><body id="top"><header><a href="../编写进度.html">编写进度与甘特图</a><a href="../项目进度管理/全系列路线图.html">知识路线</a><a href="#top">回到检索</a></header><main><h1>回归基本功 · 十系列正文</h1>
+<p>每系列按 500–1000 页规划。103 个专题入口对应 99 个不同题名。568 章均有分章稿，共 2,909,369 个正文汉字。篇幅只数分章正文中的汉字，排除标题、目录与章后导航。各章深浅不一，算例和公式待复核。规划页数不计入已排版页数。十册正文试排合计 6,063 页。统一用 170 × 240 毫米、11 磅正文，公式按单行文本近似。去掉封面、目录和旧版附件，未作成书验收。</p>
+<p><strong>内部公式校读稿 · 5 / 10 系列</strong><br><a href="01/数学与基础科学-校读稿.pdf">数学与基础科学 · 公式校读稿 750 页（正文 746 页）</a><br><a href="03/现代控制论-校读稿.pdf">现代控制论 · 公式校读稿 673 页（正文 670 页）</a><br><a href="04/人工智能-校读稿.pdf">人工智能 · 公式校读稿 806 页（正文 801 页）</a><br><a href="07/游戏与图形学-校读稿.pdf">游戏与图形学 · 公式校读稿 650 页（正文 646 页）</a><br><a href="09/认知与意识科学-校读稿.pdf">认知与意识科学 · 公式校读稿 653 页（正文 650 页）</a><br>与下方试排使用同一份正文，页数不累加。</p>
+<p><strong><a href="四步向右，三步向上.html">四步向右，三步向上 →</a></strong><br>在同一张方格图上试走 35 条路，再试投影、封路和前缀编码。</p>
+<p><strong><a href="动墙与闪光.html">动墙与闪光 →</a></strong><br>从运动和投影到知觉与重测。调节六个参数，核对五道题的推导。</p>
+<p><strong><a href="四组跨册练习.html">四组跨册练习 →</a></strong><br>售票机、相位测量、熟人抽样、签到统计。先试一道，再回到对应段落看推导。</p>
+<p><strong><a href="一次迟到的读数.html">从一条迟到的读数串起十系列 →</a></strong><br>小车已经过线，屏幕为什么没亮灯？拿四行记录试一次。</p>
+<nav><a href="#s01">01 数学与基础科学</a><a href="#s02">02 计算机科学</a><a href="#s03">03 现代控制论</a><a href="#s04">04 人工智能</a><a href="#s05">05 电子与芯片</a><a href="#s06">06 机械与工业设计</a><a href="#s07">07 游戏与图形学</a><a href="#s08">08 量化金融</a><a href="#s09">09 认知与意识科学</a><a href="#s10">10 其他交叉学科</a></nav>
+<p><input type="search" id="find" aria-label="按题名或章名检索" placeholder="输入题名、章名或编号，如 03.3、观测、记忆"></p><small id="found" role="status"></small>
+<section id="s01"><h2>01　<a href="01/正文.html">数学与基础科学</a></h2><strong>从记录中认出结构</strong><p>先看一次通关如何计数，再问只给终点能否倒推起点。把一个旋钮沿水平与竖直方向的两个读数合起来，线性代数解释方向，微积分解释变化，数值计算解释误差。走到优化时，再决定哪种误差值得花代价去减小。</p><small>45 章 · 9 个专题入口 · 259,523 个正文汉字 · 试排页数 572 · 规划 720 页</small>
+<details><summary>01.1　离散结构、概率与实验　<small>5 章 · 28,609 字</small></summary><nav><a href="01/正文.html#s01-1">连读本专题</a> · 计划 80 页</nav><ul>
+<li><a href="01/正文.html#ch1">第 1 章　逻辑与集合</a>　<small>6,070 字</small></li>
+<li><a href="01/正文.html#ch2">第 2 章　计数、递推与图</a>　<small>6,059 字</small></li>
+<li><a href="01/正文.html#ch3">第 3 章　条件概率与分布</a>　<small>5,365 字</small></li>
+<li><a href="01/正文.html#ch4">第 4 章　推断与因果</a>　<small>5,511 字</small></li>
+<li><a href="01/正文.html#ch5">第 5 章　完整实验</a>　<small>5,604 字</small></li>
+</ul></details>
+<details><summary>01.3　线性代数与空间变换　<small>5 章 · 24,327 字</small></summary><nav><a href="01/正文.html#s01-3">连读本专题</a> · 计划 80 页</nav><ul>
+<li><a href="01/正文.html#ch6">第 6 章　向量与坐标</a>　<small>4,847 字</small></li>
+<li><a href="01/正文.html#ch7">第 7 章　方程组</a>　<small>4,423 字</small></li>
+<li><a href="01/正文.html#ch8">第 8 章　线性变换</a>　<small>4,827 字</small></li>
+<li><a href="01/正文.html#ch9">第 9 章　投影与最小二乘</a>　<small>4,391 字</small></li>
+<li><a href="01/正文.html#ch10">第 10 章　特征方向与奇异值</a>　<small>5,839 字</small></li>
+</ul></details>
+<details><summary>01.2　微积分与连续变化　<small>5 章 · 27,292 字</small></summary><nav><a href="01/正文.html#s01-2">连读本专题</a> · 计划 80 页</nav><ul>
+<li><a href="01/正文.html#ch11">第 11 章　单位和函数图像</a>　<small>5,603 字</small></li>
+<li><a href="01/正文.html#ch12">第 12 章　极限</a>　<small>4,995 字</small></li>
+<li><a href="01/正文.html#ch13">第 13 章　导数与局部近似</a>　<small>5,094 字</small></li>
+<li><a href="01/正文.html#ch14">第 14 章　累积与积分</a>　<small>5,484 字</small></li>
+<li><a href="01/正文.html#ch15">第 15 章　多变量变化</a>　<small>6,116 字</small></li>
+</ul></details>
+<details><summary>01.4　微分方程与数值计算　<small>5 章 · 27,029 字</small></summary><nav><a href="01/正文.html#s01-4">连读本专题</a> · 计划 80 页</nav><ul>
+<li><a href="01/正文.html#ch16">第 16 章　初值问题</a>　<small>5,722 字</small></li>
+<li><a href="01/正文.html#ch17">第 17 章　一阶与二阶模型</a>　<small>5,374 字</small></li>
+<li><a href="01/正文.html#ch18">第 18 章　方程组</a>　<small>5,041 字</small></li>
+<li><a href="01/正文.html#ch19">第 19 章　离散步进</a>　<small>4,870 字</small></li>
+<li><a href="01/正文.html#ch20">第 20 章　误差与稳定性</a>　<small>6,022 字</small></li>
+</ul></details>
+<details><summary>01.5　优化与运筹　<small>5 章 · 34,284 字</small></summary><nav><a href="01/正文.html#s01-5">连读本专题</a> · 计划 80 页</nav><ul>
+<li><a href="01/正文.html#ch21">第 21 章　可行集合</a>　<small>6,780 字</small></li>
+<li><a href="01/正文.html#ch22">第 22 章　线性规划</a>　<small>6,917 字</small></li>
+<li><a href="01/正文.html#ch23">第 23 章　凸性与梯度</a>　<small>5,944 字</small></li>
+<li><a href="01/正文.html#ch24">第 24 章　约束和对偶</a>　<small>6,341 字</small></li>
+<li><a href="01/正文.html#ch25">第 25 章　网络流与排队</a>　<small>8,302 字</small></li>
+</ul></details>
+<details><summary>01.6　信息、编码与科学推断　<small>5 章 · 29,696 字</small></summary><nav><a href="01/正文.html#s01-6">连读本专题</a> · 计划 80 页</nav><ul>
+<li><a href="01/正文.html#ch26">第 26 章　消息与码长</a>　<small>6,383 字</small></li>
+<li><a href="01/正文.html#ch27">第 27 章　熵</a>　<small>5,525 字</small></li>
+<li><a href="01/正文.html#ch28">第 28 章　条件熵</a>　<small>4,946 字</small></li>
+<li><a href="01/正文.html#ch29">第 29 章　互信息</a>　<small>5,384 字</small></li>
+<li><a href="01/正文.html#ch30">第 30 章　数据压缩与模型选择</a>　<small>7,458 字</small></li>
+</ul></details>
+<details><summary>01.7　数理逻辑与自动推理　<small>5 章 · 34,197 字</small></summary><nav><a href="01/正文.html#s01-7">连读本专题</a> · 计划 80 页</nav><ul>
+<li><a href="01/正文.html#ch31">第 31 章　语法与语义</a>　<small>6,410 字</small></li>
+<li><a href="01/正文.html#ch32">第 32 章　谓词逻辑</a>　<small>6,784 字</small></li>
+<li><a href="01/正文.html#ch33">第 33 章　证明规则</a>　<small>6,667 字</small></li>
+<li><a href="01/正文.html#ch34">第 34 章　可满足性</a>　<small>7,255 字</small></li>
+<li><a href="01/正文.html#ch35">第 35 章　自动推理</a>　<small>7,081 字</small></li>
+</ul></details>
+<details><summary>01.9　复杂系统与网络科学　<small>5 章 · 28,409 字</small></summary><nav><a href="01/正文.html#s01-9">连读本专题</a> · 计划 80 页</nav><ul>
+<li><a href="01/正文.html#ch36">第 36 章　局部规则</a>　<small>5,750 字</small></li>
+<li><a href="01/正文.html#ch37">第 37 章　网络结构</a>　<small>5,734 字</small></li>
+<li><a href="01/正文.html#ch38">第 38 章　随机游走</a>　<small>5,433 字</small></li>
+<li><a href="01/正文.html#ch39">第 39 章　扩散与反馈</a>　<small>5,045 字</small></li>
+<li><a href="01/正文.html#ch40">第 40 章　多尺度模型</a>　<small>6,447 字</small></li>
+</ul></details>
+<details><summary>01.8　量子物理与量子信息　<small>5 章 · 25,680 字</small></summary><nav><a href="01/正文.html#s01-8">连读本专题</a> · 计划 80 页</nav><ul>
+<li><a href="01/正文.html#ch41">第 41 章　复振幅</a>　<small>4,896 字</small></li>
+<li><a href="01/正文.html#ch42">第 42 章　测量</a>　<small>4,889 字</small></li>
+<li><a href="01/正文.html#ch43">第 43 章　基底变换</a>　<small>4,840 字</small></li>
+<li><a href="01/正文.html#ch44">第 44 章　复合系统</a>　<small>5,130 字</small></li>
+<li><a href="01/正文.html#ch45">第 45 章　量子线路与噪声</a>　<small>5,925 字</small></li>
+</ul></details>
+</section>
+<section id="s02"><h2>02　<a href="02/正文.html">计算机科学</a></h2><strong>让同一段输入可以重放</strong><p>按键被拆成几个数据包，为什么有时会多触发一次？先把程序状态写清，再看数据结构、指令、线程和编译会怎样改变执行顺序。走到网络与存储时，给每次动作留下能区分重复和迟到的证据。</p><small>65 章 · 13 个专题入口 · 367,754 个正文汉字 · 试排页数 726 · 规划 780 页</small>
+<details><summary>02.1　程序设计与抽象　<small>5 章 · 31,403 字</small></summary><nav><a href="02/正文.html#s02-1">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="02/正文.html#ch1">第 1 章　值与表达式</a>　<small>5,299 字</small></li>
+<li><a href="02/正文.html#ch2">第 2 章　分支与循环</a>　<small>6,545 字</small></li>
+<li><a href="02/正文.html#ch3">第 3 章　函数与模块</a>　<small>6,167 字</small></li>
+<li><a href="02/正文.html#ch4">第 4 章　数据建模</a>　<small>6,653 字</small></li>
+<li><a href="02/正文.html#ch5">第 5 章　测试与重构</a>　<small>6,739 字</small></li>
+</ul></details>
+<details><summary>02.2　数据结构与算法　<small>5 章 · 32,494 字</small></summary><nav><a href="02/正文.html#s02-2">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="02/正文.html#ch6">第 6 章　数组与链表</a>　<small>6,939 字</small></li>
+<li><a href="02/正文.html#ch7">第 7 章　栈、队列与散列表</a>　<small>6,795 字</small></li>
+<li><a href="02/正文.html#ch8">第 8 章　树与图</a>　<small>6,693 字</small></li>
+<li><a href="02/正文.html#ch9">第 9 章　排序与查找</a>　<small>5,918 字</small></li>
+<li><a href="02/正文.html#ch10">第 10 章　动态规划与复杂度</a>　<small>6,149 字</small></li>
+</ul></details>
+<details><summary>02.3　计算机组成与体系结构　<small>5 章 · 32,965 字</small></summary><nav><a href="02/正文.html#s02-3">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="02/正文.html#ch11">第 11 章　指令与数据通路</a>　<small>7,632 字</small></li>
+<li><a href="02/正文.html#ch12">第 12 章　流水线</a>　<small>7,001 字</small></li>
+<li><a href="02/正文.html#ch13">第 13 章　存储层次</a>　<small>6,473 字</small></li>
+<li><a href="02/正文.html#ch14">第 14 章　并行处理</a>　<small>6,144 字</small></li>
+<li><a href="02/正文.html#ch15">第 15 章　性能实验</a>　<small>5,715 字</small></li>
+</ul></details>
+<details><summary>02.4　操作系统与并发　<small>5 章 · 32,365 字</small></summary><nav><a href="02/正文.html#s02-4">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="02/正文.html#ch16">第 16 章　进程与线程</a>　<small>6,433 字</small></li>
+<li><a href="02/正文.html#ch17">第 17 章　调度</a>　<small>5,940 字</small></li>
+<li><a href="02/正文.html#ch18">第 18 章　同步</a>　<small>6,687 字</small></li>
+<li><a href="02/正文.html#ch19">第 19 章　虚拟内存</a>　<small>6,187 字</small></li>
+<li><a href="02/正文.html#ch20">第 20 章　文件系统与设备</a>　<small>7,118 字</small></li>
+</ul></details>
+<details><summary>02.6　计算理论与形式化方法　<small>5 章 · 37,576 字</small></summary><nav><a href="02/正文.html#s02-6">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="02/正文.html#ch21">第 21 章　自动机</a>　<small>6,861 字</small></li>
+<li><a href="02/正文.html#ch22">第 22 章　形式语言</a>　<small>7,623 字</small></li>
+<li><a href="02/正文.html#ch23">第 23 章　可计算性</a>　<small>8,711 字</small></li>
+<li><a href="02/正文.html#ch24">第 24 章　复杂度</a>　<small>7,054 字</small></li>
+<li><a href="02/正文.html#ch25">第 25 章　规格与模型检查</a>　<small>7,327 字</small></li>
+</ul></details>
+<details><summary>02.5　编译原理与程序语言　<small>5 章 · 35,335 字</small></summary><nav><a href="02/正文.html#s02-5">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="02/正文.html#ch26">第 26 章　词法与语法</a>　<small>7,910 字</small></li>
+<li><a href="02/正文.html#ch27">第 27 章　类型与作用域</a>　<small>7,012 字</small></li>
+<li><a href="02/正文.html#ch28">第 28 章　中间表示</a>　<small>6,348 字</small></li>
+<li><a href="02/正文.html#ch29">第 29 章　数据流分析</a>　<small>6,794 字</small></li>
+<li><a href="02/正文.html#ch30">第 30 章　优化与代码生成</a>　<small>7,271 字</small></li>
+</ul></details>
+<details><summary>02.7　计算机网络　<small>5 章 · 30,178 字</small></summary><nav><a href="02/正文.html#s02-7">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="02/正文.html#ch31">第 31 章　分层</a>　<small>6,414 字</small></li>
+<li><a href="02/正文.html#ch32">第 32 章　链路</a>　<small>5,333 字</small></li>
+<li><a href="02/正文.html#ch33">第 33 章　路由</a>　<small>6,023 字</small></li>
+<li><a href="02/正文.html#ch34">第 34 章　传输</a>　<small>6,300 字</small></li>
+<li><a href="02/正文.html#ch35">第 35 章　应用协议与测量</a>　<small>6,108 字</small></li>
+</ul></details>
+<details><summary>02.8　数据库系统　<small>5 章 · 41,296 字</small></summary><nav><a href="02/正文.html#s02-8">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="02/正文.html#ch36">第 36 章　关系模型</a>　<small>8,134 字</small></li>
+<li><a href="02/正文.html#ch37">第 37 章　查询</a>　<small>7,949 字</small></li>
+<li><a href="02/正文.html#ch38">第 38 章　索引</a>　<small>8,225 字</small></li>
+<li><a href="02/正文.html#ch39">第 39 章　事务</a>　<small>8,627 字</small></li>
+<li><a href="02/正文.html#ch40">第 40 章　恢复与分析</a>　<small>8,361 字</small></li>
+</ul></details>
+<details><summary>02.9　分布式系统　<small>5 章 · 42,318 字</small></summary><nav><a href="02/正文.html#s02-9">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="02/正文.html#ch41">第 41 章　消息与时钟</a>　<small>8,810 字</small></li>
+<li><a href="02/正文.html#ch42">第 42 章　部分失效</a>　<small>8,499 字</small></li>
+<li><a href="02/正文.html#ch43">第 43 章　复制</a>　<small>8,170 字</small></li>
+<li><a href="02/正文.html#ch44">第 44 章　一致性</a>　<small>8,211 字</small></li>
+<li><a href="02/正文.html#ch45">第 45 章　分区与恢复</a>　<small>8,628 字</small></li>
+</ul></details>
+<details><summary>02.10　软件架构与可靠性　<small>5 章 · 35,122 字</small></summary><nav><a href="02/正文.html#s02-10">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="02/正文.html#ch46">第 46 章　需求</a>　<small>7,340 字</small></li>
+<li><a href="02/正文.html#ch47">第 47 章　接口</a>　<small>6,837 字</small></li>
+<li><a href="02/正文.html#ch48">第 48 章　组件边界</a>　<small>7,134 字</small></li>
+<li><a href="02/正文.html#ch49">第 49 章　测试</a>　<small>6,590 字</small></li>
+<li><a href="02/正文.html#ch50">第 50 章　观测与故障恢复</a>　<small>7,221 字</small></li>
+</ul></details>
+<details><summary>02.11　系统安全与智能体防护　<small>5 章 · 5,345 字</small></summary><nav><a href="02/正文.html#s02-11">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="02/正文.html#ch51">第 51 章　界定回放与成绩之间的边界</a>　<small>1,137 字</small></li>
+<li><a href="02/正文.html#ch52">第 52 章　把只读能力落到接口</a>　<small>1,076 字</small></li>
+<li><a href="02/正文.html#ch53">第 53 章　把文件内容当作文件内容</a>　<small>1,082 字</small></li>
+<li><a href="02/正文.html#ch54">第 54 章　把复核放在独立入口</a>　<small>1,007 字</small></li>
+<li><a href="02/正文.html#ch55">第 55 章　记录可验证的行为</a>　<small>1,043 字</small></li>
+</ul></details>
+<details><summary>02.12　现代密码学与数字信任　<small>5 章 · 5,483 字</small></summary><nav><a href="02/正文.html#s02-12">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="02/正文.html#ch56">第 56 章　先绑定文件来源</a>　<small>1,115 字</small></li>
+<li><a href="02/正文.html#ch57">第 57 章　把保密需求和签发手续分清</a>　<small>1,100 字</small></li>
+<li><a href="02/正文.html#ch58">第 58 章　给验证接口明确的输入</a>　<small>1,067 字</small></li>
+<li><a href="02/正文.html#ch59">第 59 章　检查通过后再看文件适用期</a>　<small>1,058 字</small></li>
+<li><a href="02/正文.html#ch60">第 60 章　课程换钥时维护状态</a>　<small>1,143 字</small></li>
+</ul></details>
+<details><summary>02.13　隐私计算与数据治理　<small>5 章 · 5,874 字</small></summary><nav><a href="02/正文.html#s02-13">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="02/正文.html#ch61">第 61 章　一场延迟实验采集什么</a>　<small>1,119 字</small></li>
+<li><a href="02/正文.html#ch62">第 62 章　把记录使用限定于问题</a>　<small>1,148 字</small></li>
+<li><a href="02/正文.html#ch63">第 63 章　只收回答问题需要的时刻</a>　<small>1,088 字</small></li>
+<li><a href="02/正文.html#ch64">第 64 章　阅读汇总也要选定分母</a>　<small>1,413 字</small></li>
+<li><a href="02/正文.html#ch65">第 65 章　计算结束后如何删除</a>　<small>1,106 字</small></li>
+</ul></details>
+</section>
+<section id="s03"><h2>03　<a href="03/正文.html">现代控制论</a></h2><strong>把没看见的状态估出来</strong><p>从小车存档出发。只保存位置会忘记速度，只加传感器又会引入测量噪声。先问现有记录够不够，再问如何估计、怎样反馈，最后追踪循环模型中反复更新的隐状态。</p><small>26 章 · 5 个专题入口 · 235,861 个正文汉字 · 试排页数 528 · 规划 640 页</small>
+<details><summary>03.3　状态空间、观测与估计　<small>5 章 · 41,009 字</small></summary><nav><a href="03/正文.html#s03-3">连读本专题</a> · 计划 123 页</nav><ul>
+<li><a href="03/正文.html#ch1">第 1 章　状态变量与坐标实现</a>　<small>7,775 字</small></li>
+<li><a href="03/正文.html#ch2">第 2 章　状态转移与数值积分</a>　<small>6,533 字</small></li>
+<li><a href="03/正文.html#ch3">第 3 章　特征方向与暂态放大</a>　<small>7,319 字</small></li>
+<li><a href="03/正文.html#ch4">第 4 章　可观测性与极点配置</a>　<small>7,859 字</small></li>
+<li><a href="03/正文.html#ch5">第 5 章　卡尔曼滤波与失配诊断</a>　<small>11,523 字</small></li>
+</ul></details>
+<details><summary>03.1　信号、系统与辨识　<small>5 章 · 46,546 字</small></summary><nav><a href="03/正文.html#s03-1">连读本专题</a> · 计划 123 页</nav><ul>
+<li><a href="03/正文.html#ch6">第 6 章　旋钮采样与时序失真</a>　<small>10,775 字</small></li>
+<li><a href="03/正文.html#ch7">第 7 章　脉冲响应与卷积滤波</a>　<small>8,997 字</small></li>
+<li><a href="03/正文.html#ch8">第 8 章　复平面投影与频谱泄漏</a>　<small>9,052 字</small></li>
+<li><a href="03/正文.html#ch9">第 9 章　频率响应与低通延迟</a>　<small>7,779 字</small></li>
+<li><a href="03/正文.html#ch10">第 10 章　模型辨识与残差检验</a>　<small>9,943 字</small></li>
+</ul></details>
+<details><summary>03.2　反馈、稳定性与数字控制　<small>5 章 · 41,252 字</small></summary><nav><a href="03/正文.html#s03-2">连读本专题</a> · 计划 123 页</nav><ul>
+<li><a href="03/正文.html#ch11">第 11 章　闭环结构与误差传递</a>　<small>8,756 字</small></li>
+<li><a href="03/正文.html#ch12">第 12 章　阶跃响应与二阶指标</a>　<small>7,312 字</small></li>
+<li><a href="03/正文.html#ch13">第 13 章　极零点分布与稳定裕度</a>　<small>8,171 字</small></li>
+<li><a href="03/正文.html#ch14">第 14 章　定时循环与离散化失稳</a>　<small>7,844 字</small></li>
+<li><a href="03/正文.html#ch15">第 15 章　比例积分微分与抗饱和</a>　<small>9,169 字</small></li>
+</ul></details>
+<details><summary>03.4　最优控制、规划与强化学习　<small>5 章 · 48,726 字</small></summary><nav><a href="03/正文.html#s03-4">连读本专题</a> · 计划 123 页</nav><ul>
+<li><a href="03/正文.html#ch16">第 16 章　代价设计与约束边界</a>　<small>9,522 字</small></li>
+<li><a href="03/正文.html#ch17">第 17 章　两步决策与贝尔曼递推</a>　<small>8,592 字</small></li>
+<li><a href="03/正文.html#ch18">第 18 章　线性二次调节与分离原理</a>　<small>9,125 字</small></li>
+<li><a href="03/正文.html#ch19">第 19 章　受限条件下的滚动预测控制</a>　<small>10,032 字</small></li>
+<li><a href="03/正文.html#ch20">第 20 章　从已知模型走向强化学习</a>　<small>11,455 字</small></li>
+</ul></details>
+<details><summary>03.5　Loop Transformer 与控制论　<small>6 章 · 58,328 字</small></summary><nav><a href="03/正文.html#s03-5">连读本专题</a> · 计划 148 页</nav><ul>
+<li><a href="03/正文.html#ch21">第 21 章　区分时间、词元与循环深度</a>　<small>10,450 字</small></li>
+<li><a href="03/正文.html#ch22">第 22 章　迭代映射、不动点与暂态放大</a>　<small>8,363 字</small></li>
+<li><a href="03/正文.html#ch23">第 23 章　连续演化与隐式平衡求解</a>　<small>9,423 字</small></li>
+<li><a href="03/正文.html#ch24">第 24 章　库普曼算子与观测干预</a>　<small>9,798 字</small></li>
+<li><a href="03/正文.html#ch25">第 25 章　自适应停止与算力预算分配</a>　<small>10,673 字</small></li>
+<li><a href="03/正文.html#ch26">第 26 章　指标拆解与停止规则评测</a>　<small>9,621 字</small></li>
+</ul></details>
+</section>
+<section id="s04"><h2>04　<a href="04/正文.html">人工智能</a></h2><strong>让学到的规律经得起换人</strong><p>同一玩家的相邻帧太相似，随机拆帧容易把记住当成泛化。先固定陌生玩家，再看模型表示、训练目标、推理预算和记忆更新。让模型做决定时，还须区分预测偏差和执行偏差。</p><small>53 章 · 10 个专题入口 · 300,290 个正文汉字 · 试排页数 609 · 规划 800 页</small>
+<details><summary>04.1　从样本到能泛化的模型　<small>5 章 · 24,686 字</small></summary><nav><a href="04/正文.html#s04-1">连读本专题</a> · 计划 75 页</nav><ul>
+<li><a href="04/正文.html#ch1">第 1 章　数据切分与泄漏边界</a>　<small>5,281 字</small></li>
+<li><a href="04/正文.html#ch2">第 2 章　线性模型、对数损失与概率校准</a>　<small>4,664 字</small></li>
+<li><a href="04/正文.html#ch3">第 3 章　计算图、反向传播与优化稳定</a>　<small>4,107 字</small></li>
+<li><a href="04/正文.html#ch4">第 4 章　从浅层网络到卷积与序列结构</a>　<small>5,228 字</small></li>
+<li><a href="04/正文.html#ch5">第 5 章　学习曲线、泛化误差与分布外复测</a>　<small>5,406 字</small></li>
+</ul></details>
+<details><summary>04.2　大模型架构的底层原理　<small>6 章 · 39,566 字</small></summary><nav><a href="04/正文.html#s04-2">连读本专题</a> · 计划 91 页</nav><ul>
+<li><a href="04/正文.html#ch6">第 6 章　词元化、嵌入矩阵与张量追踪</a>　<small>6,785 字</small></li>
+<li><a href="04/正文.html#ch7">第 7 章　缩放点积注意力、因果掩码与 RoPE</a>　<small>7,114 字</small></li>
+<li><a href="04/正文.html#ch8">第 8 章　残差流、RMSNorm 与 SwiGLU 块解剖</a>　<small>6,313 字</small></li>
+<li><a href="04/正文.html#ch9">第 9 章　从稠密前馈到 MoE 的路由与通信</a>　<small>6,922 字</small></li>
+<li><a href="04/正文.html#ch10">第 10 章　线性注意力、快速权重与 DeltaNet 更新</a>　<small>6,049 字</small></li>
+<li><a href="04/正文.html#ch11">第 11 章　离散 SSM 到 Mamba 的选择性扫描</a>　<small>6,383 字</small></li>
+</ul></details>
+<details><summary>04.3　从预训练到后训练　<small>5 章 · 24,004 字</small></summary><nav><a href="04/正文.html#s04-3">连读本专题</a> · 计划 76 页</nav><ul>
+<li><a href="04/正文.html#ch12">第 12 章　数据准备与样本生成</a>　<small>4,558 字</small></li>
+<li><a href="04/正文.html#ch13">第 13 章　预训练目标与损失掩码</a>　<small>5,188 字</small></li>
+<li><a href="04/正文.html#ch14">第 14 章　分布式训练与状态恢复</a>　<small>5,232 字</small></li>
+<li><a href="04/正文.html#ch15">第 15 章　后训练对齐与微调机制</a>　<small>4,723 字</small></li>
+<li><a href="04/正文.html#ch16">第 16 章　统一评测与故障留档</a>　<small>4,303 字</small></li>
+</ul></details>
+<details><summary>04.4　大模型推理与加速　<small>6 章 · 44,759 字</small></summary><nav><a href="04/正文.html#s04-4">连读本专题</a> · 计划 90 页</nav><ul>
+<li><a href="04/正文.html#ch17">第 17 章　两阶段推理与延迟指标</a>　<small>7,145 字</small></li>
+<li><a href="04/正文.html#ch18">第 18 章　键值缓存与分页内存</a>　<small>7,199 字</small></li>
+<li><a href="04/正文.html#ch19">第 19 章　分块注意力与屋脊线模型</a>　<small>6,774 字</small></li>
+<li><a href="04/正文.html#ch20">第 20 章　投机解码与分布保真</a>　<small>6,351 字</small></li>
+<li><a href="04/正文.html#ch21">第 21 章　并行词元生成架构对比</a>　<small>8,944 字</small></li>
+<li><a href="04/正文.html#ch22">第 22 章　批处理调度与端到端验证</a>　<small>8,346 字</small></li>
+</ul></details>
+<details><summary>04.5　模型量化与低精度计算　<small>5 章 · 21,306 字</small></summary><nav><a href="04/正文.html#s04-5">连读本专题</a> · 计划 76 页</nav><ul>
+<li><a href="04/正文.html#ch23">第 23 章　数值表示与舍入饱和边界</a>　<small>4,544 字</small></li>
+<li><a href="04/正文.html#ch24">第 24 章　量化尺度、零点与离群值校准</a>　<small>3,895 字</small></li>
+<li><a href="04/正文.html#ch25">第 25 章　量化时机、对象选择与误差传播</a>　<small>4,126 字</small></li>
+<li><a href="04/正文.html#ch26">第 26 章　整数算子融合、累加位宽与存储开销</a>　<small>4,102 字</small></li>
+<li><a href="04/正文.html#ch27">第 27 章　端到端评估与低位宽变慢陷阱</a>　<small>4,639 字</small></li>
+</ul></details>
+<details><summary>04.6　大模型记忆与持续学习　<small>5 章 · 38,372 字</small></summary><nav><a href="04/正文.html#s04-6">连读本专题</a> · 计划 75 页</nav><ul>
+<li><a href="04/正文.html#ch28">第 28 章　事实生命周期与四层记忆载体</a>　<small>8,854 字</small></li>
+<li><a href="04/正文.html#ch29">第 29 章　检索增强、版本冲突与复述核查</a>　<small>7,247 字</small></li>
+<li><a href="04/正文.html#ch30">第 30 章　能量关联记忆、混合态与信息瓶颈</a>　<small>6,929 字</small></li>
+<li><a href="04/正文.html#ch31">第 31 章　快权重、测试时训练与状态隔离</a>　<small>7,249 字</small></li>
+<li><a href="04/正文.html#ch32">第 32 章　持续学习序列、遗忘度量与撤回残留</a>　<small>8,093 字</small></li>
+</ul></details>
+<details><summary>04.7　世界模型、智能体与规划　<small>5 章 · 32,770 字</small></summary><nav><a href="04/正文.html#s04-7">连读本专题</a> · 计划 75 页</nav><ul>
+<li><a href="04/正文.html#ch33">第 33 章　状态、观测、信念与滚动误差</a>　<small>6,410 字</small></li>
+<li><a href="04/正文.html#ch34">第 34 章　卡尔曼滤波与预测编码的误差修正</a>　<small>5,940 字</small></li>
+<li><a href="04/正文.html#ch35">第 35 章　从像素重建到潜变量预测与 JEPA</a>　<small>7,662 字</small></li>
+<li><a href="04/正文.html#ch36">第 36 章　模型规划、工具调用与主动推理的目标对比</a>　<small>6,371 字</small></li>
+<li><a href="04/正文.html#ch37">第 37 章　扰动仿真中的信念、代价与成功率评测</a>　<small>6,387 字</small></li>
+</ul></details>
+<details><summary>04.9　视频生成、三维重建与生成　<small>5 章 · 25,020 字</small></summary><nav><a href="04/正文.html#s04-9">连读本专题</a> · 计划 76 页</nav><ul>
+<li><a href="04/正文.html#ch38">第 38 章　成像几何、双目视差与标定</a>　<small>5,017 字</small></li>
+<li><a href="04/正文.html#ch39">第 39 章　扩散模型、流匹配与潜空间压缩</a>　<small>4,571 字</small></li>
+<li><a href="04/正文.html#ch40">第 40 章　时空注意力、运动表示与长视频一致性</a>　<small>5,069 字</small></li>
+<li><a href="04/正文.html#ch41">第 41 章　三维表示与可微渲染</a>　<small>5,324 字</small></li>
+<li><a href="04/正文.html#ch42">第 42 章　保留视角与未见运动的分离复验</a>　<small>5,039 字</small></li>
+</ul></details>
+<details><summary>04.8　大模型为什么具有智能？　<small>6 章 · 23,648 字</small></summary><nav><a href="04/正文.html#s04-8">连读本专题</a> · 计划 91 页</nav><ul>
+<li><a href="04/正文.html#ch43">第 43 章　可测任务、泛化曲线与 Grokking 核查</a>　<small>3,763 字</small></li>
+<li><a href="04/正文.html#ch44">第 44 章　神经正切核与彩票假说的初始化视角</a>　<small>3,623 字</small></li>
+<li><a href="04/正文.html#ch45">第 45 章　从叠加表征到稀疏自编码器</a>　<small>3,942 字</small></li>
+<li><a href="04/正文.html#ch46">第 46 章　重复片段、归纳头与上下文学习</a>　<small>3,817 字</small></li>
+<li><a href="04/正文.html#ch47">第 47 章　机械可解释性中的消融、替换与恢复验证</a>　<small>3,938 字</small></li>
+<li><a href="04/正文.html#ch48">第 48 章　表示工程干预与多维对照复验</a>　<small>4,565 字</small></li>
+</ul></details>
+<details><summary>04.10　机器人与具身智能　<small>5 章 · 26,159 字</small></summary><nav><a href="04/正文.html#s04-10">连读本专题</a> · 计划 75 页</nav><ul>
+<li><a href="04/正文.html#ch49">第 49 章　刚体变换、正逆运动学与可达空间</a>　<small>4,697 字</small></li>
+<li><a href="04/正文.html#ch50">第 50 章　接触摩擦、动力学与统一时间轴闭环</a>　<small>4,995 字</small></li>
+<li><a href="04/正文.html#ch51">第 51 章　模仿学习、动作分块与视觉语言动作模型</a>　<small>5,505 字</small></li>
+<li><a href="04/正文.html#ch52">第 52 章　扰动注入下的误差累积与恢复行为</a>　<small>4,944 字</small></li>
+<li><a href="04/正文.html#ch53">第 53 章　虚实参数差异、失败分类与评测边界</a>　<small>6,018 字</small></li>
+</ul></details>
+</section>
+<section id="s05"><h2>05　<a href="05/正文.html">电子与芯片</a></h2><strong>追踪一个读数怎样变成一个数</strong><p>沿电压越线的一刻向两侧走。向前追，电路和测量仪器已经改变了信号。向后追，采样时钟、逻辑门、互连和计算单元决定程序何时能用到它。把两侧的误差放回同一张时间表。</p><small>70 章 · 12 个专题入口 · 272,491 个正文汉字 · 试排页数 571 · 规划 780 页</small>
+<details><summary>05.1　电路分析　<small>6 章 · 20,609 字</small></summary><nav><a href="05/正文.html#s05-1">连读本专题</a> · 计划 67 页</nav><ul>
+<li><a href="05/正文.html#ch1">第 1 章　参考点与电压</a>　<small>3,602 字</small></li>
+<li><a href="05/正文.html#ch2">第 2 章　电流守恒</a>　<small>3,211 字</small></li>
+<li><a href="05/正文.html#ch3">第 3 章　回路方程</a>　<small>3,294 字</small></li>
+<li><a href="05/正文.html#ch4">第 4 章　等效电源</a>　<small>3,224 字</small></li>
+<li><a href="05/正文.html#ch5">第 5 章　电容与暂态</a>　<small>3,348 字</small></li>
+<li><a href="05/正文.html#ch6">第 6 章　频率响应</a>　<small>3,930 字</small></li>
+</ul></details>
+<details><summary>05.4　计量与仪器　<small>6 章 · 19,090 字</small></summary><nav><a href="05/正文.html#s05-4">连读本专题</a> · 计划 67 页</nav><ul>
+<li><a href="05/正文.html#ch7">第 7 章　零点和量程</a>　<small>3,339 字</small></li>
+<li><a href="05/正文.html#ch8">第 8 章　校准</a>　<small>2,587 字</small></li>
+<li><a href="05/正文.html#ch9">第 9 章　重复性</a>　<small>3,270 字</small></li>
+<li><a href="05/正文.html#ch10">第 10 章　测量负载</a>　<small>2,730 字</small></li>
+<li><a href="05/正文.html#ch11">第 11 章　不确定度</a>　<small>3,205 字</small></li>
+<li><a href="05/正文.html#ch12">第 12 章　验收方案</a>　<small>3,959 字</small></li>
+</ul></details>
+<details><summary>05.2　模拟电子技术　<small>6 章 · 23,446 字</small></summary><nav><a href="05/正文.html#s05-2">连读本专题</a> · 计划 67 页</nav><ul>
+<li><a href="05/正文.html#ch13">第 13 章　二极管</a>　<small>3,450 字</small></li>
+<li><a href="05/正文.html#ch14">第 14 章　晶体管偏置</a>　<small>3,370 字</small></li>
+<li><a href="05/正文.html#ch15">第 15 章　小信号</a>　<small>3,651 字</small></li>
+<li><a href="05/正文.html#ch16">第 16 章　运放反馈</a>　<small>4,687 字</small></li>
+<li><a href="05/正文.html#ch17">第 17 章　滤波与噪声</a>　<small>3,668 字</small></li>
+<li><a href="05/正文.html#ch18">第 18 章　采样接口</a>　<small>4,620 字</small></li>
+</ul></details>
+<details><summary>05.8　数字逻辑与芯片验证　<small>6 章 · 27,963 字</small></summary><nav><a href="05/正文.html#s05-8">连读本专题</a> · 计划 66 页</nav><ul>
+<li><a href="05/正文.html#ch19">第 19 章　组合逻辑</a>　<small>4,022 字</small></li>
+<li><a href="05/正文.html#ch20">第 20 章　寄存器</a>　<small>4,067 字</small></li>
+<li><a href="05/正文.html#ch21">第 21 章　状态机</a>　<small>4,344 字</small></li>
+<li><a href="05/正文.html#ch22">第 22 章　流水线</a>　<small>4,438 字</small></li>
+<li><a href="05/正文.html#ch23">第 23 章　握手与停顿</a>　<small>5,317 字</small></li>
+<li><a href="05/正文.html#ch24">第 24 章　断言和覆盖</a>　<small>5,775 字</small></li>
+</ul></details>
+<details><summary>05.6　半导体物理与器件　<small>6 章 · 21,504 字</small></summary><nav><a href="05/正文.html#s05-6">连读本专题</a> · 计划 67 页</nav><ul>
+<li><a href="05/正文.html#ch25">第 25 章　能带与载流子</a>　<small>3,876 字</small></li>
+<li><a href="05/正文.html#ch26">第 26 章　漂移和扩散</a>　<small>3,666 字</small></li>
+<li><a href="05/正文.html#ch27">第 27 章　结</a>　<small>3,405 字</small></li>
+<li><a href="05/正文.html#ch28">第 28 章　场效应</a>　<small>3,774 字</small></li>
+<li><a href="05/正文.html#ch29">第 29 章　端口模型</a>　<small>3,093 字</small></li>
+<li><a href="05/正文.html#ch30">第 30 章　工艺差异</a>　<small>3,690 字</small></li>
+</ul></details>
+<details><summary>05.3　电子系统与 PCB 设计　<small>6 章 · 26,231 字</small></summary><nav><a href="05/正文.html#s05-3">连读本专题</a> · 计划 67 页</nav><ul>
+<li><a href="05/正文.html#ch31">第 31 章　需求与器件选型</a>　<small>3,614 字</small></li>
+<li><a href="05/正文.html#ch32">第 32 章　符号和封装</a>　<small>4,877 字</small></li>
+<li><a href="05/正文.html#ch33">第 33 章　网络检查</a>　<small>3,645 字</small></li>
+<li><a href="05/正文.html#ch34">第 34 章　摆放与回流</a>　<small>4,571 字</small></li>
+<li><a href="05/正文.html#ch35">第 35 章　生产文件</a>　<small>4,399 字</small></li>
+<li><a href="05/正文.html#ch36">第 36 章　测试点</a>　<small>5,125 字</small></li>
+</ul></details>
+<details><summary>05.5　微机电系统与传感器　<small>6 章 · 20,611 字</small></summary><nav><a href="05/正文.html#s05-5">连读本专题</a> · 计划 67 页</nav><ul>
+<li><a href="05/正文.html#ch37">第 37 章　位移与弹性</a>　<small>2,965 字</small></li>
+<li><a href="05/正文.html#ch38">第 38 章　电容式感测</a>　<small>2,982 字</small></li>
+<li><a href="05/正文.html#ch39">第 39 章　读出电路</a>　<small>3,370 字</small></li>
+<li><a href="05/正文.html#ch40">第 40 章　采样</a>　<small>3,210 字</small></li>
+<li><a href="05/正文.html#ch41">第 41 章　漂移</a>　<small>3,726 字</small></li>
+<li><a href="05/正文.html#ch42">第 42 章　多传感器校验</a>　<small>4,358 字</small></li>
+</ul></details>
+<details><summary>05.7　模拟集成电路　<small>6 章 · 23,694 字</small></summary><nav><a href="05/正文.html#s05-7">连读本专题</a> · 计划 67 页</nav><ul>
+<li><a href="05/正文.html#ch43">第 43 章　电流镜</a>　<small>3,804 字</small></li>
+<li><a href="05/正文.html#ch44">第 44 章　差分输入</a>　<small>3,953 字</small></li>
+<li><a href="05/正文.html#ch45">第 45 章　增益级</a>　<small>3,732 字</small></li>
+<li><a href="05/正文.html#ch46">第 46 章　频率补偿</a>　<small>4,144 字</small></li>
+<li><a href="05/正文.html#ch47">第 47 章　失配</a>　<small>3,707 字</small></li>
+<li><a href="05/正文.html#ch48">第 48 章　版图与角落仿真</a>　<small>4,354 字</small></li>
+</ul></details>
+<details><summary>05.9　人工智能加速器　<small>6 章 · 24,060 字</small></summary><nav><a href="05/正文.html#s05-9">连读本专题</a> · 计划 67 页</nav><ul>
+<li><a href="05/正文.html#ch49">第 49 章　并行计算</a>　<small>4,324 字</small></li>
+<li><a href="05/正文.html#ch50">第 50 章　分块与复用</a>　<small>4,366 字</small></li>
+<li><a href="05/正文.html#ch51">第 51 章　存储层次</a>　<small>4,112 字</small></li>
+<li><a href="05/正文.html#ch52">第 52 章　低精度</a>　<small>3,922 字</small></li>
+<li><a href="05/正文.html#ch53">第 53 章　带宽约束</a>　<small>3,452 字</small></li>
+<li><a href="05/正文.html#ch54">第 54 章　端到端测量</a>　<small>3,884 字</small></li>
+</ul></details>
+<details><summary>05.10　电子设计自动化与学习方法　<small>6 章 · 24,992 字</small></summary><nav><a href="05/正文.html#s05-10">连读本专题</a> · 计划 67 页</nav><ul>
+<li><a href="05/正文.html#ch55">第 55 章　网表图</a>　<small>4,352 字</small></li>
+<li><a href="05/正文.html#ch56">第 56 章　划分</a>　<small>4,076 字</small></li>
+<li><a href="05/正文.html#ch57">第 57 章　布局</a>　<small>3,662 字</small></li>
+<li><a href="05/正文.html#ch58">第 58 章　布线</a>　<small>4,482 字</small></li>
+<li><a href="05/正文.html#ch59">第 59 章　时序估计</a>　<small>3,976 字</small></li>
+<li><a href="05/正文.html#ch60">第 60 章　候选排序与独立复核</a>　<small>4,444 字</small></li>
+</ul></details>
+<details><summary>05.11　无线通信与边缘系统　<small>5 章 · 20,044 字</small></summary><nav><a href="05/正文.html#s05-11">连读本专题</a> · 计划 55 页</nav><ul>
+<li><a href="05/正文.html#ch61">第 61 章　调制</a>　<small>3,938 字</small></li>
+<li><a href="05/正文.html#ch62">第 62 章　噪声与误码</a>　<small>3,353 字</small></li>
+<li><a href="05/正文.html#ch63">第 63 章　帧和重传</a>　<small>3,988 字</small></li>
+<li><a href="05/正文.html#ch64">第 64 章　端侧压缩</a>　<small>5,069 字</small></li>
+<li><a href="05/正文.html#ch65">第 65 章　延迟与能耗</a>　<small>3,696 字</small></li>
+</ul></details>
+<details><summary>05.12　电机与电力电子　<small>5 章 · 20,247 字</small></summary><nav><a href="05/正文.html#s05-12">连读本专题</a> · 计划 56 页</nav><ul>
+<li><a href="05/正文.html#ch66">第 66 章　绕组模型</a>　<small>3,603 字</small></li>
+<li><a href="05/正文.html#ch67">第 67 章　开关平均</a>　<small>3,906 字</small></li>
+<li><a href="05/正文.html#ch68">第 68 章　电流与转矩</a>　<small>3,550 字</small></li>
+<li><a href="05/正文.html#ch69">第 69 章　转速反馈</a>　<small>4,406 字</small></li>
+<li><a href="05/正文.html#ch70">第 70 章　损耗与温升</a>　<small>4,782 字</small></li>
+</ul></details>
+</section>
+<section id="s06"><h2>06　<a href="06/正文.html">机械与工业设计</a></h2><strong>把动作、结构和使用体验放在一起</strong><p>同一只手拧大旋钮更轻松，却可能走得更远。先分别固定力和行程，接着看材料、传动、振动、热和制造差异怎样进入手感。最后更换产品尺度，检查原先的近似还能保留多少。</p><small>88 章 · 15 个专题入口 · 346,035 个正文汉字 · 试排页数 724 · 规划 880 页</small>
+<details><summary>06.1　理论力学与机构运动　<small>6 章 · 23,881 字</small></summary><nav><a href="06/正文.html#s06-1">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="06/正文.html#ch1">第 1 章　受力图</a>　<small>4,015 字</small></li>
+<li><a href="06/正文.html#ch2">第 2 章　静力矩</a>　<small>4,056 字</small></li>
+<li><a href="06/正文.html#ch3">第 3 章　速度和加速度</a>　<small>3,713 字</small></li>
+<li><a href="06/正文.html#ch4">第 4 章　惯量</a>　<small>3,818 字</small></li>
+<li><a href="06/正文.html#ch5">第 5 章　约束</a>　<small>4,109 字</small></li>
+<li><a href="06/正文.html#ch6">第 6 章　连杆机构</a>　<small>4,170 字</small></li>
+</ul></details>
+<details><summary>06.8　工业设计与产品开发　<small>7 章 · 30,346 字</small></summary><nav><a href="06/正文.html#s06-8">连读本专题</a> · 计划 70 页</nav><ul>
+<li><a href="06/正文.html#ch7">第 7 章　使用情境</a>　<small>4,329 字</small></li>
+<li><a href="06/正文.html#ch8">第 8 章　任务拆解</a>　<small>4,216 字</small></li>
+<li><a href="06/正文.html#ch9">第 9 章　形态草图</a>　<small>4,322 字</small></li>
+<li><a href="06/正文.html#ch10">第 10 章　尺寸模型</a>　<small>4,430 字</small></li>
+<li><a href="06/正文.html#ch11">第 11 章　功能样机</a>　<small>4,247 字</small></li>
+<li><a href="06/正文.html#ch12">第 12 章　装配与维修</a>　<small>4,851 字</small></li>
+<li><a href="06/正文.html#ch13">第 13 章　小批试用</a>　<small>3,951 字</small></li>
+</ul></details>
+<details><summary>06.2　材料力学与结构　<small>6 章 · 25,161 字</small></summary><nav><a href="06/正文.html#s06-2">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="06/正文.html#ch14">第 14 章　拉压</a>　<small>4,339 字</small></li>
+<li><a href="06/正文.html#ch15">第 15 章　扭转</a>　<small>4,428 字</small></li>
+<li><a href="06/正文.html#ch16">第 16 章　弯曲</a>　<small>4,019 字</small></li>
+<li><a href="06/正文.html#ch17">第 17 章　刚度</a>　<small>3,524 字</small></li>
+<li><a href="06/正文.html#ch18">第 18 章　稳定性</a>　<small>3,794 字</small></li>
+<li><a href="06/正文.html#ch19">第 19 章　结构简化</a>　<small>5,057 字</small></li>
+</ul></details>
+<details><summary>06.6　材料选择与热设计　<small>5 章 · 20,201 字</small></summary><nav><a href="06/正文.html#s06-6">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="06/正文.html#ch20">第 20 章　微观结构</a>　<small>4,820 字</small></li>
+<li><a href="06/正文.html#ch21">第 21 章　刚度与强度</a>　<small>3,589 字</small></li>
+<li><a href="06/正文.html#ch22">第 22 章　导热路径</a>　<small>4,111 字</small></li>
+<li><a href="06/正文.html#ch23">第 23 章　接触热阻</a>　<small>3,866 字</small></li>
+<li><a href="06/正文.html#ch24">第 24 章　材料替换与试验</a>　<small>3,815 字</small></li>
+</ul></details>
+<details><summary>06.9　人因工程与交互评价　<small>6 章 · 24,563 字</small></summary><nav><a href="06/正文.html#s06-9">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="06/正文.html#ch25">第 25 章　人体尺寸</a>　<small>3,986 字</small></li>
+<li><a href="06/正文.html#ch26">第 26 章　可达范围</a>　<small>3,771 字</small></li>
+<li><a href="06/正文.html#ch27">第 27 章　视觉与触觉提示</a>　<small>3,928 字</small></li>
+<li><a href="06/正文.html#ch28">第 28 章　错误分类</a>　<small>4,224 字</small></li>
+<li><a href="06/正文.html#ch29">第 29 章　对照试验</a>　<small>3,899 字</small></li>
+<li><a href="06/正文.html#ch30">第 30 章　无障碍复核</a>　<small>4,755 字</small></li>
+</ul></details>
+<details><summary>06.3　机械设计与传动　<small>6 章 · 22,263 字</small></summary><nav><a href="06/正文.html#s06-3">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="06/正文.html#ch31">第 31 章　轴与支承</a>　<small>3,340 字</small></li>
+<li><a href="06/正文.html#ch32">第 32 章　齿轮比</a>　<small>3,755 字</small></li>
+<li><a href="06/正文.html#ch33">第 33 章　连接与预紧</a>　<small>3,549 字</small></li>
+<li><a href="06/正文.html#ch34">第 34 章　摩擦</a>　<small>3,600 字</small></li>
+<li><a href="06/正文.html#ch35">第 35 章　间隙</a>　<small>4,369 字</small></li>
+<li><a href="06/正文.html#ch36">第 36 章　寿命估计</a>　<small>3,650 字</small></li>
+</ul></details>
+<details><summary>06.4　机械振动与工程仿真　<small>6 章 · 26,532 字</small></summary><nav><a href="06/正文.html#s06-4">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="06/正文.html#ch37">第 37 章　弹簧与阻尼</a>　<small>4,552 字</small></li>
+<li><a href="06/正文.html#ch38">第 38 章　频率响应</a>　<small>4,076 字</small></li>
+<li><a href="06/正文.html#ch39">第 39 章　离散化</a>　<small>4,106 字</small></li>
+<li><a href="06/正文.html#ch40">第 40 章　约束与网格</a>　<small>4,592 字</small></li>
+<li><a href="06/正文.html#ch41">第 41 章　收敛</a>　<small>4,561 字</small></li>
+<li><a href="06/正文.html#ch42">第 42 章　实测对照</a>　<small>4,645 字</small></li>
+</ul></details>
+<details><summary>06.5　制造工艺与质量工程　<small>6 章 · 26,217 字</small></summary><nav><a href="06/正文.html#s06-5">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="06/正文.html#ch43">第 43 章　工艺路线</a>　<small>4,359 字</small></li>
+<li><a href="06/正文.html#ch44">第 44 章　尺寸链</a>　<small>4,536 字</small></li>
+<li><a href="06/正文.html#ch45">第 45 章　极限配合</a>　<small>4,426 字</small></li>
+<li><a href="06/正文.html#ch46">第 46 章　检具</a>　<small>4,180 字</small></li>
+<li><a href="06/正文.html#ch47">第 47 章　工业视觉</a>　<small>4,286 字</small></li>
+<li><a href="06/正文.html#ch48">第 48 章　抽样检验</a>　<small>4,430 字</small></li>
+</ul></details>
+<details><summary>06.7　高分子与柔性部件　<small>6 章 · 23,269 字</small></summary><nav><a href="06/正文.html#s06-7">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="06/正文.html#ch49">第 49 章　弹性与黏性</a>　<small>4,056 字</small></li>
+<li><a href="06/正文.html#ch50">第 50 章　蠕变</a>　<small>3,699 字</small></li>
+<li><a href="06/正文.html#ch51">第 51 章　回弹</a>　<small>3,395 字</small></li>
+<li><a href="06/正文.html#ch52">第 52 章　成型收缩</a>　<small>3,988 字</small></li>
+<li><a href="06/正文.html#ch53">第 53 章　表面与握持</a>　<small>3,870 字</small></li>
+<li><a href="06/正文.html#ch54">第 54 章　老化</a>　<small>4,261 字</small></li>
+</ul></details>
+<details><summary>06.10　声音与触觉反馈　<small>5 章 · 18,087 字</small></summary><nav><a href="06/正文.html#s06-10">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="06/正文.html#ch55">第 55 章　触发时刻</a>　<small>4,080 字</small></li>
+<li><a href="06/正文.html#ch56">第 56 章　频率与幅度</a>　<small>3,183 字</small></li>
+<li><a href="06/正文.html#ch57">第 57 章　执行器响应</a>　<small>3,349 字</small></li>
+<li><a href="06/正文.html#ch58">第 58 章　多通道同步</a>　<small>3,853 字</small></li>
+<li><a href="06/正文.html#ch59">第 59 章　主观辨别实验</a>　<small>3,622 字</small></li>
+</ul></details>
+<details><summary>06.11　数字孪生与工业软件　<small>6 章 · 20,938 字</small></summary><nav><a href="06/正文.html#s06-11">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="06/正文.html#ch60">第 60 章　实体标识</a>　<small>3,994 字</small></li>
+<li><a href="06/正文.html#ch61">第 61 章　采集</a>　<small>3,338 字</small></li>
+<li><a href="06/正文.html#ch62">第 62 章　状态同步</a>　<small>3,767 字</small></li>
+<li><a href="06/正文.html#ch63">第 63 章　参数校准</a>　<small>2,942 字</small></li>
+<li><a href="06/正文.html#ch64">第 64 章　漂移监测</a>　<small>3,446 字</small></li>
+<li><a href="06/正文.html#ch65">第 65 章　版本追踪</a>　<small>3,451 字</small></li>
+</ul></details>
+<details><summary>06.15　能源与动力工程　<small>6 章 · 19,876 字</small></summary><nav><a href="06/正文.html#s06-15">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="06/正文.html#ch66">第 66 章　热容</a>　<small>3,635 字</small></li>
+<li><a href="06/正文.html#ch67">第 67 章　热阻</a>　<small>3,511 字</small></li>
+<li><a href="06/正文.html#ch68">第 68 章　传热</a>　<small>3,077 字</small></li>
+<li><a href="06/正文.html#ch69">第 69 章　流体输运</a>　<small>3,162 字</small></li>
+<li><a href="06/正文.html#ch70">第 70 章　能量转换</a>　<small>3,179 字</small></li>
+<li><a href="06/正文.html#ch71">第 71 章　整机能效</a>　<small>3,312 字</small></li>
+</ul></details>
+<details><summary>06.12　汽车工程　<small>6 章 · 22,693 字</small></summary><nav><a href="06/正文.html#s06-12">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="06/正文.html#ch72">第 72 章　车轮运动</a>　<small>4,050 字</small></li>
+<li><a href="06/正文.html#ch73">第 73 章　转向几何</a>　<small>4,264 字</small></li>
+<li><a href="06/正文.html#ch74">第 74 章　轮胎侧偏</a>　<small>3,812 字</small></li>
+<li><a href="06/正文.html#ch75">第 75 章　制动</a>　<small>3,516 字</small></li>
+<li><a href="06/正文.html#ch76">第 76 章　能耗</a>　<small>3,577 字</small></li>
+<li><a href="06/正文.html#ch77">第 77 章　车辆模型校验</a>　<small>3,474 字</small></li>
+</ul></details>
+<details><summary>06.13　航空航天基础　<small>6 章 · 20,683 字</small></summary><nav><a href="06/正文.html#s06-13">连读本专题</a> · 计划 60 页</nav><ul>
+<li><a href="06/正文.html#ch78">第 78 章　相对气流</a>　<small>3,727 字</small></li>
+<li><a href="06/正文.html#ch79">第 79 章　升阻力</a>　<small>3,553 字</small></li>
+<li><a href="06/正文.html#ch80">第 80 章　滑翔</a>　<small>3,496 字</small></li>
+<li><a href="06/正文.html#ch81">第 81 章　静稳定</a>　<small>3,388 字</small></li>
+<li><a href="06/正文.html#ch82">第 82 章　配平</a>　<small>3,022 字</small></li>
+<li><a href="06/正文.html#ch83">第 83 章　飞行数据分析</a>　<small>3,497 字</small></li>
+</ul></details>
+<details><summary>06.14　船舶与海洋工程　<small>5 章 · 21,325 字</small></summary><nav><a href="06/正文.html#s06-14">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="06/正文.html#ch84">第 84 章　浮力</a>　<small>4,405 字</small></li>
+<li><a href="06/正文.html#ch85">第 85 章　排水量</a>　<small>3,745 字</small></li>
+<li><a href="06/正文.html#ch86">第 86 章　重心与稳性</a>　<small>4,569 字</small></li>
+<li><a href="06/正文.html#ch87">第 87 章　阻力</a>　<small>4,154 字</small></li>
+<li><a href="06/正文.html#ch88">第 88 章　波浪响应</a>　<small>4,452 字</small></li>
+</ul></details>
+</section>
+<section id="s07"><h2>07　<a href="07/正文.html">游戏与图形学</a></h2><strong>把一条轨迹变成一次可玩的事件</strong><p>两张画面都没拍到球过门，判定还算数吗？先恢复连续轨迹，再对齐模拟时钟、胜负规则和镜头。把声音与震动加回来后，还要问玩家先接收到哪个线索。</p><small>40 章 · 8 个专题入口 · 240,878 个正文汉字 · 试排页数 507 · 规划 620 页</small>
+<details><summary>07.3　游戏物理与实时仿真　<small>5 章 · 41,173 字</small></summary><nav><a href="07/正文.html#s07-3">连读本专题</a> · 计划 78 页</nav><ul>
+<li><a href="07/正文.html#ch1">第 1 章　运动积分</a>　<small>9,067 字</small></li>
+<li><a href="07/正文.html#ch2">第 2 章　碰撞检测</a>　<small>8,321 字</small></li>
+<li><a href="07/正文.html#ch3">第 3 章　接触与约束</a>　<small>7,924 字</small></li>
+<li><a href="07/正文.html#ch4">第 4 章　固定步长</a>　<small>7,423 字</small></li>
+<li><a href="07/正文.html#ch5">第 5 章　连续碰撞</a>　<small>8,438 字</small></li>
+</ul></details>
+<details><summary>07.1　游戏设计与游戏科学　<small>5 章 · 28,323 字</small></summary><nav><a href="07/正文.html#s07-1">连读本专题</a> · 计划 77 页</nav><ul>
+<li><a href="07/正文.html#ch6">第 6 章　玩家目标</a>　<small>6,087 字</small></li>
+<li><a href="07/正文.html#ch7">第 7 章　可选动作</a>　<small>5,909 字</small></li>
+<li><a href="07/正文.html#ch8">第 8 章　风险与奖励</a>　<small>5,252 字</small></li>
+<li><a href="07/正文.html#ch9">第 9 章　难度与学习</a>　<small>5,418 字</small></li>
+<li><a href="07/正文.html#ch10">第 10 章　试玩实验</a>　<small>5,657 字</small></li>
+</ul></details>
+<details><summary>07.2　从零构建游戏引擎　<small>5 章 · 31,005 字</small></summary><nav><a href="07/正文.html#s07-2">连读本专题</a> · 计划 77 页</nav><ul>
+<li><a href="07/正文.html#ch11">第 11 章　输入与时钟</a>　<small>6,207 字</small></li>
+<li><a href="07/正文.html#ch12">第 12 章　更新与绘制</a>　<small>6,250 字</small></li>
+<li><a href="07/正文.html#ch13">第 13 章　场景和资源</a>　<small>6,833 字</small></li>
+<li><a href="07/正文.html#ch14">第 14 章　存档与回放</a>　<small>5,710 字</small></li>
+<li><a href="07/正文.html#ch15">第 15 章　性能分析</a>　<small>6,005 字</small></li>
+</ul></details>
+<details><summary>07.4　计算机图形学　<small>5 章 · 37,018 字</small></summary><nav><a href="07/正文.html#s07-4">连读本专题</a> · 计划 78 页</nav><ul>
+<li><a href="07/正文.html#ch16">第 16 章　向量与相机</a>　<small>7,401 字</small></li>
+<li><a href="07/正文.html#ch17">第 17 章　投影</a>　<small>6,957 字</small></li>
+<li><a href="07/正文.html#ch18">第 18 章　裁剪与光栅化</a>　<small>7,811 字</small></li>
+<li><a href="07/正文.html#ch19">第 19 章　纹理采样</a>　<small>7,134 字</small></li>
+<li><a href="07/正文.html#ch20">第 20 章　光照与颜色</a>　<small>7,715 字</small></li>
+</ul></details>
+<details><summary>07.6　工程光学与视觉感知　<small>5 章 · 24,201 字</small></summary><nav><a href="07/正文.html#s07-6">连读本专题</a> · 计划 78 页</nav><ul>
+<li><a href="07/正文.html#ch21">第 21 章　成像</a>　<small>5,490 字</small></li>
+<li><a href="07/正文.html#ch22">第 22 章　视场</a>　<small>4,691 字</small></li>
+<li><a href="07/正文.html#ch23">第 23 章　景深</a>　<small>4,127 字</small></li>
+<li><a href="07/正文.html#ch24">第 24 章　显示与对比</a>　<small>4,490 字</small></li>
+<li><a href="07/正文.html#ch25">第 25 章　双眼线索与视觉判断</a>　<small>5,403 字</small></li>
+</ul></details>
+<details><summary>07.5　技术美术与实时渲染　<small>5 章 · 24,293 字</small></summary><nav><a href="07/正文.html#s07-5">连读本专题</a> · 计划 77 页</nav><ul>
+<li><a href="07/正文.html#ch26">第 26 章　美术资产</a>　<small>5,182 字</small></li>
+<li><a href="07/正文.html#ch27">第 27 章　材质与着色</a>　<small>4,892 字</small></li>
+<li><a href="07/正文.html#ch28">第 28 章　骨骼动画</a>　<small>4,799 字</small></li>
+<li><a href="07/正文.html#ch29">第 29 章　后处理</a>　<small>4,332 字</small></li>
+<li><a href="07/正文.html#ch30">第 30 章　性能预算</a>　<small>5,088 字</small></li>
+</ul></details>
+<details><summary>07.7　声音设计与触觉交互　<small>5 章 · 31,968 字</small></summary><nav><a href="07/正文.html#s07-7">连读本专题</a> · 计划 77 页</nav><ul>
+<li><a href="07/正文.html#ch31">第 31 章　波形</a>　<small>6,762 字</small></li>
+<li><a href="07/正文.html#ch32">第 32 章　响度与包络</a>　<small>5,807 字</small></li>
+<li><a href="07/正文.html#ch33">第 33 章　空间提示</a>　<small>5,442 字</small></li>
+<li><a href="07/正文.html#ch34">第 34 章　触觉反馈</a>　<small>5,996 字</small></li>
+<li><a href="07/正文.html#ch35">第 35 章　多通道同步</a>　<small>7,961 字</small></li>
+</ul></details>
+<details><summary>07.8　计算艺术与生成式设计　<small>5 章 · 22,897 字</small></summary><nav><a href="07/正文.html#s07-8">连读本专题</a> · 计划 78 页</nav><ul>
+<li><a href="07/正文.html#ch36">第 36 章　参数曲线</a>　<small>4,774 字</small></li>
+<li><a href="07/正文.html#ch37">第 37 章　几何变换</a>　<small>4,317 字</small></li>
+<li><a href="07/正文.html#ch38">第 38 章　图案与递归</a>　<small>4,421 字</small></li>
+<li><a href="07/正文.html#ch39">第 39 章　随机生成</a>　<small>4,131 字</small></li>
+<li><a href="07/正文.html#ch40">第 40 章　交互与约束</a>　<small>5,254 字</small></li>
+</ul></details>
+</section>
+<section id="s08"><h2>08　<a href="08/正文.html">量化金融</a></h2><strong>只凭当时可见的资料重建一次决定</strong><p>虚构数据表里有事件、送达和修订三个时刻。固定一个观察时点，逐行恢复当时可见的版本，随后再谈记账、波动、统计检验和事件回放。换一个截止时刻，追查结论为何改变。</p><small>48 章 · 8 个专题入口 · 244,874 个正文汉字 · 试排页数 520 · 规划 620 页</small>
+<details><summary>08.2　金融数据工程　<small>6 章 · 33,985 字</small></summary><nav><a href="08/正文.html#s08-2">连读本专题</a> · 计划 78 页</nav><ul>
+<li><a href="08/正文.html#ch1">第 1 章　标识符</a>　<small>6,272 字</small></li>
+<li><a href="08/正文.html#ch2">第 2 章　交易日历</a>　<small>5,561 字</small></li>
+<li><a href="08/正文.html#ch3">第 3 章　事件时刻</a>　<small>5,079 字</small></li>
+<li><a href="08/正文.html#ch4">第 4 章　公布与修订</a>　<small>5,999 字</small></li>
+<li><a href="08/正文.html#ch5">第 5 章　历史成分</a>　<small>4,928 字</small></li>
+<li><a href="08/正文.html#ch6">第 6 章　快照复原</a>　<small>6,146 字</small></li>
+</ul></details>
+<details><summary>08.1　金融数学与现金流　<small>6 章 · 30,224 字</small></summary><nav><a href="08/正文.html#s08-1">连读本专题</a> · 计划 77 页</nav><ul>
+<li><a href="08/正文.html#ch7">第 7 章　现金流方向</a>　<small>6,217 字</small></li>
+<li><a href="08/正文.html#ch8">第 8 章　单利与复利</a>　<small>4,654 字</small></li>
+<li><a href="08/正文.html#ch9">第 9 章　折现</a>　<small>4,516 字</small></li>
+<li><a href="08/正文.html#ch10">第 10 章　收益口径</a>　<small>4,420 字</small></li>
+<li><a href="08/正文.html#ch11">第 11 章　分配与再投入</a>　<small>4,855 字</small></li>
+<li><a href="08/正文.html#ch12">第 12 章　账户核对</a>　<small>5,562 字</small></li>
+</ul></details>
+<details><summary>08.3　市场微观结构　<small>6 章 · 32,872 字</small></summary><nav><a href="08/正文.html#s08-3">连读本专题</a> · 计划 77 页</nav><ul>
+<li><a href="08/正文.html#ch13">第 13 章　买卖报价</a>　<small>4,958 字</small></li>
+<li><a href="08/正文.html#ch14">第 14 章　订单簿</a>　<small>5,418 字</small></li>
+<li><a href="08/正文.html#ch15">第 15 章　价格与数量优先级</a>　<small>5,588 字</small></li>
+<li><a href="08/正文.html#ch16">第 16 章　撤回</a>　<small>5,505 字</small></li>
+<li><a href="08/正文.html#ch17">第 17 章　部分成交</a>　<small>5,428 字</small></li>
+<li><a href="08/正文.html#ch18">第 18 章　成交成本</a>　<small>5,975 字</small></li>
+</ul></details>
+<details><summary>08.4　金融时间序列　<small>6 章 · 23,343 字</small></summary><nav><a href="08/正文.html#s08-4">连读本专题</a> · 计划 78 页</nav><ul>
+<li><a href="08/正文.html#ch19">第 19 章　价格和差分</a>　<small>4,100 字</small></li>
+<li><a href="08/正文.html#ch20">第 20 章　滞后</a>　<small>3,684 字</small></li>
+<li><a href="08/正文.html#ch21">第 21 章　自相关</a>　<small>3,599 字</small></li>
+<li><a href="08/正文.html#ch22">第 22 章　波动聚集</a>　<small>3,518 字</small></li>
+<li><a href="08/正文.html#ch23">第 23 章　结构变化</a>　<small>3,932 字</small></li>
+<li><a href="08/正文.html#ch24">第 24 章　逐期预测</a>　<small>4,510 字</small></li>
+</ul></details>
+<details><summary>08.5　因子研究与统计检验　<small>6 章 · 29,444 字</small></summary><nav><a href="08/正文.html#s08-5">连读本专题</a> · 计划 78 页</nav><ul>
+<li><a href="08/正文.html#ch25">第 25 章　假设登记</a>　<small>5,690 字</small></li>
+<li><a href="08/正文.html#ch26">第 26 章　特征与标签</a>　<small>4,549 字</small></li>
+<li><a href="08/正文.html#ch27">第 27 章　横截面比较</a>　<small>4,388 字</small></li>
+<li><a href="08/正文.html#ch28">第 28 章　暴露分解</a>　<small>4,229 字</small></li>
+<li><a href="08/正文.html#ch29">第 29 章　多重检验</a>　<small>5,227 字</small></li>
+<li><a href="08/正文.html#ch30">第 30 章　样本外复核</a>　<small>5,361 字</small></li>
+</ul></details>
+<details><summary>08.6　组合与风险度量　<small>6 章 · 26,110 字</small></summary><nav><a href="08/正文.html#s08-6">连读本专题</a> · 计划 77 页</nav><ul>
+<li><a href="08/正文.html#ch31">第 31 章　权重</a>　<small>4,612 字</small></li>
+<li><a href="08/正文.html#ch32">第 32 章　收益分解</a>　<small>3,777 字</small></li>
+<li><a href="08/正文.html#ch33">第 33 章　协方差</a>　<small>4,215 字</small></li>
+<li><a href="08/正文.html#ch34">第 34 章　约束</a>　<small>4,343 字</small></li>
+<li><a href="08/正文.html#ch35">第 35 章　情景损失</a>　<small>4,503 字</small></li>
+<li><a href="08/正文.html#ch36">第 36 章　集中度与敏感性</a>　<small>4,660 字</small></li>
+</ul></details>
+<details><summary>08.7　事件驱动回测　<small>6 章 · 32,035 字</small></summary><nav><a href="08/正文.html#s08-7">连读本专题</a> · 计划 77 页</nav><ul>
+<li><a href="08/正文.html#ch37">第 37 章　可用信息集</a>　<small>5,445 字</small></li>
+<li><a href="08/正文.html#ch38">第 38 章　决策与提交</a>　<small>6,032 字</small></li>
+<li><a href="08/正文.html#ch39">第 39 章　模拟撮合</a>　<small>5,220 字</small></li>
+<li><a href="08/正文.html#ch40">第 40 章　成本</a>　<small>5,074 字</small></li>
+<li><a href="08/正文.html#ch41">第 41 章　持仓和现金</a>　<small>4,933 字</small></li>
+<li><a href="08/正文.html#ch42">第 42 章　基准与归因</a>　<small>5,331 字</small></li>
+</ul></details>
+<details><summary>08.8　交易系统的可靠性与审计　<small>6 章 · 36,861 字</small></summary><nav><a href="08/正文.html#s08-8">连读本专题</a> · 计划 78 页</nav><ul>
+<li><a href="08/正文.html#ch43">第 43 章　事件标识</a>　<small>6,744 字</small></li>
+<li><a href="08/正文.html#ch44">第 44 章　状态迁移</a>　<small>6,075 字</small></li>
+<li><a href="08/正文.html#ch45">第 45 章　重试与去重</a>　<small>6,656 字</small></li>
+<li><a href="08/正文.html#ch46">第 46 章　回放</a>　<small>5,165 字</small></li>
+<li><a href="08/正文.html#ch47">第 47 章　余额核对</a>　<small>5,125 字</small></li>
+<li><a href="08/正文.html#ch48">第 48 章　故障复盘</a>　<small>7,096 字</small></li>
+</ul></details>
+</section>
+<section id="s09"><h2>09　<a href="09/正文.html">认知与意识科学</a></h2><strong>从按键行为追到可以支持的主张</strong><p>观察者按下了键，先别急着说他看见了什么。改变信号比例和奖惩条件，分别估计感知敏感度与作答偏好。再把群体活动、记忆维持和主观报告看成不同证据，逐一辨认它们排除了哪些解释。</p><small>25 章 · 5 个专题入口 · 274,912 个正文汉字 · 试排页数 517 · 规划 560 页</small>
+<details><summary>09.1　知觉、注意与行为实验　<small>5 章 · 54,172 字</small></summary><nav><a href="09/正文.html#s09-1">连读本专题</a> · 计划 112 页</nav><ul>
+<li><a href="09/正文.html#ch1">第 1 章　可测任务与时间校准</a>　<small>11,273 字</small></li>
+<li><a href="09/正文.html#ch2">第 2 章　阈值测量与心理测量曲线</a>　<small>10,069 字</small></li>
+<li><a href="09/正文.html#ch3">第 3 章　信号检测与判定标准</a>　<small>10,307 字</small></li>
+<li><a href="09/正文.html#ch4">第 4 章　选择性注意与反应时分布</a>　<small>11,359 字</small></li>
+<li><a href="09/正文.html#ch5">第 5 章　实验设计与误差分解</a>　<small>11,164 字</small></li>
+</ul></details>
+<details><summary>09.2　计算神经科学与群体编码　<small>5 章 · 48,018 字</small></summary><nav><a href="09/正文.html#s09-2">连读本专题</a> · 计划 112 页</nav><ul>
+<li><a href="09/正文.html#ch6">第 6 章　漏电积分发放模型</a>　<small>9,146 字</small></li>
+<li><a href="09/正文.html#ch7">第 7 章　脉冲序列与分箱变异</a>　<small>9,777 字</small></li>
+<li><a href="09/正文.html#ch8">第 8 章　群体编码与概率解码</a>　<small>10,551 字</small></li>
+<li><a href="09/正文.html#ch9">第 9 章　递归网络与吸引子动态</a>　<small>8,813 字</small></li>
+<li><a href="09/正文.html#ch10">第 10 章　测量限制与尺度转换</a>　<small>9,731 字</small></li>
+</ul></details>
+<details><summary>09.3　工作记忆、学习与决策　<small>5 章 · 49,228 字</small></summary><nav><a href="09/正文.html#s09-3">连读本专题</a> · 计划 112 页</nav><ul>
+<li><a href="09/正文.html#ch11">第 11 章　工作记忆维持与容量限制</a>　<small>11,107 字</small></li>
+<li><a href="09/正文.html#ch12">第 12 章　提取间隔与巩固迁移</a>　<small>9,831 字</small></li>
+<li><a href="09/正文.html#ch13">第 13 章　预测误差与信念更新</a>　<small>9,148 字</small></li>
+<li><a href="09/正文.html#ch14">第 14 章　证据累积与漂移扩散</a>　<small>8,872 字</small></li>
+<li><a href="09/正文.html#ch15">第 15 章　模型识别与样本外检验</a>　<small>10,270 字</small></li>
+</ul></details>
+<details><summary>09.4　意识科学与证据评价　<small>5 章 · 64,559 字</small></summary><nav><a href="09/正文.html#s09-4">连读本专题</a> · 计划 112 页</nav><ul>
+<li><a href="09/正文.html#ch16">第 16 章　概念区分与可测指标</a>　<small>13,056 字</small></li>
+<li><a href="09/正文.html#ch17">第 17 章　经典范式与混淆因素</a>　<small>12,242 字</small></li>
+<li><a href="09/正文.html#ch18">第 18 章　有报告与无报告范式</a>　<small>11,870 字</small></li>
+<li><a href="09/正文.html#ch19">第 19 章　四大理论与对照预测</a>　<small>14,500 字</small></li>
+<li><a href="09/正文.html#ch20">第 20 章　因果时间线与证据复核</a>　<small>12,891 字</small></li>
+</ul></details>
+<details><summary>09.5　全局工作空间与机器意识问题　<small>5 章 · 58,935 字</small></summary><nav><a href="09/正文.html#s09-5">连读本专题</a> · 计划 112 页</nav><ul>
+<li><a href="09/正文.html#ch21">第 21 章　简化工作空间与三事件分离</a>　<small>11,693 字</small></li>
+<li><a href="09/正文.html#ch22">第 22 章　认知架构与神经点火机制</a>　<small>10,227 字</small></li>
+<li><a href="09/正文.html#ch23">第 23 章　干预消融与替代解释检验</a>　<small>11,509 字</small></li>
+<li><a href="09/正文.html#ch24">第 24 章　现代架构的对应与缺口</a>　<small>12,115 字</small></li>
+<li><a href="09/正文.html#ch25">第 25 章　机器意识主张与证据边界</a>　<small>13,391 字</small></li>
+</ul></details>
+</section>
+<section id="s10"><h2>10　<a href="10/正文.html">其他交叉学科</a></h2><strong>换一个领域，先检查推理的单位</strong><p>同一张图裁出的十块图像能否算十份独立证据？从这个问题走到原件、版本、授权、采集、尺度和资源分配。每次换领域，先指明什么算一个样本，再试着构造一条能推翻原判断的记录。</p><small>108 章 · 18 个专题入口 · 366,751 个正文汉字 · 试排页数 789 · 规划 900 页</small>
+<details><summary>10.6　成像数据与证据评价　<small>6 章 · 26,047 字</small></summary><nav><a href="10/正文.html#s10-6">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch1">第 1 章　像素与切片</a>　<small>4,593 字</small></li>
+<li><a href="10/正文.html#ch2">第 2 章　观测单位</a>　<small>3,931 字</small></li>
+<li><a href="10/正文.html#ch3">第 3 章　分组抽样</a>　<small>4,903 字</small></li>
+<li><a href="10/正文.html#ch4">第 4 章　一致性</a>　<small>3,657 字</small></li>
+<li><a href="10/正文.html#ch5">第 5 章　误差分析</a>　<small>4,185 字</small></li>
+<li><a href="10/正文.html#ch6">第 6 章　外部验证</a>　<small>4,778 字</small></li>
+</ul></details>
+<details><summary>10.4　软件可靠性与形式化方法　<small>6 章 · 17,331 字</small></summary><nav><a href="10/正文.html#s10-4">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch7">第 7 章　一份请求，两张回执</a>　<small>3,352 字</small></li>
+<li><a href="10/正文.html#ch8">第 8 章　保存一条每一步都该成立的等式</a>　<small>2,732 字</small></li>
+<li><a href="10/正文.html#ch9">第 9 章　两个人都看见最后一席</a>　<small>2,664 字</small></li>
+<li><a href="10/正文.html#ch10">第 10 章　把分散的修改放回一个决定里</a>　<small>2,818 字</small></li>
+<li><a href="10/正文.html#ch11">第 11 章　数据已存，邮件尚未送达</a>　<small>2,750 字</small></li>
+<li><a href="10/正文.html#ch12">第 12 章　把发现错误的那次顺序留下来</a>　<small>3,015 字</small></li>
+</ul></details>
+<details><summary>10.7　数字人文、考古与媒介鉴证　<small>6 章 · 29,335 字</small></summary><nav><a href="10/正文.html#s10-7">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch13">第 13 章　原件与转述</a>　<small>5,738 字</small></li>
+<li><a href="10/正文.html#ch14">第 14 章　来源图</a>　<small>4,487 字</small></li>
+<li><a href="10/正文.html#ch15">第 15 章　版本异文</a>　<small>4,704 字</small></li>
+<li><a href="10/正文.html#ch16">第 16 章　时间约束</a>　<small>4,850 字</small></li>
+<li><a href="10/正文.html#ch17">第 17 章　独立证据</a>　<small>4,742 字</small></li>
+<li><a href="10/正文.html#ch18">第 18 章　不确定性标注</a>　<small>4,814 字</small></li>
+</ul></details>
+<details><summary>10.10　科学哲学与技术发展史　<small>6 章 · 24,656 字</small></summary><nav><a href="10/正文.html#s10-10">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch19">第 19 章　观察与解释</a>　<small>4,161 字</small></li>
+<li><a href="10/正文.html#ch20">第 20 章　可检验预测</a>　<small>3,650 字</small></li>
+<li><a href="10/正文.html#ch21">第 21 章　对立模型</a>　<small>3,963 字</small></li>
+<li><a href="10/正文.html#ch22">第 22 章　失败实验</a>　<small>4,056 字</small></li>
+<li><a href="10/正文.html#ch23">第 23 章　证据修订</a>　<small>4,056 字</small></li>
+<li><a href="10/正文.html#ch24">第 24 章　原始史料</a>　<small>4,770 字</small></li>
+</ul></details>
+<details><summary>10.3　隐私计算与数据治理　<small>6 章 · 17,430 字</small></summary><nav><a href="10/正文.html#s10-3">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch25">第 25 章　一张报名表服务了几种用途</a>　<small>2,850 字</small></li>
+<li><a href="10/正文.html#ch26">第 26 章　先在源头把问题算完</a>　<small>2,981 字</small></li>
+<li><a href="10/正文.html#ch27">第 27 章　编号和联系方式分开放</a>　<small>2,555 字</small></li>
+<li><a href="10/正文.html#ch28">第 28 章　百分比里可能藏着一位迟到者</a>　<small>3,203 字</small></li>
+<li><a href="10/正文.html#ch29">第 29 章　谁把两张表重新连在了一起</a>　<small>2,623 字</small></li>
+<li><a href="10/正文.html#ch30">第 30 章　删除原表后沿哪条线追下去</a>　<small>3,218 字</small></li>
+</ul></details>
+<details><summary>10.5　计算物理与地球系统　<small>6 章 · 21,494 字</small></summary><nav><a href="10/正文.html#s10-5">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch31">第 31 章　守恒量</a>　<small>3,980 字</small></li>
+<li><a href="10/正文.html#ch32">第 32 章　离散网格</a>　<small>3,477 字</small></li>
+<li><a href="10/正文.html#ch33">第 33 章　边界条件</a>　<small>3,534 字</small></li>
+<li><a href="10/正文.html#ch34">第 34 章　稳定性</a>　<small>3,289 字</small></li>
+<li><a href="10/正文.html#ch35">第 35 章　参数敏感性</a>　<small>3,307 字</small></li>
+<li><a href="10/正文.html#ch36">第 36 章　观测验证</a>　<small>3,907 字</small></li>
+</ul></details>
+<details><summary>10.8　天文观测与遥感　<small>6 章 · 29,259 字</small></summary><nav><a href="10/正文.html#s10-8">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch37">第 37 章　成像</a>　<small>5,217 字</small></li>
+<li><a href="10/正文.html#ch38">第 38 章　标定</a>　<small>5,035 字</small></li>
+<li><a href="10/正文.html#ch39">第 39 章　波段</a>　<small>4,642 字</small></li>
+<li><a href="10/正文.html#ch40">第 40 章　观测窗口</a>　<small>4,320 字</small></li>
+<li><a href="10/正文.html#ch41">第 41 章　周期估计</a>　<small>4,650 字</small></li>
+<li><a href="10/正文.html#ch42">第 42 章　多源复核</a>　<small>5,395 字</small></li>
+</ul></details>
+<details><summary>10.9　农业工程与环境监测　<small>6 章 · 22,891 字</small></summary><nav><a href="10/正文.html#s10-9">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch43">第 43 章　站点选址</a>　<small>4,158 字</small></li>
+<li><a href="10/正文.html#ch44">第 44 章　传感器校准</a>　<small>3,331 字</small></li>
+<li><a href="10/正文.html#ch45">第 45 章　空间插值</a>　<small>3,277 字</small></li>
+<li><a href="10/正文.html#ch46">第 46 章　缺测</a>　<small>4,206 字</small></li>
+<li><a href="10/正文.html#ch47">第 47 章　水量核算</a>　<small>3,742 字</small></li>
+<li><a href="10/正文.html#ch48">第 48 章　长期复测</a>　<small>4,177 字</small></li>
+</ul></details>
+<details><summary>10.12　运筹学、交通与服务系统　<small>6 章 · 28,245 字</small></summary><nav><a href="10/正文.html#s10-12">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch49">第 49 章　排队</a>　<small>5,449 字</small></li>
+<li><a href="10/正文.html#ch50">第 50 章　路径</a>　<small>4,605 字</small></li>
+<li><a href="10/正文.html#ch51">第 51 章　容量</a>　<small>4,970 字</small></li>
+<li><a href="10/正文.html#ch52">第 52 章　调度</a>　<small>4,137 字</small></li>
+<li><a href="10/正文.html#ch53">第 53 章　约束</a>　<small>4,320 字</small></li>
+<li><a href="10/正文.html#ch54">第 54 章　离散事件模拟</a>　<small>4,764 字</small></li>
+</ul></details>
+<details><summary>10.13　技术经济学与组织设计　<small>6 章 · 32,731 字</small></summary><nav><a href="10/正文.html#s10-13">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch55">第 55 章　投入与产出</a>　<small>5,913 字</small></li>
+<li><a href="10/正文.html#ch56">第 56 章　机会成本</a>　<small>5,855 字</small></li>
+<li><a href="10/正文.html#ch57">第 57 章　激励</a>　<small>5,089 字</small></li>
+<li><a href="10/正文.html#ch58">第 58 章　协作</a>　<small>5,319 字</small></li>
+<li><a href="10/正文.html#ch59">第 59 章　外部性</a>　<small>5,094 字</small></li>
+<li><a href="10/正文.html#ch60">第 60 章　效果评估</a>　<small>5,461 字</small></li>
+</ul></details>
+<details><summary>10.1　网络防御与智能体安全　<small>7 章 · 7,590 字</small></summary><nav><a href="10/正文.html#s10-1">连读本专题</a> · 计划 58 页</nav><ul>
+<li><a href="10/正文.html#ch61">第 61 章　先给一封信找齐经手人</a>　<small>1,229 字</small></li>
+<li><a href="10/正文.html#ch62">第 62 章　信里写着“请回复”，谁说了算</a>　<small>1,056 字</small></li>
+<li><a href="10/正文.html#ch63">第 63 章　谁登录，谁执行，代表谁</a>　<small>1,109 字</small></li>
+<li><a href="10/正文.html#ch64">第 64 章　给一次发送划定范围</a>　<small>1,032 字</small></li>
+<li><a href="10/正文.html#ch65">第 65 章　给没有发生的动作留下证据</a>　<small>1,054 字</small></li>
+<li><a href="10/正文.html#ch66">第 66 章　一声告警背后可能有多少封信</a>　<small>1,071 字</small></li>
+<li><a href="10/正文.html#ch67">第 67 章　从停机的那一步恢复</a>　<small>1,039 字</small></li>
+</ul></details>
+<details><summary>10.2　密码学安全工程与数字信任　<small>6 章 · 6,393 字</small></summary><nav><a href="10/正文.html#s10-2">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch68">第 68 章　签名有效，为什么仍要问是哪一版</a>　<small>1,062 字</small></li>
+<li><a href="10/正文.html#ch69">第 69 章　接口接收的是哪一串字节</a>　<small>1,097 字</small></li>
+<li><a href="10/正文.html#ch70">第 70 章　验证一份声明的主体</a>　<small>1,075 字</small></li>
+<li><a href="10/正文.html#ch71">第 71 章　换一把工作钥匙，怎样保住旧记录</a>　<small>1,119 字</small></li>
+<li><a href="10/正文.html#ch72">第 72 章　离线三天，最新两个字还有多大把握</a>　<small>1,002 字</small></li>
+<li><a href="10/正文.html#ch73">第 73 章　让两个阅读器做同一张答卷</a>　<small>1,038 字</small></li>
+</ul></details>
+<details><summary>10.11　电力系统与算力基础设施　<small>6 章 · 22,488 字</small></summary><nav><a href="10/正文.html#s10-11">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch74">第 74 章　功率与电量</a>　<small>4,291 字</small></li>
+<li><a href="10/正文.html#ch75">第 75 章　昼夜负载</a>　<small>3,319 字</small></li>
+<li><a href="10/正文.html#ch76">第 76 章　冗余</a>　<small>3,981 字</small></li>
+<li><a href="10/正文.html#ch77">第 77 章　制冷</a>　<small>2,949 字</small></li>
+<li><a href="10/正文.html#ch78">第 78 章　调度</a>　<small>3,343 字</small></li>
+<li><a href="10/正文.html#ch79">第 79 章　能耗分摊</a>　<small>4,605 字</small></li>
+</ul></details>
+<details><summary>10.14　建筑与空间设计　<small>6 章 · 23,785 字</small></summary><nav><a href="10/正文.html#s10-14">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch80">第 80 章　尺度</a>　<small>4,155 字</small></li>
+<li><a href="10/正文.html#ch81">第 81 章　动线</a>　<small>3,962 字</small></li>
+<li><a href="10/正文.html#ch82">第 82 章　开口</a>　<small>3,587 字</small></li>
+<li><a href="10/正文.html#ch83">第 83 章　采光</a>　<small>3,617 字</small></li>
+<li><a href="10/正文.html#ch84">第 84 章　热环境</a>　<small>3,803 字</small></li>
+<li><a href="10/正文.html#ch85">第 85 章　使用反馈</a>　<small>4,661 字</small></li>
+</ul></details>
+<details><summary>10.15　复杂系统与网络科学　<small>6 章 · 14,400 字</small></summary><nav><a href="10/正文.html#s10-15">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch86">第 86 章　一张有五个人的关系图</a>　<small>2,106 字</small></li>
+<li><a href="10/正文.html#ch87">第 87 章　沿边抽样的偏差</a>　<small>2,485 字</small></li>
+<li><a href="10/正文.html#ch88">第 88 章　人走到人</a>　<small>1,865 字</small></li>
+<li><a href="10/正文.html#ch89">第 89 章　消息传播</a>　<small>2,810 字</small></li>
+<li><a href="10/正文.html#ch90">第 90 章　新朋友带来的反馈</a>　<small>2,503 字</small></li>
+<li><a href="10/正文.html#ch91">第 91 章　用最小实验复算</a>　<small>2,631 字</small></li>
+</ul></details>
+<details><summary>10.18　数理逻辑与自动推理　<small>6 章 · 17,659 字</small></summary><nav><a href="10/正文.html#s10-18">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch92">第 92 章　把一句规定变成语法树</a>　<small>3,526 字</small></li>
+<li><a href="10/正文.html#ch93">第 93 章　逐步解释状态</a>　<small>2,527 字</small></li>
+<li><a href="10/正文.html#ch94">第 94 章　用归纳检查不变量</a>　<small>2,906 字</small></li>
+<li><a href="10/正文.html#ch95">第 95 章　哪组状态可同时成立</a>　<small>2,897 字</small></li>
+<li><a href="10/正文.html#ch96">第 96 章　按最短步数找反例</a>　<small>2,684 字</small></li>
+<li><a href="10/正文.html#ch97">第 97 章　把反例用作迁移测试</a>　<small>3,119 字</small></li>
+</ul></details>
+<details><summary>10.16　计算艺术与生成设计　<small>6 章 · 16,166 字</small></summary><nav><a href="10/正文.html#s10-16">连读本专题</a> · 计划 50 页</nav><ul>
+<li><a href="10/正文.html#ch98">第 98 章　控制点与直观轮廓</a>　<small>2,994 字</small></li>
+<li><a href="10/正文.html#ch99">第 99 章　参数曲线的局部变化</a>　<small>2,717 字</small></li>
+<li><a href="10/正文.html#ch100">第 100 章　从平面轮廓到曲面</a>　<small>2,523 字</small></li>
+<li><a href="10/正文.html#ch101">第 101 章　尺寸与切线约束</a>　<small>2,571 字</small></li>
+<li><a href="10/正文.html#ch102">第 102 章　可复现生成</a>　<small>2,697 字</small></li>
+<li><a href="10/正文.html#ch103">第 103 章　视觉评价与达标</a>　<small>2,664 字</small></li>
+</ul></details>
+<details><summary>10.17　量子物理与量子信息　<small>5 章 · 8,851 字</small></summary><nav><a href="10/正文.html#s10-17">连读本专题</a> · 计划 42 页</nav><ul>
+<li><a href="10/正文.html#ch104">第 104 章　幅度和归一化</a>　<small>2,252 字</small></li>
+<li><a href="10/正文.html#ch105">第 105 章　换测量基</a>　<small>1,079 字</small></li>
+<li><a href="10/正文.html#ch106">第 106 章　幅度相加的顺序</a>　<small>1,575 字</small></li>
+<li><a href="10/正文.html#ch107">第 107 章　两个系统的联合状态</a>　<small>1,844 字</small></li>
+<li><a href="10/正文.html#ch108">第 108 章　用小样本复查仿真</a>　<small>2,101 字</small></li>
+</ul></details>
+</section>
+<script>
+const input=document.getElementById('find');
+input.oninput=()=>{
+ const q=input.value.trim().toLowerCase();let n=0;
+ document.querySelectorAll('section').forEach(s=>{
+  let k=0;
+  s.querySelectorAll('details').forEach(d=>{
+   const all=(s.querySelector('h2').textContent+' '+d.querySelector('summary').textContent).toLowerCase().includes(q);let m=0;
+   d.querySelectorAll('li').forEach(l=>{l.hidden=!(all||l.textContent.toLowerCase().includes(q));if(!l.hidden)m++});
+   d.hidden=!m;d.open=Boolean(m&&q);k+=m
+  });s.hidden=!k;n+=k
+ });document.getElementById('found').textContent=q?'找到 '+n+' 章':''
+};
+</script></main></body></html>

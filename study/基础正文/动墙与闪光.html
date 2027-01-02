@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动墙与闪光 · 回归基本功</title>
+<style>
+:root{--ink:#123149;--go:#006d63;--clay:#ac4925;--bg:#f5f4ef}*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:12px}body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.86 system-ui,-apple-system,"PingFang SC",sans-serif}
+a{color:var(--go);text-decoration-thickness:1px;text-underline-offset:4px}header{background:#102d41;color:white;padding:42px max(5vw,calc((100% - 1040px)/2)) 32px}header a,header small{color:#98e1d2}
+h1{font-family:serif;font-size:clamp(38px,5vw,54px);letter-spacing:.03em;margin:12px 0 6px}header p{max-width:42em;margin:0;color:#d4e6eb}header nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:26px;font-size:15px}
+main{display:grid;grid-template-columns:184px minmax(0,1fr);gap:34px;margin:22px auto;max-width:1080px;padding:0 20px}aside{position:sticky;top:28px;align-self:start}aside a{display:block;text-decoration:none;margin:8px 0;padding:5px 0;border-bottom:1px solid #d8ddda;font-size:15px}aside b{display:inline-block;width:30px;color:var(--clay);font-variant-numeric:tabular-nums}
+section{margin:0 0 22px;background:white;padding:clamp(18px,4vw,42px);border:1px solid #dfe2de;border-radius:6px}article{min-width:0}h2{margin:6px 0 15px;font:700 clamp(22px,3vw,28px)/1.45 system-ui}h3,strong{color:var(--go)}section>small{color:var(--clay);font-weight:600}p{margin:15px 0}form{padding:18px 22px;background:#eaf5f1;border-radius:4px}label{display:block;font-size:15px;font-weight:600}input{width:100%;accent-color:var(--go);margin:8px 0;cursor:pointer}output{float:right;font-variant-numeric:tabular-nums;color:var(--go)}.result{margin:8px 0 0;line-height:1.6;font-weight:600}svg{width:100%;display:block;margin:0 auto 12px;max-width:540px}svg text{font:14px system-ui;fill:var(--ink)}button{font:inherit;border:1px solid var(--go);border-radius:4px;background:white;color:var(--go);padding:3px 9px;cursor:pointer}
+.scroll,math[display=block]{overflow-x:auto;max-width:100%;padding:6px 0}math{font-size:1.05em}table{border-collapse:collapse;font-size:15px;min-width:100%}td,th{padding:6px 10px;border-bottom:1px solid #bfd2cb}th{background:#f1f5f6;text-align:left}footer{font-size:14px;margin-bottom:34px}
+@media(max-width:760px){main{display:block;padding:0 10px}aside{position:static;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}aside a{margin:0;padding:2px 4px}aside b{width:23px}body{font-size:16px}header{padding:24px}form{padding:12px}}
+@media print{aside,header nav,input,button{display:none}main{display:block}header,body,section{background:white;color:black}header p,header small{color:black}form,table{break-inside:avoid}}
+</style>
+<header><small>回归基本功　/　第十四辑配套练习</small><h1>动墙与闪光</h1><p>先改一项条件，看看结果往哪边走。墙速、投影深度、闪光比例、一次答错和一轮选拔，各自改变了计算中的哪一步？</p>
+<nav><a href="全系列正文.html">十系列目录</a><a href="07/正文.html">游戏与图形学</a><a href="09/正文.html">认知与意识科学</a><a href="../已出版教材/分册试读/Shared.pdf">第十四辑</a><a href="../编写进度.html">甘特图</a></nav></header>
+<main><aside>
+<a href="#wall"><b>01</b>移动的墙</a><a href="#pixel"><b>02</b>投影的三角形</a><a href="#light"><b>03</b>按键的可信度</a><a href="#level"><b>04</b>亮度阈值</a><a href="#test"><b>05</b>选出的赢家</a>
+<button type="button" id="reset">恢复原题</button></aside><article>
+<section id="wall"><small>07.3　/　游戏物理</small><h2>迎面来的墙，为什么让质点弹得更快？</h2><form>
+<svg viewBox="0 0 500 114" role="img" aria-label="质点、移动墙在地面坐标上的位置"><path d="M24 71H474" stroke="#577885"/><path d="M24 67v8 M174 67v8 M324 67v8 M474 67v8" stroke="#577885"/><text x="19" y="98">0</text><text x="170" y="98">3</text><text x="320" y="98">6</text><text x="454" y="98">9 m</text><g id="bar"><path d="M0 14V71" stroke="#ad4824" stroke-width="6"/><text x="-9" y="11" text-anchor="end">墙</text></g><circle id="dot" cx="24" cy="49" r="7.5" fill="#007b70"/></svg>
+<label>时刻（秒）<output id="t0"></output><input type="range" id="t" min="0" max="4.5" step=".05" value="3.5"></label><label>恢复系数<output id="e0"></output><input type="range" id="e" min="0" max="1" step=".05" value="1"></label><p class="result" id="r1"></p></form>
+<p>右墙从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">9\,\mathrm m</annotation></semantics></math> 出发，每秒向左走 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">1\,\mathrm m</annotation></semantics></math>。质点从原点出发，每秒向右走 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">2\,\mathrm m</annotation></semantics></math>。摄像机固定在地面上，录像只放到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.5</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">4.5\,\mathrm s</annotation></semantics></math>。先猜一猜，完全弹回之后，质点会出现在什么位置？</p>
+<p>本题向右取正。墙按给定轨迹运动，碰撞不改变墙速。质点没有体积，碰撞瞬时发生，两次事件之间匀速。记墙速为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>，质点碰前、碰后速度为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mo>−</mo></msup><mo>,</mo><msup><mi>v</mi><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">v^-,v^+</annotation></semantics></math>。恢复系数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> 规定碰后相对速率是碰前的几倍，范围为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>e</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le e\le1</annotation></semantics></math>。</p>
+<p>碰前间距是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><mi>t</mi><mo>=</mo><mn>9</mn><mo>−</mo><mn>3</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">d(t)=(9-t)-2t=9-3t</annotation></semantics></math>，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>c</mi></msub><mo>=</mo><mn>3</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">t_c=3\,\mathrm s</annotation></semantics></math>，相遇处 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>c</mi></msub><mo>=</mo><mn>6</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">x_c=6\,\mathrm m</annotation></semantics></math>。在墙的尺上，质点每秒接近 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">3\,\mathrm m</annotation></semantics></math>，碰后反方向的速率是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>e</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">3e\,\mathrm{m/s}</annotation></semantics></math>。加回墙速就得到地面速度。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mo>+</mo></msup><mo>−</mo><mi>u</mi><mo>=</mo><mi>−</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>v</mi><mo>−</mo></msup><mo>−</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>v</mi><mo>+</mo></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mi>u</mi><mo>−</mo><mi>e</mi><msup><mi>v</mi><mo>−</mo></msup><mo>=</mo><mi>−</mi><mn>1</mn><mo>−</mo><mn>3</mn><mi>e</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+v^+-u=-e(v^--u),\qquad v^+=(1+e)u-e v^-=-1-3e .
+</annotation></semantics></math></p>
+<p>碰后剩余 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">1.5\,\mathrm s</annotation></semantics></math>，把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>6</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>−</mo><mn>3</mn><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x=6+(-1-3e)(t-3)</annotation></semantics></math> 算到录像结尾，此时墙在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.5</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">4.5\,\mathrm m</annotation></semantics></math>。若初始间距 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d_0&gt;0</annotation></semantics></math>，只有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mo>−</mo></msup><mo>&gt;</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">v^-&gt;u</annotation></semantics></math> 才能追上右墙，而且还要查 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>0</mn></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>v</mi><mo>−</mo></msup><mo>−</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d_0/(v^--u)</annotation></semantics></math> 是否落在当前匀速段里。段末接触且仍在接近时，碰撞计入该段。贴墙且相对速度为零时，质点随墙一起走。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>恢复系数</th>
+<th style="text-align: right;">碰后速度（米/秒）</th>
+<th style="text-align: right;">结尾位置（米）</th>
+<th style="text-align: right;">结尾间距（米）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-4</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.5</mn><annotation encoding="application/x-tex">4.5</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2.5</mn></mrow><annotation encoding="application/x-tex">-2.5</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.25</mn><annotation encoding="application/x-tex">2.25</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.25</mn><annotation encoding="application/x-tex">2.25</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.5</mn><annotation encoding="application/x-tex">4.5</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">e=1/2</annotation></semantics></math>、质点质量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">g</mi></mrow></mrow><annotation encoding="application/x-tex">1\,\mathrm{kg}</annotation></semantics></math>。墙面系动能从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.5</mn><annotation encoding="application/x-tex">4.5</annotation></semantics></math> 降到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.125</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">J</mi></mrow><annotation encoding="application/x-tex">1.125\,\mathrm J</annotation></semantics></math>，地面系动能却从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> 升到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.125</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">J</mi></mrow><annotation encoding="application/x-tex">3.125\,\mathrm J</annotation></semantics></math>。把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>−</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">v=(v-u)+u</annotation></semantics></math> 代入动能即可复核，两系的动能变化相差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>J</mi><mo>=</mo><mn>4.5</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">J</mi></mrow><annotation encoding="application/x-tex">uJ=4.5\,\mathrm J</annotation></semantics></math>，其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>v</mi><mo>+</mo></msup><mo>−</mo><msup><mi>v</mi><mo>−</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>4.5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">N</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">J=m(v^+-v^-)=-4.5\,\mathrm{N\,s}</annotation></semantics></math>。若墙质量有限且能自由反冲，还要另求碰后的墙速。</p>
+<p><strong>每隔几秒才看一眼。</strong> 回到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e=1</annotation></semantics></math>。程序只在整步末检查接触，发现后原地换速。延迟 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> 秒期间，真实质点每秒向左走 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math> 米，程序中的质点每秒向右走 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> 米，终点位置便多出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>δ</mi></mrow><annotation encoding="application/x-tex">6\delta</annotation></semantics></math> 米。最后一个完整步之后可截断到录像结尾。</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th>步长（秒）</th>
+<th>触发判据</th>
+<th style="text-align: right;">发现时刻（秒）</th>
+<th style="text-align: right;">发现时穿入深度（米）</th>
+<th style="text-align: right;">结尾位置（米）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.5</mn><annotation encoding="application/x-tex">1.5</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>p</mi></msub><mo>≥</mo><msub><mi>x</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">x_p\ge x_w</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>p</mi></msub><mo>&gt;</mo><msub><mi>x</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">x_p&gt;x_w</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.5</mn><annotation encoding="application/x-tex">1.5</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>p</mi></msub><mo>&gt;</mo><msub><mi>x</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">x_p&gt;x_w</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.5</mn><annotation encoding="application/x-tex">4.5</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.5</mn><annotation encoding="application/x-tex">4.5</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>9</mn><annotation encoding="application/x-tex">9</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.2</mn><annotation encoding="application/x-tex">1.2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>p</mi></msub><mo>≥</mo><msub><mi>x</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">x_p\ge x_w</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3.6</mn><annotation encoding="application/x-tex">3.6</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.8</mn><annotation encoding="application/x-tex">1.8</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3.6</mn><annotation encoding="application/x-tex">3.6</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.4</mn><annotation encoding="application/x-tex">0.4</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>p</mi></msub><mo>≥</mo><msub><mi>x</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">x_p\ge x_w</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3.2</mn><annotation encoding="application/x-tex">3.2</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.6</mn><annotation encoding="application/x-tex">0.6</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.2</mn><annotation encoding="application/x-tex">1.2</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>步长 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">1.5\,\mathrm s</annotation></semantics></math> 且用严格不等式时，最后一帧才发现穿透。此时可以更新速度，但这一帧的位置已经算错。误差上界是每秒 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math> 米乘步长，具体误差取决于碰撞落在采样格的哪里。在本模型中，步内求 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d(t)=0</annotation></semantics></math>，从接触点换速后走完本步，就能消除这个晚检误差。</p>
+<p>若只检查质点是否落在薄墙内部，两端甚至都可能通过。比如墙面改为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">3-t</annotation></semantics></math>、厚 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">0.5\,\mathrm m</annotation></semantics></math>，质点仍按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">2t</annotation></semantics></math> 前进。步长为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">2\,\mathrm s</annotation></semantics></math> 时，质点先在墙左，到步末已在整个墙体 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1,1.5]</annotation></semantics></math> 的右边，中间却于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math> 撞上了墙面。</p>
+<p><strong>迁移一｜两堵墙越靠越近。</strong> 左墙 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>L</mi></msub><mo>=</mo><mi>−</mi><mn>4</mn><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x_L=-4+t</annotation></semantics></math>，右墙 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>R</mi></msub><mo>=</mo><mn>4</mn><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x_R=4-t</annotation></semantics></math>。质点从原点以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">5\,\mathrm{m/s}</annotation></semantics></math> 向右出发，每次碰撞取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">e=1/2</annotation></semantics></math>。求前三秒的碰撞和结尾间距。</p>
+<p><strong>答案。</strong> 每次碰完都从接触点出发，把接下来的质点轨迹与将要撞上的墙线联立。三段依次为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">5t</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>−</mo><mn>4</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">6-4t</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>t</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">7t/2-9</annotation></semantics></math>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>次序</th>
+<th>撞哪堵墙</th>
+<th style="text-align: right;">时刻（秒）</th>
+<th style="text-align: right;">位置（米）</th>
+<th style="text-align: right;">碰后速度（米/秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>右</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">10/3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-4</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>2</td>
+<td>左</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">7/2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>3</td>
+<td>右</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">26/9</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">10/9</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>13</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-13/4</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>第四撞满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mn>9</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>13</mn><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>26</mn><mi>/</mi><mn>9</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>4</mn><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">10/9-(13/4)(t-26/9)=-4+t</annotation></semantics></math>，得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>58</mn><mi>/</mi><mn>17</mn><mo>&gt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">58/17&gt;3</annotation></semantics></math>。故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">t=3</annotation></semantics></math> 时质点在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math> 米，距左、右墙分别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">7/4</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math> 米。继续追踪时，速率满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>s</mi><mi>n</mi></msub><mi>/</mi><mn>2</mn><mo>+</mo><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">s_{n+1}=s_n/2+3/2</annotation></semantics></math>，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>n</mi></msub><mo>−</mo><mn>3</mn><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mn>0</mn></msub><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">s_n-3=(s_0-3)/2^n</annotation></semantics></math>。这个极限只描述合拢前逐次碰撞的速率。</p>
+<p><strong>迁移二｜能一直算到合拢吗？</strong> 改用左墙 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>L</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_L=0</annotation></semantics></math>、右墙 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>R</mi></msub><mo>=</mo><mn>12</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">x_R=12-2t</annotation></semantics></math>，质点从左墙以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">4\,\mathrm{m/s}</annotation></semantics></math> 向右出发，两侧都完全弹回。求前 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.5</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">4.5\,\mathrm s</annotation></semantics></math> 的碰撞，并判断在两墙合拢前会发生多少次碰撞。</p>
+<p><strong>答案。</strong> 某次从左墙出发时，墙距为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>，右行速率为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>。去程用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L/(v+2)</annotation></semantics></math> 秒，碰右墙后左行速率变为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">v+4</annotation></semantics></math>。回程长度等于去程长度 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>L</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">vL/(v+2)</annotation></semantics></math>，所以</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>=</mo><mfrac><mi>L</mi><mrow><mi>v</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>v</mi><mi>L</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>L</mi></mrow><mrow><mi>v</mi><mo>+</mo><mn>4</mn></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>L</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><mi>v</mi><mi>L</mi></mrow><mrow><mi>v</mi><mo>+</mo><mn>4</mn></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>L</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>L</mi><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta T=\frac{L}{v+2}+\frac{vL}{(v+2)(v+4)}=\frac{2L}{v+4},\qquad
+L&#39;=\frac{vL}{v+4},\qquad L&#39;(v+4)=Lv.
+</annotation></semantics></math></p>
+<div class="scroll"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">左墙出发时刻（秒）</th>
+<th style="text-align: right;">撞右墙时刻（秒）</th>
+<th style="text-align: right;">撞右墙位置（米）</th>
+<th style="text-align: right;">碰右墙后速度（米/秒）</th>
+<th style="text-align: right;">回到左墙时刻（秒）</th>
+<th style="text-align: right;">碰左墙后速度（米/秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">-8</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">18/5</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">24/5</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">-12</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">30/7</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">24/7</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">-16</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">9/2</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>16</mn><annotation encoding="application/x-tex">16</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>把初始出发记为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=0</annotation></semantics></math>。第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 次回到左墙后，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>k</mi></msub><mo>=</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v_k=4(k+1)</annotation></semantics></math>，由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>k</mi></msub><msub><mi>v</mi><mi>k</mi></msub><mo>=</mo><mn>48</mn><mspace width="0.167em"></mspace><mrow><msup><mi mathvariant="normal">m</mi><mn mathvariant="normal">2</mn></msup><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">L_k v_k=48\,\mathrm{m^2/s}</annotation></semantics></math> 得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>k</mi></msub><mo>=</mo><mn>12</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L_k=12/(k+1)</annotation></semantics></math>，于是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>k</mi></msub><mo>=</mo><mn>6</mn><mo>−</mo><mn>6</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t_k=6-6/(k+1)</annotation></semantics></math>。这些时刻无限逼近 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>。固定步末采样迟早把多个接触挤进同一步。步内逐个处理事件可算到任意给定的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&lt;</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">T&lt;6</annotation></semantics></math>，合拢时则积累了无限多次事件。</p>
+</section>
+<section id="pixel"><small>07.4　/　计算机图形学</small><h2>屏幕上的重心，为什么更靠近一个顶点？</h2><form>
+<svg viewBox="0 0 500 200" role="img" aria-label="屏幕三角形中采样点沿高度二移动，两种插值的条形图">
+<path d="M28 172V16L184 172Z" fill="#d7eee5" stroke="#00766b" stroke-width="2"/>
+<path d="M28 120H132" stroke="#006d63" stroke-dasharray="4 3"/><circle id="sample" cx="80" cy="120" r="5" fill="#b14925"/>
+<text x="12" y="191">A (0,0)</text><text x="152" y="191">B (6,0)</text><text x="42" y="19">C (0,6)</text>
+<text x="230" y="48">屏幕线性插值</text><text x="230" y="118">透视校正</text>
+<path d="M230 70H480 M230 140H480" stroke="#d4e6de" stroke-width="19"/>
+<rect id="linear" x="230" y="60.5" height="19" fill="#ad4824"/><rect id="correct" x="230" y="130.5" height="19" fill="#00766b"/>
+<text x="227" y="173">0</text><text x="475" y="173">1</text></svg>
+<label>横坐标 x（固定 y = 2）<output id="x0"></output><input type="range" id="x" min="0" max="4" step=".1" value="2"></label><p class="result" id="r2"></p></form>
+<p>三角形投上屏幕后，顶点是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A=(0,0)</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B=(6,0)</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C=(0,6)</annotation></semantics></math>，单位为像素。表面上涂有一个随三维仿射权重变化的标量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>，其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>A</mi></msub><mo>=</mo><msub><mi>a</mi><mi>C</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_A=a_C=0</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>B</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_B=1</annotation></semantics></math>。透视除法前的齐次分母依次为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>A</mi></msub><mo>=</mo><mn>1</mn><mo>,</mo><msub><mi>w</mi><mi>B</mi></msub><mo>=</mo><mn>2</mn><mo>,</mo><msub><mi>w</mi><mi>C</mi></msub><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">w_A=1,w_B=2,w_C=4</annotation></semantics></math>。鼠标落在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P=(2,2)</annotation></semantics></math>，你会读到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math> 吗？</p>
+<p><strong>在屏幕和表面各量一次。</strong> 设屏幕权重为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\lambda_i</annotation></semantics></math>。由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>6</mn><msub><mi>λ</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">x=6\lambda_B</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>6</mn><msub><mi>λ</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">y=6\lambda_C</annotation></semantics></math> 和权重之和为一，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的三个屏幕权重都为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math>，直接对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> 加权得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math>。设三维表面的仿射权重为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\alpha_i</annotation></semantics></math>。投影前的齐次量也用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\alpha_i</annotation></semantics></math> 加权。令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>α</mi><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w=\sum_i\alpha_i w_i</annotation></semantics></math>，则屏幕点 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> 可写成顶点屏幕位置 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math> 的加权和。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mfrac><mrow><msub><mi>α</mi><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow><mi>w</mi></mfrac><msub><mi>p</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>λ</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>α</mi><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow><mi>w</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>α</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>λ</mi><mi>i</mi></msub><mi>/</mi><msub><mi>w</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>λ</mi><mi>j</mi></msub><mi>/</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p=\sum_i\frac{\alpha_i w_i}{w}p_i,\qquad
+\lambda_i=\frac{\alpha_i w_i}{w},\qquad
+\alpha_i=\frac{\lambda_i/w_i}{\sum_j\lambda_j/w_j}.
+</annotation></semantics></math></p>
+<p>最后一步用表面权重之和为一消去未知的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>。屏幕上权重一样时，齐次分母小的顶点在表面上权重更大。用这组表面权重读属性，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi mathvariant="normal">校</mi><mi mathvariant="normal">正</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mi>/</mi><msub><mi>w</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>λ</mi><mi>i</mi></msub><mi>/</mi><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a_{\mathrm{校正}}=\sum_i\alpha_i a_i
+=\frac{\sum_i\lambda_i a_i/w_i}{\sum_i\lambda_i/w_i}.
+</annotation></semantics></math></p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>顶点</th>
+<th style="text-align: right;">屏幕权重 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\lambda_i</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>i</mi></msub><mi>/</mi><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_i/w_i</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mi>/</mi><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_i a_i/w_i</annotation></semantics></math></th>
+<th style="text-align: right;">表面权重 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\alpha_i</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">4/7</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">2/7</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">1/12</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">1/7</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">7/12</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>点 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的齐次分母是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">12/7</annotation></semantics></math>，鼠标读到的是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">2/7</annotation></semantics></math>。直接加权高估 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>21</mn></mrow><annotation encoding="application/x-tex">1/21</annotation></semantics></math>，相对正确值高估 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math>。反过来把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>/</mi><mn>7</mn><mo>,</mo><mn>2</mn><mi>/</mi><mn>7</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4/7,2/7,1/7)</annotation></semantics></math> 分别乘以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2,4)</annotation></semantics></math>，三个乘积相等，投回屏幕恰好都是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math>。</p>
+<p><strong>确认三角形还在可用范围内。</strong> 推导假定标准齐次透视、仿射视口变换、非退化屏幕三角形，以及属性在表面仿射分布。光栅化前应按视锥规则裁剪。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w&gt;0</annotation></semantics></math> 只保证齐次分母的符号，顶点仍可能处在近裁剪面之前。如果两端分别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">w=-1,3</annotation></semantics></math>，硬拿屏幕权重 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1/4,3/4)</annotation></semantics></math> 插值 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">1/w</annotation></semantics></math> 会得到零，因为原来的空间线段跨越了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w=0</annotation></semantics></math>。若三个顶点的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> 都为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>，共同因子约掉后，屏幕权重与表面权重相等，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> 的两种读数均为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math>。</p>
+<p><strong>迁移一｜画出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a=1/2</annotation></semantics></math> 的线。</strong> 恢复原题的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>，求这条线与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">BC</annotation></semantics></math> 的交点，再用屏幕权重直接画一次，比较偏移量。</p>
+<p><strong>答案。</strong> 令透视校正的分子 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>B</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda_B/2</annotation></semantics></math> 等于分母的一半，整理得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>B</mi></msub><mi>/</mi><mn>2</mn><mo>=</mo><msub><mi>λ</mi><mi>A</mi></msub><mo>+</mo><msub><mi>λ</mi><mi>C</mi></msub><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\lambda_B/2=\lambda_A+\lambda_C/4</annotation></semantics></math>。在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math> 上令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>C</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda_C=0</annotation></semantics></math>，得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>B</mi></msub><mo>=</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\lambda_B=2/3</annotation></semantics></math>，交点 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,0)</annotation></semantics></math>。在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">BC</annotation></semantics></math> 上令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>A</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda_A=0</annotation></semantics></math>，得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>B</mi></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\lambda_B=1/3</annotation></semantics></math>，交点 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,4)</annotation></semantics></math>。屏幕直接加权给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,0)</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,3)</annotation></semantics></math>，分别相差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt2</annotation></semantics></math> 像素。校正后的交点都偏向各边上 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> 较大的顶点。</p>
+<p><strong>迁移二｜高估会变成低估吗？</strong> 找出所有两种算法结果相同的点，核算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,2)</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math>。</p>
+<p><strong>答案。</strong> 当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>B</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda_B=0</annotation></semantics></math> 时两值都为零，对应整条 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">AC</annotation></semantics></math> 边。其余点可从相等式两边约去 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>B</mi></msub><annotation encoding="application/x-tex">\lambda_B</annotation></semantics></math>，得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>λ</mi><mi>i</mi></msub><mi>/</mi><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sum_i\lambda_i/w_i=1/2</annotation></semantics></math>。代入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>B</mi></msub><mo>=</mo><mi>x</mi><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\lambda_B=x/6</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>C</mi></msub><mo>=</mo><mi>y</mi><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\lambda_C=y/6</annotation></semantics></math>，得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mi>y</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">2x+3y=12</annotation></semantics></math>，在三角形内连接 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,4)</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(6,0)</annotation></semantics></math>。线上每一点的齐次分母 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> 都等于顶点 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> 的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>。</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>屏幕点</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mi>y</mi></mrow><annotation encoding="application/x-tex">2x+3y</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>λ</mi><mi>i</mi></msub><mi>/</mi><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum_i\lambda_i/w_i</annotation></semantics></math></th>
+<th style="text-align: right;">直接加权</th>
+<th style="text-align: right;">透视校正</th>
+<th style="text-align: right;">直接值减校正值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,2)</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">7/12</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">2/7</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>21</mn></mrow><annotation encoding="application/x-tex">1/21</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,2)</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>13</mn><annotation encoding="application/x-tex">13</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mi>/</mi><mn>24</mn></mrow><annotation encoding="application/x-tex">11/24</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">4/11</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>33</mn></mrow><annotation encoding="application/x-tex">-1/33</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>如果 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&gt;0</annotation></semantics></math>，透视值就是直接值乘以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">w/2</annotation></semantics></math>。过了等深线，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> 从小于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> 变为大于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>，误差便从高估变成低估。</p>
+</section>
+<section id="light"><small>09.1　/　信号检测</small><h2>闪光少了，按键还值得信吗？</h2><form>
+<svg viewBox="0 0 500 90" role="img" aria-label="所有按键中，命中和误报各占多少">
+<text x="16" y="23">命中</text><text x="484" y="23" text-anchor="end">误报</text>
+<rect x="16" y="35" width="468" height="26" fill="#ad4824"/><rect id="hit" x="16" y="35" height="26" fill="#00766b"/>
+<path d="M250 31V66" stroke="white" stroke-width="2"/><text x="250" y="83" text-anchor="middle">一半</text></svg>
+<label>闪光比例（%）<output id="pi0"></output><input type="range" id="pi" min="0" max="100" step="1" value="10"></label><p class="result" id="r3"></p></form>
+<p>一台闪光仪做了两百次测试。一百次有闪光，观察者按了八十次。另一百次是空屏，观察者也按了二十次。换成闪光很少见的场景，十次里只有一次闪光。假设有闪光和空屏时的按键概率各自不变，收到一次按键后，真有闪光的机会还有八成吗？</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>第一轮真实状态</th>
+<th style="text-align: right;">按键</th>
+<th style="text-align: right;">没按键</th>
+<th style="text-align: right;">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有闪光</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>空屏</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">200</td>
+</tr>
+</tbody>
+</table></div>
+<p>把有闪光时的按键概率记作命中率 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>，把空屏时的按键概率记作误报率 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>。这两项各自在一行内算，得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>4</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">H=4/5</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">F=1/5</annotation></semantics></math>。按键的可信度则沿按键这一列算。原来有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>80</mn><mo>+</mo><mn>20</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">80/(80+20)=4/5</annotation></semantics></math>，这三个分母碰巧都是 100。换条件后，先把新的闪光比例放进表里。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>新场景中的期望次数</th>
+<th style="text-align: right;">按键</th>
+<th style="text-align: right;">没按键</th>
+<th style="text-align: right;">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有闪光</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>空屏</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">720</td>
+<td style="text-align: right;">900</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">740</td>
+<td style="text-align: right;">1000</td>
+</tr>
+</tbody>
+</table></div>
+<p>现在一千次试验里，预期闪光仍有一百次，命中仍有八十次。空屏却有九百次，误报的期望是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>900</mn><mi>/</mi><mn>5</mn><mo>=</mo><mn>180</mn></mrow><annotation encoding="application/x-tex">900/5=180</annotation></semantics></math> 次。于是按键可信度为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mi>/</mi><mn>260</mn><mo>=</mo><mn>4</mn><mi>/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">80/260=4/13</annotation></semantics></math>，约 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30.77</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">30.77\%</annotation></semantics></math>。没按键时确实为空屏的概率为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>720</mn><mi>/</mi><mn>740</mn><mo>=</mo><mn>36</mn><mi>/</mi><mn>37</mn></mrow><annotation encoding="application/x-tex">720/740=36/37</annotation></semantics></math>，约 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>97.30</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">97.30\%</annotation></semantics></math>。表里是期望次数，每次实际运行会有波动。</p>
+<p>设闪光所占比例为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>，按键的两种来路分别占 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">\pi H</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">(1-\pi)F</annotation></semantics></math>。只把第一种来路放进分子，两种都放进分母，得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">有闪光</mtext><mo>∣</mo><mtext mathvariant="normal">按键</mtext><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>π</mi><mi>H</mi></mrow><mrow><mi>π</mi><mi>H</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo><mi>F</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(\text{有闪光}\mid\text{按键})
+=\frac{\pi H}{\pi H+(1-\pi)F}.
+</annotation></semantics></math></p>
+<p><strong>条件和边界。</strong> 这个公式由条件概率推出，单次计算无需假设不同试次独立。用第一轮估计出的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>,</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">H,F</annotation></semantics></math> 代入新场景，则假设这些条件率能沿用。观察者发现闪光变少后可能改了按键习惯，应另测两率。如果分母为零，模型下根本没有按键，「已知按键」的概率没有定义。只看命中率也判断不了辨别能力，例如无论屏幕怎样都以八成概率随机按键，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 都是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">4/5</annotation></semantics></math>，按键后闪光仍只有原先的比例 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>。</p>
+<p>有一种模型可以把两率换算成证据间距。假设空屏的内部证据为标准正态，有闪光时只把它的均值右移 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>d</mi><mo>′</mo></msup><annotation encoding="application/x-tex">d&#39;</annotation></semantics></math>，标准差保持为 1，证据超过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 就按键。记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> 为标准正态分位数，则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">z(F)=-k</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>d</mi><mo>′</mo></msup><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">z(H)=d&#39;-k</annotation></semantics></math>，所以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mo>′</mo></msup><mo>=</mo><mi>z</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>z</mi><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d&#39;=z(H)-z(F)</annotation></semantics></math>。同为八成命中，误报为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.20</mn><annotation encoding="application/x-tex">0.20</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.50</mn><annotation encoding="application/x-tex">0.50</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.05</mn><annotation encoding="application/x-tex">0.05</annotation></semantics></math> 时，模型给出约 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.683</mn><annotation encoding="application/x-tex">1.683</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.842</mn><annotation encoding="application/x-tex">0.842</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.486</mn><annotation encoding="application/x-tex">2.486</annotation></semantics></math>。这些是模型尺度上的间距。两类证据方差若不同，单是移动阈值就可能改变这个换算值。有限样本里未观察到误报也不能直接当成总体 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F=0</annotation></semantics></math> 塞进正态分位数。</p>
+<p><strong>迁移题。</strong> 每二十次才有一次闪光。若命中率仍是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">4/5</annotation></semantics></math>，并希望每五次按键至少四次真有闪光，允许的误报率有多高？若保持上面的等方差模型及固定的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>d</mi><mo>′</mo></msup><annotation encoding="application/x-tex">d&#39;</annotation></semantics></math>，能否只调严按键阈值，又把命中率维持在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">4/5</annotation></semantics></math>？</p>
+<p><strong>解答。</strong> 代入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>20</mn></mrow><annotation encoding="application/x-tex">\pi=1/20</annotation></semantics></math>，命中占所有试次的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>25</mn></mrow><annotation encoding="application/x-tex">1/25</annotation></semantics></math>。把可信度不等式交叉相乘，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>1</mn><mi>/</mi><mn>25</mn></mrow><mrow><mn>1</mn><mi>/</mi><mn>25</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>19</mn><mi>/</mi><mn>20</mn><mo stretchy="false" form="postfix">)</mo><mi>F</mi></mrow></mfrac><mo>≥</mo><mfrac><mn>4</mn><mn>5</mn></mfrac><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mi>F</mi><mo>≤</mo><mfrac><mn>1</mn><mn>95</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{1/25}{1/25+(19/20)F}\ge\frac45
+\quad\Longleftrightarrow\quad F\le\frac1{95}.
+</annotation></semantics></math></p>
+<p>约允许 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.05</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1.05\%</annotation></semantics></math> 的误报率。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>d</mi><mo>′</mo></msup><annotation encoding="application/x-tex">d&#39;</annotation></semantics></math> 固定，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>4</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">H=4/5</annotation></semantics></math> 已经锁定阈值 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><msup><mi>d</mi><mo>′</mo></msup><mo>−</mo><mi>z</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>/</mi><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k=d&#39;-z(4/5)</annotation></semantics></math>，也就锁定了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>。调严阈值会连命中一起减掉。能否接受，取决于漏掉闪光的代价。</p>
+</section>
+<section id="level"><small>09.1　/　心理测量</small><h2>四档亮度，只差一题就要换阈值吗？</h2><form>
+<svg viewBox="0 0 500 194" role="img" aria-label="答对比例与亮度曲线，橙点标记75%阈值">
+<path d="M65 20V160H455 M65 90H455" stroke="#8aa49c" fill="none" stroke-dasharray="5 4"/>
+<text x="55" y="25" text-anchor="end">100%</text><text x="55" y="95" text-anchor="end">75%</text><text x="55" y="165" text-anchor="end">50%</text>
+<polyline id="levels" stroke="#00766b" stroke-width="3" fill="none"/><path id="cross" stroke="#ad4824" stroke-width="1.5" stroke-dasharray="4 3"/><circle id="threshold" cy="90" r="5" fill="#ad4824"/>
+<text x="65" y="184" text-anchor="middle">10</text><text x="195" y="184" text-anchor="middle">20</text><text x="325" y="184" text-anchor="middle">30</text><text x="455" y="184" text-anchor="middle">40</text></svg>
+<label>亮度 30 时十题答对几题<output id="h0"></output><input type="range" id="h" min="6" max="9" step="1" value="8"></label><p class="result" id="r4"></p></form>
+<p>每次闪光只出现在左边或右边，位置等可能且无旁路线索。观察者必须二选一。四档亮度各测十次。两轮独立重做，各档的任务、计分和刺激保持一致。下表是两份虚构答卷。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>亮度（教学单位）</th>
+<th style="text-align: right;">10</th>
+<th style="text-align: right;">20</th>
+<th style="text-align: right;">30</th>
+<th style="text-align: right;">40</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首测答对</td>
+<td style="text-align: right;">5/10</td>
+<td style="text-align: right;">6/10</td>
+<td style="text-align: right;">8/10</td>
+<td style="text-align: right;">9/10</td>
+</tr>
+<tr>
+<td>重测答对</td>
+<td style="text-align: right;">5/10</td>
+<td style="text-align: right;">8/10</td>
+<td style="text-align: right;">6/10</td>
+<td style="text-align: right;">9/10</td>
+</tr>
+<tr>
+<td>按档合计</td>
+<td style="text-align: right;">10/20</td>
+<td style="text-align: right;">14/20</td>
+<td style="text-align: right;">14/20</td>
+<td style="text-align: right;">18/20</td>
+</tr>
+</tbody>
+</table></div>
+<p>纯猜时有一半机会答对。这里把阈值定义为期望正确率达到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.75</mn><annotation encoding="application/x-tex">0.75</annotation></semantics></math> 的亮度。单纯为了估计它，先把首测相邻档位用直线连起来。七成五夹在第 20 档的六成和第 30 档的八成之间。目标离六成有 15 个百分点，两档共差 20 个百分点，因此在两档之间走四分之三：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mn>0.75</mn></msub><mo>=</mo><mn>20</mn><mo>+</mo><mfrac><mrow><mn>0.75</mn><mo>−</mo><mn>0.60</mn></mrow><mrow><mn>0.80</mn><mo>−</mo><mn>0.60</mn></mrow></mfrac><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo>−</mo><mn>20</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>27.5</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\hat x_{0.75}=20+\frac{0.75-0.60}{0.80-0.60}(30-20)=27.5.
+</annotation></semantics></math></p>
+<p>第 30 档只少答对一题就变成七成。夹住目标的两档变成 30 和 40，插值得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>0.75</mn><mo>−</mo><mn>0.70</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>0.90</mn><mo>−</mo><mn>0.70</mn><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mn>10</mn><mo>=</mo><mn>32.5</mn></mrow><annotation encoding="application/x-tex">30+(0.75-0.70)/(0.90-0.70)\times10=32.5</annotation></semantics></math>。只改一题，跨越目标的位置就换到了下一段。</p>
+<p><strong>重测到底消掉了什么？</strong> 重测总分也为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>28</mn><mi>/</mi><mn>40</mn></mrow><annotation encoding="application/x-tex">28/40</annotation></semantics></math>，第 20 档却比第 30 档多对两题。逐段连线得到三个交点，分别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>55</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">55/3</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>45</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">45/2</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>35</mn><annotation encoding="application/x-tex">35</annotation></semantics></math>。下降段上有解，说明样本折线也能反向穿过七成五。要从这些答案中定义一个阈值，就得提前说清取最早达到目标的亮度，还是先按单调模型拟合。</p>
+<p>假设第 20、30 档各自的真实正确率分别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">3/5</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">4/5</annotation></semantics></math>，各档试次独立。令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mn>20</mn></msub><mo>,</mo><msub><mi>K</mi><mn>30</mn></msub></mrow><annotation encoding="application/x-tex">K_{20},K_{30}</annotation></semantics></math> 为重测答对数。比「答对数出现倒挂」更具体的一个事件是第 20 档至少对 8 次且第 30 档至多对 6 次。其概率是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>K</mi><mn>20</mn></msub><mo>≥</mo><mn>8</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>K</mi><mn>30</mn></msub><mo>≤</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>8</mn></mrow><mn>10</mn></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>10</mn><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>/</mi><mn>5</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>5</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>10</mn><mo>−</mo><mi>k</mi></mrow></msup><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>6</mn></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>10</mn><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>/</mi><mn>5</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>5</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>10</mn><mo>−</mo><mi>k</mi></mrow></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>≈</mo><mn>2.02</mn><mi>%</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(K_{20}\ge8,\ K_{30}\le6)=
+\left[\sum_{k=8}^{10}\binom{10}{k}(3/5)^k(2/5)^{10-k}\right]
+\left[\sum_{k=0}^{6}\binom{10}{k}(4/5)^k(1/5)^{10-k}\right]
+\approx 2.02\%.
+</annotation></semantics></math></p>
+<p>这说明单调机制也能产生这类答卷。这个数以两档真实正确率已知为条件，既不是所有倒挂的概率，也不是用首测估计两率后就能直接引用的显著性水平。</p>
+<p>本例两轮合并后，经验正确率恰好变成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.50</mn><mo>,</mo><mn>0.70</mn><mo>,</mo><mn>0.70</mn><mo>,</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">0.50,0.70,0.70,0.90</annotation></semantics></math>，用折线求得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>32.5</mn><annotation encoding="application/x-tex">32.5</annotation></semantics></math>。若只保留第二轮，并假定真实正确率随亮度不降，可以把违背次序的两档用合计正确数除以合计试次数，得到同样的两个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.70</mn><annotation encoding="application/x-tex">0.70</annotation></semantics></math>。前者增加了观察，后者使用了单调约束。两者这次碰巧给出同一折线。</p>
+<p><strong>条件和边界。</strong> 若每轮任务一致、试次独立且每档正确率稳定，试次数翻倍会把该档比例的标准误从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>10</mn></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{p(1-p)/10}</annotation></semantics></math> 变成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>20</mn></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{p(1-p)/20}</annotation></semantics></math>。新答卷仍能同向倒挂，合并也能保留倒挂。若学习、疲劳或行程顺序改变了各档正确率，合并会混合两种状态。若真实曲线有局部下跌，强行保序会压掉那个下跌。插值还依靠相邻档位间近似线性。最高档也达不到目标时，只凭这些点没有区间内估计。若恰有一整段平台在目标高度，可以报告达到目标的区间，或采用事先定义的最小达到点。</p>
+<p><strong>迁移题。</strong> 把「总正确率达七成五」换成「在机会水平与高亮度表现上限之间走一半」。二选一的机会水平仍是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.50</mn><annotation encoding="application/x-tex">0.50</annotation></semantics></math>，假定高亮度上限为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.92</mn><annotation encoding="application/x-tex">0.92</annotation></semantics></math>。用首测折线，两条规则算出的亮度相差多少？</p>
+<p><strong>解答。</strong> 新目标为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.50</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>0.92</mn><mo>−</mo><mn>0.50</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>0.71</mn></mrow><annotation encoding="application/x-tex">0.50+(0.92-0.50)/2=0.71</annotation></semantics></math>。在亮度 20 与 30 之间按六成到八成插值，得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>0.71</mn><mo>−</mo><mn>0.60</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>0.80</mn><mo>−</mo><mn>0.60</mn><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mn>10</mn><mo>=</mo><mn>25.5</mn></mrow><annotation encoding="application/x-tex">20+(0.71-0.60)/(0.80-0.60)\times10=25.5</annotation></semantics></math>，比 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>27.5</mn><annotation encoding="application/x-tex">27.5</annotation></semantics></math> 低 2 个教学单位。这个差来自阈值的定义改变。高亮度上限在题面给定，仅凭这里最高档的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">9/10</annotation></semantics></math> 无法确定它。</p>
+</section>
+<section id="test"><small>09.1 × 10.6　/　留出检验</small><h2>只重测首轮最好的一档，能洗掉挑选的影响吗？</h2><form>
+<svg viewBox="0 0 500 120" role="img" aria-label="新题与混入选拔成绩后的期望正确率对照">
+<text x="15" y="32">只报新题</text><text x="15" y="72">混入首题</text>
+<path d="M103 27H467 M103 67H467" stroke="#d4e6de" stroke-width="21"/>
+<path d="M103 27H285 M103 67H285" stroke="#00766b" stroke-width="21"/>
+<rect id="bias" x="285" y="56.5" height="21" fill="#ad4824"/>
+<text x="103" y="104">0</text><text x="285" y="104" text-anchor="middle">50%</text><text x="467" y="104" text-anchor="end">100%</text></svg>
+<label>选完赢家后，另做多少道独立题<output id="n0"></output><input type="range" id="n" min="1" max="20" step="1" value="3"></label><p class="result" id="r5"></p></form>
+<p>两个提示版本都一样好。做个极短的模拟，每个版本先做一道独立的二选一题，各有一半机会猜中。看成绩挑版本，平局按事先写下的规则选甲。对赢家再出一道独立的新题。要报告哪一个数，才回答「选出的版本在新题上有多准」？</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">首轮甲</th>
+<th style="text-align: right;">首轮乙</th>
+<th>选中版本</th>
+<th style="text-align: right;">报首轮最高分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>甲</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td>乙</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>甲</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>甲</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>四种首轮结果等可能，旧题最高分期望为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math>。每种结果下，锁定的赢家在独立新题上仍只有一半机会答对。所以只报新题，期望为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>。若把被挑中的首轮得分和独立新题各算一半，期望是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⋅</mo><mstyle displaystyle="false"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⋅</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>5</mn><mn>8</mn></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\tfrac12\cdot\tfrac34+\tfrac12\cdot\tfrac12=\tfrac58.
+</annotation></semantics></math></p>
+<p>差距从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math> 降到了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math>。新题确实增加了信息，被选中的首轮高分却还在平均数里。上一题按档对两轮全部成绩合并，是对预先指定的全部档位做重测。这里的数据留存由首轮分数决定，计算对象不同。</p>
+<p><strong>条件和边界。</strong> 新题要独立于选拔信息，并代表打算推广到的任务。若重放同一道题或利用首轮反馈继续调提示，第二轮可能继承首轮的信息。只报告最好的一次复测，也会重新挑中高分。若要研究某个亮度序列是否单调，可预先指定重测档位、轮数与分析规则，留下所有档位的成绩。新题若用来验证已定阈值，应先锁定阈值和验证标准，再收验证答卷。</p>
+<p><strong>迁移题。</strong> 保持两个版本各答一道首轮题的设定。赢家改为做三道独立新题，不再换版本。若将首轮那道题与新题一起报告，平均准确率期望为多少？只报三道新题又是多少？</p>
+<p><strong>解答。</strong> 合并后的期望为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo>+</mo><mn>3</mn><mo>⋅</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>4</mn><mo>=</mo><mn>9</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">(3/4+3\cdot1/2)/4=9/16</annotation></semantics></math>。旧题造成的抬高还剩 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">1/16</annotation></semantics></math>。只报三道预定新题，期望仍为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>。三题样本小，平均值会起伏，但固定报告规则不会再挑一次最高分。</p>
+</section>
+<footer>自拟教学数据。插图中的符号标识位置，点半径与墙厚不计入相撞时刻。下方手算保留原题条件。<a href="../LICENSE">MITNC-1.1</a></footer>
+</article></main>
+<script>
+const by=id=>document.getElementById(id);
+const params=['t','e','x','pi','h','n'];
+function refresh(){
+ const [t,e,x,p,h,n]=params.map(id=>{const a=by(id);by(id+'0').textContent=a.value;return Number(a.value)});
+ const v=-1-3*e,pos=t<3?2*t:6+v*(t-3);
+ by('dot').setAttribute('cx',24+50*pos);
+ by('bar').setAttribute('transform','translate('+(24+50*(9-t))+' 0)');
+ by('r1').textContent='位置 '+pos.toFixed(2)+' 米，墙距 '+Math.abs(9-t-pos).toFixed(2)+' 米。'+(t<3?'碰前':'碰后')+'速度 '+(t<3?2:v).toFixed(2)+' 米/秒。';
+ const b=x/6,a=(4-x)/6,d=a+b/2+1/12;
+ by('r2').textContent='屏幕线性值 '+b.toFixed(4)+'，透视校正值 '+(b/2/d).toFixed(4)+'，前者减后者为 '+(b-b/2/d).toFixed(4)+'。';
+ by('r3').textContent='每 500 次试验，预计命中 '+(4*p)+' 次，误报 '+(100-p)+' 次。按键后确有闪光的概率为 '+(400*p/(100+3*p)).toFixed(2)+'%。';
+ const q=h>=8?20+15/(h-6):30+10*(7.5-h)/(9-h);
+ by('r4').textContent='依次答对 5、6、'+h+'、9 题。用相邻两档直线插值，75% 阈值为 '+q.toFixed(2)+'。';
+ by('sample').setAttribute('cx',28+26*x);
+ by('linear').setAttribute('width',250*b);
+ by('correct').setAttribute('width',250*b/2/d);
+ by('hit').setAttribute('width',468*4*p/(100+3*p));
+ by('levels').setAttribute('points','65,160 195,132 325,'+(300-28*h)+' 455,48');
+ const mark=65+(q-10)*13;
+ by('cross').setAttribute('d','M'+mark+' 90V160');
+ by('threshold').setAttribute('cx',mark);
+ by('bias').setAttribute('width',91/(1+n));
+ by('r5').textContent='新题单独报告，期望正确率为 50%。混入第一题后为 '+(50+25/(n+1)).toFixed(2)+'%，抬高 '+(25/(n+1)).toFixed(2)+' 个百分点。';
+}
+params.forEach(id=>by(id).addEventListener('input',refresh));
+by('reset').addEventListener('click',()=>{params.forEach(id=>by(id).value=by(id).defaultValue);refresh()});
+refresh();
+</script></html>
