@@ -16,6 +16,10 @@ page='''<p align="center"><img src="media/graduation.webp" alt="钻木取火一�
 
 这是一本公开的中文自学读本。每节课从一件具体的事开始，给出可以手算的例子，留一道能推翻直觉的小题。书名借了大乱斗里的梗。项目与游戏官方无关。
 
+## 最近更新
+
+**2027-01-02** · 新增 [《把经验写进模型》· 参数化记忆图解讲义，202 页](Parametric-Memory.pdf) 和 [记忆门槛交互练习](https://chenyang1999.github.io/BackToBasics/labs/memory.html)。同一句话转述十遍，算几条证据？第 49 页看重复写入怎样放大误差，第 81 页起读八个应用的实验设计。练习用 64 个虚构案例，拖动门槛就能看见哪些题改对了、哪些题改错了。
+
 ## 从这里开始
 
 | 想先弄明白什么 | 先玩一遍 | 接着读 |
@@ -81,7 +85,7 @@ s=s.replace('## 从这里开始',intro+'## 从这里开始').replace('## 学科�
 '''+' · '.join('['+p.name[3:]+']('+p.name+'/README.md)' for p in sorted(P('.').glob('[0-9][0-9]-*')))+'''
 
 ## 学科地图''')
-s=s.replace('三个独立实验在 labs 目录','六个独立实验在 labs 目录').replace('## 许可','''## 一起编书
+s=s.replace('三个独立实验在 labs 目录','七个独立实验在 labs 目录').replace('## 许可','''## 一起编书
 
 [编写约定](AGENTS.md) · [写作与审稿](教材编写规范/写作与审稿.md) · [源稿](src/discrete) · [绘图程序](tools) · [插图与 Mermaid](插图资源库) · [工作流](.agents/skills) · [编译说明](PDF编译系统) · [任务进度](项目进度管理/状态.md)
 

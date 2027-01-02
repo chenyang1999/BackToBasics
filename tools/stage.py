@@ -14,3 +14,12 @@ for p in P('assets/discrete').glob('*.jpg'):
 for f,k in [('光圈实验.html','ab.html'),('条件概率.html','bayes.html'),('判分器.html','judge.html'),('reproduce.py','reproduce.py')]:
  shutil.copyfile(P('交互式实验')/f,P('release/labs')/k)
 shutil.copyfile('总体知识图谱/控制与系统.html','release/control.html')
+
+# Keep the authoring layout separate from the public PDF and lab URLs.
+memory_pdf = P('04-人工智能/Parametric-Memory.pdf')
+memory_lab = P('交互式实验/记忆门槛.html')
+if memory_pdf.is_file() and memory_lab.is_file():
+    shutil.copyfile(memory_pdf, P('release/Parametric-Memory.pdf'))
+    P('release/labs/memory.html').write_text(
+        memory_lab.read_text().replace('../04-人工智能/Parametric-Memory.pdf', '../Parametric-Memory.pdf')
+    )
