@@ -1,33 +1,384 @@
-<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>把经验写进模型 · 记忆门槛练习</title>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>参数化记忆实验室 · 回归基本功</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f7f0;color:#122f39;font:16px/1.6 system-ui,"PingFang SC",sans-serif}header{background:#112f39;color:#fff;padding:28px max(5%,calc(50% - 510px)) 34px}main{max-width:1080px;margin:auto;padding:22px 30px}small{color:#67d5ba;letter-spacing:.09em}h1{font:normal clamp(25px,4vw,37px) Georgia,"Songti SC";margin:14px 0 0}h2{font:normal 24px Georgia,"Songti SC";margin:8px 0}nav{display:flex;flex-wrap:wrap;gap:7px}button{font:inherit;font-size:14px;padding:6px 13px;color:inherit;background:white;border:1px solid #b6c9c6;border-radius:20px;cursor:pointer}button:hover,button.on{background:#006b64;color:white}section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:30px;margin:24px 0}aside,article{padding:22px;background:#fff;border:1px solid #dae1df;border-radius:12px}aside{background:#e5f2ed}label{display:block;margin-top:16px}output,strong{float:right;color:#006b64;font-weight:600}input{display:block;width:100%;accent-color:#006b64}p{font-size:14px;margin:10px 0}.stats{display:flex;gap:12px;justify-content:space-between;margin:24px 0 15px;color:#506871;font-size:13px}b{display:block;font:25px Georgia;color:#103943}a{color:#006b64}.row{display:grid;align-items:center;grid-template-columns:8em 1fr 2em 3.5em;gap:10px;font-size:14px;padding:9px 0;border-bottom:1px solid #e5eeeb}.track{background:#e3ebe9;position:relative;height:10px}.bar{height:100%;background:currentColor}.track:after{position:absolute;left:var(--gate);content:"";width:1px;height:19px;top:-5px;background:#48356e}.plus{color:#007269}.minus{color:#ba4927}.off{color:#657981}.tip{background:#fcf0df;border-left:3px solid #b44d2a;padding:12px;font-size:14px}footer{color:#52676c;font-size:14px} @media(max-width:810px){section{grid-template-columns:1fr;gap:14px}main{padding:16px}.row{font-size:13px;gap:6px}article,aside{padding:15px}}
-</style>
-<header><small>PARAMETRIC MEMORY　/　离线练习</small><h1>哪些旧经验，值得在这次启用？</h1></header>
-<main><nav id="nav"></nav><section><aside><a id="ref"></a><h2 id="title"></h2><p id="target"></p>
-<label>启用门槛 <output id="tt"></output><input type="range" id="gate" min="0" max="101" value="70"></label>
-<label>丢掉一条原对样本的代价 <output id="ll"></output><input type="range" id="cost" min="0" max="5" value="2" step=".5"></label>
-<div class="stats" id="stats" aria-live="polite"></div><p id="compare"></p><button id="off">全关闭</button> <button id="all">全开启</button> <button id="reset">恢复书中例题</button></aside>
-<article><h2>逐条看结果</h2><p>条长表示适用分。紫线是门槛，达到门槛才启用。颜色和文字表示相对于全关闭的变化。</p><div id="list"></div><p id="tip" class="tip"></p></article></section>
-<footer>八组共 64 个虚构样本，仅用于学习。每组的净差按全部八条计算。净收益等于救回数减去代价乘损失数。实际决策还需要满足各章的保护条件。所有计算均在本地进行。</footer></main>
+:root{--ink:#112f39;--sea:#00685e;--rust:#aa431f;--muted:#50636b;--line:#d6dfd9;--fog:#eff5f2;--warm:#fff0e4}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#faf9f4;font:16px/1.7 system-ui,"PingFang SC",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}button,select,input{font:inherit;color:inherit;accent-color:var(--sea)}
+button,select{cursor:pointer;border:1px solid #a5bbb6;background:white;padding:7px 13px;border-radius:7px;font-size:14px}button:hover,button[aria-pressed=true],button.primary{background:var(--sea);color:white;border-color:var(--sea)}
+button:disabled{opacity:.48;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e29348;outline-offset:3px}
+header{background:var(--ink);color:white}header a{color:#e9f5f1;text-decoration:none}header b{font-size:18px}header .row{padding:15px 0}
+main,header>div{width:min(1140px,92%);margin:auto}.row,.buttons,nav,.matrixrow,.legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row{justify-content:space-between}
+nav{gap:0 26px;border-bottom:1px solid var(--line);margin-bottom:24px}
+nav a{display:block;text-decoration:none;padding:16px 0 12px;color:var(--muted);font-weight:580;font-size:15px;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--sea);color:var(--sea)}
+h1,h2,h3{line-height:1.4;margin:0 0 .5em}h1{font:750 clamp(26px,3vw,38px)/1.35 "Songti SC",serif;letter-spacing:.01em;margin:.23em 0}
+h2{font-size:19px}h3{font-size:16px;color:var(--sea)}p{margin:.6em 0}
+.kicker,small{font-size:13px;letter-spacing:.06em;font-weight:650;color:var(--rust)}.intro{max-width:52em;margin:6px 0 18px;color:var(--muted)}
+section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px;align-items:start}
+aside,article,.guide{border:1px solid var(--line);border-radius:12px;padding:22px;background:white;min-width:0}
+aside{background:#e9f2ee}aside p,details,.guide p,.hint,footer{font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}select{display:block;width:100%;margin-top:5px}
+output{float:right;color:var(--sea)}input[type=range]{display:block;width:100%;margin:7px 0 11px;height:23px}
+.buttons{margin:13px 0;gap:7px}aside .buttons:last-child{margin-bottom:0}
+.call,.example{padding:12px 15px;border-left:3px solid var(--sea);background:var(--fog);margin:14px 0;font-size:15px}
+.example{background:#fff;border-radius:0 7px 7px 0}.warn{color:var(--rust)}.ok{color:var(--sea)}
+.hint,footer{color:var(--muted)}.stats{display:flex;flex-wrap:wrap;gap:12px 25px;margin:10px 0 16px;font-size:13px;color:var(--muted)}
+.stats b{display:block;color:var(--ink);font-size:24px;font-weight:600;line-height:1.45}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.matrixrow{justify-content:space-evenly;margin:14px 0 18px;gap:9px}
+.mat{display:grid;text-align:center;gap:3px;font-size:13px}
+.mat span{grid-column:1/-1;color:var(--muted);font-size:12px}
+.mat b{padding:6px 7px;min-width:45px;border-radius:4px;font:600 14px/1.65 ui-monospace,monospace}
+.formula{font:15px/1.8 ui-monospace,monospace;border-radius:7px;background:var(--ink);color:#b6f5dc;padding:11px 15px;margin:12px 0}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}td,th{text-align:left;padding:8px 7px;border-bottom:1px solid var(--line)}th{font-weight:600;background:var(--fog)}
+tr.hit{background:#fff3de}.num{display:inline-block;min-width:45px;text-align:right}
+.meter{display:grid;grid-template-columns:85px 1fr 62px;align-items:center;gap:8px;margin:7px 0;font-size:14px}
+.track{background:#e8eeeb;border-radius:4px;height:13px;position:relative}
+.track i{display:block;height:100%;border-radius:4px;background:var(--sea)}.track em{position:absolute;left:var(--cut);height:19px;top:-3px;width:2px;background:#594a96}
+svg{display:block;width:100%;height:auto;margin:5px 0}svg text{font:13px system-ui;fill:var(--muted)}.legend{font-size:13px}
+.guide{margin:20px 0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:18px}.steps div{border-top:2px solid var(--sea);padding-top:14px}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}
+footer{padding:5px 0 42px}.choice{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+#next{text-decoration:none;font-weight:600}#live{font-size:14px}#live:empty{display:none}
+@media(max-width:780px){main,header>div{width:92%}section,.steps{grid-template-columns:1fr;gap:14px}aside,article,.guide{padding:16px}nav{gap:0 15px;margin-bottom:16px}nav a{font-size:13px;padding:9px 0 5px}header b{font-size:16px}header .row{font-size:13px}.mat b{padding:4px;min-width:37px;font-size:12px}.matrixrow{gap:5px}td,th{padding:7px 4px;font-size:13px}.stats{gap:10px 14px}.stats b{font-size:20px}.meter{grid-template-columns:74px 1fr 55px}.formula{font-size:13px}.intro{font-size:15px}.buttons button{padding:7px 9px}.choice button{flex:1 0 21%;padding:6px 3px;font-size:13px}}
+</style></head>
+<body><header><div class="row"><b>参数化记忆实验室</b><div class="buttons" style="margin:0"><a href="../">回归基本功</a>　<a href="../Parametric-Memory.html">读讲义 ↗</a></div></div></header>
+<main><nav aria-label="切换实验"></nav>
+<div id="topic"></div><div id="nav" class="choice"></div>
+<section><aside id="controls"></aside><article><div id="result"></div><div role="status" id="live"></div></article></section>
+<div class="guide" id="explain"></div>
+<footer><div class="row"><a id="ref"></a><a id="next"></a></div><p>所有计算在浏览器本地完成。前四项使用低维教学模型，第五项另含 64 个虚构案例，第六项仅复算历史 4B 实验的统计量。页面不调用大语言模型。切换实验会恢复初始设置。</p></footer>
+</main>
 <script>
-const data=[{"name": "代码助手", "act": "允许仓库增量参与首个工具选择", "goal": "在相同调用上限内通过完整测试", "tip": "误导一次可能耗尽测试预算。为节省一步检查而丢失一个正确补丁，是否值得？", "a": [["清单版本落后", 93, 1], ["缓存路径已改", 86, -1], ["旧依赖未锁定", 81, 1], ["同版重复构建", 76, 1], ["新框架同报错", 62, -1], ["缺少测试数据", 55, 0], ["路径别名变化", 43, -1], ["首次缺少证书", 18, 0]]}, {"name": "数字病理", "act": "启用中心级低秩校准", "goal": "前五位至少一张相关切片", "tip": "稀有形态的相关片可能本来就少。换来几张常见形态命中，不一定弥补一次关键近邻丢失。", "a": [["同批次重扫", 96, 1], ["一致染色偏移", 88, 1], ["罕见组织结构", 80, -1], ["新扫描仪", 73, 0], ["低对比样本", 68, 1], ["折叠伪影", 59, -1], ["跨倍率切换", 35, -1], ["中心未知", 24, 0]]}, {"name": "智能辅导", "act": "按历史误解选择个性化提示", "goal": "随后一道无提示迁移题答对", "tip": "一次多余提示可能形成依赖。这里假设知道两种提示的结果，只能在构造算例中这样计算。", "a": [["重复分母相加", 95, 1], ["只约去分子", 87, 1], ["已独立纠正", 78, -1], ["单位理解不稳", 72, 1], ["读题粗心", 64, 0], ["暂时性失误", 57, -1], ["同题机械重做", 41, -1], ["首次遇到分数", 16, 0]]}, {"name": "手机助手", "act": "在首步之后再次启用个人增量", "goal": "在动作上限内完成指定播放", "tip": "入口选择错了还有机会回退，误切账号的代价则不同。真实比较要对敏感操作另设硬限制。", "a": [["同名订阅节目", 94, 1], ["节目改用别名", 85, 1], ["客户明确点名", 83, -1], ["跨应用入口", 78, 1], ["收藏夹换位置", 61, 0], ["历史项目下架", 50, -1], ["仅需滚动", 39, 0], ["管理员锁定", 13, 0]]}, {"name": "服务助手", "act": "启用历史偏好安排可选询问顺序", "goal": "合规完成且没有多余的重复确认", "tip": "这里的净收益只计算合规轨迹。出现越权动作要独立处理，不允许用更多成功订单抵销。", "a": [["重复预约请求", 98, 1], ["惯常先选时段", 89, 1], ["客户改变习惯", 77, -1], ["固定配送方式", 70, 0], ["主动询问费用", 65, 1], ["一次临时改口", 54, -1], ["初次预约", 30, 0], ["顺序受限", 12, 0]]}, {"name": "写作协作", "act": "加载对应作者和读者的编辑增量", "goal": "文本满足本次规定的结构要求", "tip": "简化结构不应以漏掉限制条件为代价。事实核验仍是独立关卡，这里只算版式与结构要求。", "a": [["客户月度摘要", 96, 1], ["熟悉技术周报", 90, 1], ["同主题新读者", 82, -1], ["续写内部纪要", 71, 1], ["作者临时委托", 60, -1], ["标准会议模板", 52, 0], ["缩短说明文字", 46, 1], ["全新写作体裁", 22, -1]]}, {"name": "顺序推荐", "act": "允许最近一次会话改变长期排序参数", "goal": "下一次独立会话的目标进入前五", "tip": "持续偏好变化适合快写，临时目标却可能中断很快。分组比例变化会影响最好的提交门槛。", "a": [["跨周重复选购", 95, 1], ["连续主动搜索", 85, 1], ["集中选购礼物", 84, -1], ["开始新爱好", 79, 1], ["连续误点推荐", 69, -1], ["跨设备同主题", 56, 1], ["临时旅行计划", 45, -1], ["单次热门浏览", 20, 0]]}, {"name": "设备运维", "act": "给仿真预测加入设备偏置补偿", "goal": "下一时刻预测误差处在预设容差内", "tip": "只看下一步绝对误差可能鼓励过度校准。还要另看异常是否仍能被发现，不可作为实际设备决策。", "a": [["稳定偏置", 96, 1], ["重复稳定工况", 90, 1], ["慢变退化开始", 82, -1], ["短时负载上升", 71, -1], ["稳定段回归", 66, 1], ["同向异常簇", 51, -1], ["未见过的工况", 39, 0], ["无有效反馈", 10, 0]]}], $=id=>document.getElementById(id);
-let id = /^#case-[1-8]$/.test(location.hash) ? Number(location.hash.slice(-1)) - 1 : 0;
-window.addEventListener('hashchange', () => {
- if (/^#case-[1-8]$/.test(location.hash)) {id=Number(location.hash.slice(-1))-1;draw()}
-});
-function calc(row,t,c){let g=0,l=0,n=0;for(let [z,s,v] of row.a)if(s>=t){n++;g+=v>0;l+=v<0}return {g,l,n,d:(g-l)*12.5,b:g-c*l}}
-function draw(){
- const t=+$('gate').value,c=+$('cost').value,r=data[id],p=90+14*id;
- $('ref').textContent='书中第 '+p+'–'+(p+2)+' 页 ↗';$('ref').href='../Parametric-Memory.pdf#page='+p;
- $('title').textContent=r.act;$('target').textContent='本题达标条件为'+r.goal+'。';$('tip').textContent=r.tip;
- $('tt').textContent=t===101?'全关闭':t+' 分';$('ll').textContent=c+' 倍';
- let {g,l,n,d,b}=calc(r,t,c);
- $('stats').innerHTML=['启用','救回','损失','净收益'].map((s,i)=>s+'<b>'+[n,g,l,b][i]+'</b>').join('');
- $('compare').textContent='相对全关闭，达标率变化 '+(d>0?'+':'')+d+' 个百分点。当前净收益为 '+g+' − '+c+' × '+l+' = '+b+'。';
- $('list').style.setProperty('--gate',Math.min(100,t)+'%');
- $('list').innerHTML=r.a.map(([name,s,v])=>'<div class="row '+(s<t||!v?'off':v>0?'plus':'minus')+'"><span>'+name+'</span><div class="track"><div class="bar" style="width:'+s+'%"></div></div><span>'+s+'</span><span>'+(s<t?'关闭':v>0?'救回':v<0?'损失':'持平')+'</span></div>').join('');
- Array.from($('nav').children).forEach((el,k)=>{el.className=k==id?'on':'';el.setAttribute('aria-pressed',String(k==id))})
+'use strict';
+const data=[{"name": "代码助手", "act": "允许仓库增量参与首个工具选择", "goal": "在相同调用上限内通过完整测试", "tip": "误导一次可能耗尽测试预算。为节省一步检查而丢失一个正确补丁，是否值得？", "a": [["清单版本落后", 93, 1], ["缓存路径已改", 86, -1], ["旧依赖未锁定", 81, 1], ["同版重复构建", 76, 1], ["新框架同报错", 62, -1], ["缺少测试数据", 55, 0], ["路径别名变化", 43, -1], ["首次缺少证书", 18, 0]]}, {"name": "数字病理", "act": "启用中心级低秩校准", "goal": "前五位至少一张相关切片", "tip": "稀有形态的相关片可能本来就少。换来几张常见形态命中，不一定弥补一次关键近邻丢失。", "a": [["同批次重扫", 96, 1], ["一致染色偏移", 88, 1], ["罕见组织结构", 80, -1], ["新扫描仪", 73, 0], ["低对比样本", 68, 1], ["折叠伪影", 59, -1], ["跨倍率切换", 35, -1], ["中心未知", 24, 0]]}, {"name": "智能辅导", "act": "按历史误解选择个性化提示", "goal": "随后一道无提示迁移题答对", "tip": "一次多余提示可能形成依赖。这里假设知道两种提示的结果，只能在构造算例中这样计算。", "a": [["重复分母相加", 95, 1], ["只约去分子", 87, 1], ["已独立纠正", 78, -1], ["单位理解不稳", 72, 1], ["读题粗心", 64, 0], ["暂时性失误", 57, -1], ["同题机械重做", 41, -1], ["首次遇到分数", 16, 0]]}, {"name": "手机助手", "act": "在首步之后再次启用个人增量", "goal": "在动作上限内完成指定播放", "tip": "入口选择错了还有机会回退，误切账号的代价则不同。真实比较要对敏感操作另设硬限制。", "a": [["同名订阅节目", 94, 1], ["节目改用别名", 85, 1], ["客户明确点名", 83, -1], ["跨应用入口", 78, 1], ["收藏夹换位置", 61, 0], ["历史项目下架", 50, -1], ["仅需滚动", 39, 0], ["管理员锁定", 13, 0]]}, {"name": "服务助手", "act": "启用历史偏好安排可选询问顺序", "goal": "合规完成且没有多余的重复确认", "tip": "这里的净收益只计算合规轨迹。出现越权动作要独立处理，不允许用更多成功订单抵销。", "a": [["重复预约请求", 98, 1], ["惯常先选时段", 89, 1], ["客户改变习惯", 77, -1], ["固定配送方式", 70, 0], ["主动询问费用", 65, 1], ["一次临时改口", 54, -1], ["初次预约", 30, 0], ["顺序受限", 12, 0]]}, {"name": "写作协作", "act": "加载对应作者和读者的编辑增量", "goal": "文本满足本次规定的结构要求", "tip": "简化结构不应以漏掉限制条件为代价。事实核验仍是独立关卡，这里只算版式与结构要求。", "a": [["客户月度摘要", 96, 1], ["熟悉技术周报", 90, 1], ["同主题新读者", 82, -1], ["续写内部纪要", 71, 1], ["作者临时委托", 60, -1], ["标准会议模板", 52, 0], ["缩短说明文字", 46, 1], ["全新写作体裁", 22, -1]]}, {"name": "顺序推荐", "act": "允许最近一次会话改变长期排序参数", "goal": "下一次独立会话的目标进入前五", "tip": "持续偏好变化适合快写，临时目标却可能中断很快。分组比例变化会影响最好的提交门槛。", "a": [["跨周重复选购", 95, 1], ["连续主动搜索", 85, 1], ["集中选购礼物", 84, -1], ["开始新爱好", 79, 1], ["连续误点推荐", 69, -1], ["跨设备同主题", 56, 1], ["临时旅行计划", 45, -1], ["单次热门浏览", 20, 0]]}, {"name": "设备运维", "act": "给仿真预测加入设备偏置补偿", "goal": "下一时刻预测误差处在预设容差内", "tip": "只看下一步绝对误差可能鼓励过度校准。还要另看异常是否仍能被发现，不可作为实际设备决策。", "a": [["稳定偏置", 96, 1], ["重复稳定工况", 90, 1], ["慢变退化开始", 82, -1], ["短时负载上升", 71, -1], ["稳定段回归", 66, 1], ["同向异常簇", 51, -1], ["未见过的工况", 39, 0], ["无有效反馈", 10, 0]]}];
+const $=id=>document.getElementById(id), val=id=>Number($(id).value);
+const f=(x,n=2)=>(Math.abs(x)<.5*10**-n?0:x).toFixed(n),pct=x=>f(100*x,1)+'%';
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),mul=(M,x)=>M.map(row=>dot(row,x));
+const outer=(b,a)=>b.map(v=>a.map(u=>v*u)),add=(a,b,t=1)=>a.map((v,i)=>v+t*b[i]);
+const sigmoid=x=>1/(1+Math.exp(-x)),arg=a=>a[0]===a[1]?'并列':a[0]>a[1]?0:1;
+const modes=['write','order','bind','control','case-1','evidence'];
+const labels=['低秩写入','顺序与纠错','跨事实读出','重复与噪声','八个应用','实测复盘'];
+const colors=['#007769','#b44b1f','#465d9a','#734d98'];
+const btn=(id,t,primary=false)=>'<button id="'+id+'" class="'+(primary?'primary':'')+'">'+t+'</button>';
+const range=(id,t,x,min,max,step=1)=>'<label>'+t+'<output id="'+id+'Out"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+x+'"></label>';
+const select=(id,label,options)=>'<label>'+label+'<select id="'+id+'">'+options.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select></label>';
+const stats=rows=>'<div class="stats">'+rows.map(([t,v])=>'<div>'+t+'<b>'+v+'</b></div>').join('')+'</div>';
+const mat=(t,M)=>'<div class="mat" style="grid-template-columns:repeat('+M[0].length+',1fr)"><span>'+t+'</span>'+M.flat().map(x=>'<b style="background:rgba('+(x>=0?'12,156,133':'230,104,43')+','+Math.min(.42,.06+.23*Math.abs(x))+')">'+f(x)+'</b>').join('')+'</div>';
+const meter=(t,x,k=0)=>'<div class="meter"><span>'+t+'</span><div class="track"><i style="width:'+pct(x)+';background:'+colors[k]+'"></i></div><b>'+pct(x)+'</b></div>';
+const table=(h,rows,at=-1)=>'<div class="scroll"><table><thead><tr>'+h.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map((a,i)=>'<tr class="'+(i===at?'hit':'')+'">'+a.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+function chart(series,lo,hi,cursor,labels){
+ const n=series[0].length,X=i=>49+506*i/Math.max(1,n-1),Y=x=>156-133*(x-lo)/(hi-lo);
+ let s='<svg viewBox="0 0 580 190" role="img" aria-label="'+labels.join('、')+'随步骤的变化">';
+ for(let j=0;j<=4;j++){
+  let z=lo+(hi-lo)*j/4;
+  s+='<path stroke="#d7e2df" d="M49 '+Y(z)+'H555"/><text x="43" y="'+(Y(z)+5)+'" text-anchor="end">'+f(z,2)+'</text>';
+ }
+ s+='<path stroke="#8879a3" stroke-dasharray="4 4" d="M'+X(cursor)+' 16V158"/>';
+ series.forEach((a,k)=>{
+  s+='<polyline stroke="'+colors[k]+'" fill="none" stroke-width="2.6" points="'+a.map((x,i)=>X(i)+','+Y(x)).join(' ')+'"/>';
+  a.forEach((x,i)=>s+='<circle fill="'+colors[k]+'" cx="'+X(i)+'" cy="'+Y(x)+'" r="'+(i===cursor?5:2.3)+'"/>');
+ });
+ for(let i=0;i<n;i++)if(i%Math.ceil(n/11)===0||i===n-1)s+='<text x="'+X(i)+'" text-anchor="middle" y="179">'+i+'</text>';
+ return s+'</svg><div class="legend">'+labels.map((x,i)=>'<b style="color:'+colors[i]+'">● '+x+'</b>').join('')+'</div>';
 }
-data.forEach((r,k)=>{const btn=document.createElement('button');btn.textContent=r.name;btn.onclick=()=>{id=k;history.replaceState(null,'','#case-'+(k+1));draw()};$('nav').appendChild(btn)});
-$('gate').oninput=$('cost').oninput=draw;$('reset').onclick=()=>{$('gate').value=70;$('cost').value=2;draw()};$('off').onclick=()=>{$('gate').value=101;draw()};$('all').onclick=()=>{$('gate').value=0;draw()};draw();
-</script></html>
+function intro(mark,title,text,controls,p,steps,challenge,answer){
+ $('topic').innerHTML='<div class="kicker">'+mark+'</div><h1>'+title+'</h1><p class="intro">'+text+'</p>';
+ $('controls').innerHTML=controls;
+ $('explain').innerHTML='<div class="steps">'+steps.map(([t,s])=>'<div><h3>'+t+'</h3><p>'+s+'</p></div>').join('')+'</div><details><summary>先猜再试　'+challenge+'</summary><p>'+answer+'</p></details>';
+ $('ref').href='../Parametric-Memory.html#p'+String(p).padStart(3,'0');$('ref').textContent='← 讲义第 '+p+' 页 · 回看推导';
+}
+function listen(render){
+ $('controls').oninput=()=>{sync();render()};sync();render();
+}
+function sync(){for(const el of document.querySelectorAll('input[type=range]'))$(el.id+'Out').value=el.value}
+function display(html,message){const open=$('result').querySelector('details[open]');$('result').innerHTML=html;if(open&&$('result').querySelector('details'))$('result').querySelector('details').open=true;$('live').textContent=message||''}
+function reset(){mount()}
+
+
+function write(){
+ intro('01　/　浏览器现场训练 · 二分类器','小林说想喝茶，为什么小陈的咖啡也变了？',
+ '原模型给两个人都推荐咖啡。先写入小林的新偏好，再看同义问法和小陈的结果。试着让两个人都拿到想喝的饮料。',
+ '<h2>写入一条对话</h2>'+select('intent','训练样本',['小林说「以后请给我茶」','小林改口「还是喝咖啡」','小陈说「我只想喝咖啡」'])+
+ '<div id="sample" class="example"></div>'+range('lr','学习率 η',.4,.05,.8,.05)+range('rho','小陈与小林的输入相似度',.8,0,1,.05)+
+ '<label><input type="checkbox" id="replay"> 同时回放小陈的咖啡偏好</label>'+
+ '<div class="buttons">'+btn('one','训练 1 步',true)+btn('ten','训练 10 步')+btn('undo','撤销一步')+'</div><div id="brief" class="example"></div><hr>'+
+ '<h3>推理时做一次对照</h3><label><input type="checkbox" id="mute"> 临时卸下增量，保留训练结果</label>'+
+ '<p>推理只代入下方的二维特征。训练原话不会拼到问题里。相似度改变的是输入表示，已有权重保持不变。</p>'+btn('reset','清空并重来'),6,
+ [['01　把一句话变成目标','这里预先把三句对话编码为特征 x 和答案 y，茶为 1，咖啡为 0。真实系统还要学会从语言中找到用户和偏好。第二种问法的特征也是预设的，不能据此声称模型懂了同义词。'],
+ ['02　用答案算梯度','冻结 W，把可训练增量拆成一行 A 和一列 B。茶的概率 p 是两项分数做 softmax 的结果。交叉熵的分数梯度 g = (p−y, y−p)。更新前同时求出 ∇B = g(Ax)，∇A = (Bᵀg)xᵀ。回放开启时取两条样本的平均梯度。'],
+ ['03　用新问题验证','只有 BA 会随训练改变。小陈的特征投影到同一个 A 上，就可能受小林的写入影响。先把相似度设为 0.8，训练十步。再清空、打开回放、按相同步数重做，比较新知识和旧偏好。']],
+ '如果相似度等于 1，回放能让两个人得到不同答案吗？',
+ '不能。输入完全相同，两个分数也相同。相反的监督只会让损失折中。要区分二人，需要能区分用户的输入特征，或分开的参数。');
+ const history=[{A:[1,0],B:[0,0]}];
+ const users=()=>[[1,0],[.9,.18],[val('rho'),Math.sqrt(1-val('rho')**2)]];
+ const sample=()=>[users()[val('intent')===2?2:0],Number(val('intent')===0)];
+ const score=({A,B},x,off=false)=>sigmoid(-1+(off?0:(B[0]-B[1])*dot(A,x)));
+ function step(){
+  const w=history.at(-1),batch=[sample()];
+  if($('replay').checked)batch.push([users()[2],0]);
+  let A=w.A,B=w.B;
+  for(const [x,y] of batch){
+   const d=score(w,x)-y,g=[d,-d],k=-val('lr')/batch.length;
+   A=add(A,x,k*dot(w.B,g));B=add(B,g,k*dot(w.A,x));
+  }
+  history.push({A,B});
+ }
+ function render(){
+  const w=history.at(-1),{A,B}=w,[x,y]=sample(),off=$('mute').checked;
+  const p=score(w,x),loss=-Math.log(y?p:1-p),xs=users(),probs=xs.map(v=>score(w,v,off));
+  $('sample').innerHTML='输入 x = ('+x.map(z=>f(z)).join(', ')+')<br>监督答案 y = '+y+' · '+(y?'茶':'咖啡');
+  $('undo').disabled=history.length===1;
+  const pred=q=>q>.5?'茶':q<.5?'咖啡':'并列';
+  $('brief').innerHTML='第 '+(history.length-1)+' 步 · '+(off?'已卸下':'已装载')+'<br>小林选'+pred(probs[0])+'，小陈选'+pred(probs[2])+'。';
+  const rows=xs.map((v,i)=>[['小林 · 喝什么？','小林 · 杯里装啥？','小陈 · 喝什么？'][i],v.map(z=>f(z)).join('，'),pct(probs[i]),pred(probs[i])]);
+  const log=history.slice(-41);
+  const g=[p-y,y-p];
+  const dB=g.map(t=>-val('lr')*t*dot(A,x)),dA=x.map(t=>-val('lr')*t*dot(B,g));
+  const preview='<details><summary>拆开下一步，梯度如何改变 A 和 B？</summary><p>只看当前样本，茶的预测概率为 '+f(p,4)+'，目标为 '+y+'。两个分数的梯度是 ('+g.map(v=>f(v,4)).join(', ')+')。输入在 A 上的投影为 '+f(dot(A,x),4)+'。</p><p>把梯度乘以负学习率，得到 ΔA = ('+dA.map(v=>f(v,4)).join(', ')+')，ΔB = ('+dB.map(v=>f(v,4)).join(', ')+')ᵀ。初始 B 全为零，所以第一步只有 B 会动。'+($('replay').checked?'已启用回放，实际更新还会和小陈的梯度取平均。':'点击训练 1 步，对照上方矩阵。')+'</p></details>';
+  display('<h2>一次前向计算的推荐结果</h2>'+stats([['已训练',history.length-1+' 步'],['当前样本损失',f(loss,3)],['保留小陈偏好',probs[2]<.5?'是':'否']])+
+   table(['测试问题','特征 x','茶的概率','选出'],rows)+
+   '<p class="hint">训练前，三题选茶的概率均为 26.9%。损失按装载增量时的当前训练样本计算。</p>'+
+   '<div class="formula">分数 = (0, 1)ᵀ + B(Ax)　·　上行为茶，下行为咖啡</div>'+
+   '<div class="matrixrow">'+mat('B · 升维',B.map(v=>[v]))+'×'+mat('A · 降维',[A])+'='+mat('ΔW · 秩至多 1',outer(B,A))+'</div>'+
+   '<p class="hint">基座在这里用固定偏置 (0, 1) 表示。青色为正，橙色为负。'+(off?'已卸下增量，右侧矩阵不参与本次推理。':'小林原问的增量为 ('+B.map(v=>f(v*A[0])).join(', ')+')。')+'</p>'+
+   preview+'<h3>装载各步权重后，谁会选茶？</h3>'+chart([0,2].map(i=>log.map(v=>score(v,xs[i]))),0,1,log.length-1,['小林','小陈'])+
+   '<p class="hint">纵轴为选茶概率。横轴 0 对应训练第 '+(history.length-log.length)+' 步，最多显示最近 41 个状态。每一步都按当前相似度重新测试。</p>',
+   off?'卸下增量后，三个问题都回到基座的咖啡推荐。':probs[2]>=.5?'出现干扰。小陈也被推向茶，试着回放旧偏好。':probs[0]>.5?'小林已改选茶，小陈仍喝咖啡。再检查同义问法。':'小林仍选咖啡。观察训练样本和当前目标是否一致。');
+ }
+ for(const [id,n] of [['one',1],['ten',10]])$(id).onclick=()=>{for(let i=0;i<n;i++)step();render()};
+ $('undo').onclick=()=>{if(history.length>1)history.pop();render()};$('reset').onclick=reset;listen(render);
+}
+function order(){
+ intro('02　/　DPPM 双路径的低维算例','把周二和周三对调，系统还记得最新偏好吗？',
+ '周一偏爱教材，周二改听播客，周三两种都接受。先看每一段贡献了什么，再交换两天的顺序。下方两个坐标分别表示教材和播客的偏好强度。',
+ '<h2>三段输入</h2><div id="events" class="example"></div>'+btn('swap','交换周二和周三',true)+
+ range('beta','顺序路径的写入门 β',.5,0,1,.05)+range('mix','证据路径的占比',.5,0,1,.05)+
+ '<label><input type="checkbox" id="norm" checked> 融合前对齐均方根幅度</label><p>先把证据占比调到 1，再交换两天。随后改成 0，重复一次。</p>'+btn('reset','恢复默认'),15,
+ [['01　证据路径保留什么','每个片段使用固定的坐标权重。教材坐标的三个分子依次为 4、1、2，播客坐标为 1、4、2，分母均为 7。调换片段时权重跟着片段走，因此总和不变。'],
+ ['02　顺序路径保留什么','首段直接初始化。每次先预测旧状态，再把新值与预测之差的 β 倍加回去。β 为 0 时永远停在首段，为 1 时只剩末段。这里用一维单位键，省去了学习读键的过程。'],
+ ['03　如何合并','勾选时将两条路径各自缩放到三段输入的总体均方根，再做线性加权。输出取较大的坐标。原方法有学习得到的逐坐标门、归一化和权重解码器。本例用一个共用旋钮与直接比较，便于隔离顺序效应。']],
+ '为什么状态变了，推荐却可能没变？','最终决策只比较两个坐标。只要分数差没有跨过零，模型的内部数值可以变化很多，推荐仍相同。先看交换前后的向量，再看最终答案。');
+ let flip=false;
+ function render(){
+  const a=[[2,0],[0,1],[1,1]],w=[[4,1],[1,4],[2,2]],names=['只读教材','改听播客','两种都行'],g=val('beta'),m=val('mix');
+  const rms=v=>Math.sqrt(dot(v,v)/v.length),scale=v=>v.map(x=>x*($('norm').checked?rms(a.flat())/rms(v):1));
+  function run(rev){
+   const ids=rev?[0,2,1]:[0,1,2],E=[0,0],S=[],rows=[];
+   ids.forEach((k,i)=>{
+    const v=a[k],e=v.map((x,j)=>x*w[k][j]/7);e.forEach((x,j)=>E[j]+=x);
+    const residual=i?add(v,S[i-1],-1):v;
+    S.push(i?add(S[i-1],residual,g):v);
+    rows.push([['周一','周二','周三'][i],v.join(', '),e.map(x=>f(x)).join(', '),i?residual.map(x=>f(x)).join(', '):'初始化',S[i].map(x=>f(x)).join(', ')]);
+   });
+   const u=scale(E),v=scale(S[2]),out=u.map((x,i)=>m*x+(1-m)*v[i]);
+   return {ids,E,S:S[2],rows,u,v,out};
+  }
+  const r=run(flip),b=run(!flip);
+  $('events').innerHTML=r.ids.map((k,i)=>['周一','周二','周三'][i]+'　'+names[k]+'　('+a[k].join(', ')+')').join('<br>');
+  const choice=v=>Math.abs(v[0]-v[1])<1e-8?'并列':v[0]>v[1]?'教材':'播客';
+  display('<h2>两条路径，逐次比较</h2>'+table(['日期','输入','证据贡献','新 − 旧','写入后'],r.rows)+
+   '<div class="matrixrow">'+mat('证据求和',[r.E])+'与'+mat('顺序末态',[r.S])+'</div>'+
+   '<div class="formula">新状态 = 旧状态 + '+f(g)+' × (输入 − 旧状态)</div>'+
+   '<div class="matrixrow">'+mat('证据 × '+f(m),[r.u.map(x=>x*m)])+'+'+mat('顺序 × '+f(1-m),[r.v.map(x=>x*(1-m))])+'='+mat('融合读出',[r.out])+'</div>'+
+   table(['对照','教材强度','播客强度','推荐'],[r,b].map((z,i)=>[i?'交换后':'当前',...z.out.map(x=>f(x,3)),choice(z.out)]))+
+   '<p class="hint">数值是偏好强度，无需加起来等于 1。表格以未舍入的数计算。</p>',
+   '交换前后证据求和不变，顺序末态的第二个坐标从 '+f(r.S[1])+' 变为 '+f(b.S[1])+'。'+(choice(r.out)===choice(b.out)?'这次推荐没有变化。':'这次推荐也翻转了。'));
+ }
+ $('swap').onclick=()=>{flip=!flip;render()};$('reset').onclick=reset;listen(render);
+}
+
+
+function bind(){
+ intro('03　/　神经关联记忆 · 两次矩阵乘法','小林的导师在哪座城市工作？',
+ '输入历史分成两组事实。先把人和导师绑定，再把导师和城市绑定。用同一个问题分别测试第一跳、第二跳和两跳组合，定位错误从哪里开始。',
+ '<h2>写入四条事实</h2><div class="example" id="facts"></div>'+btn('exchange','互换两位导师的工作地',true)+
+ select('who','要问谁',['小林','小陈'])+select('ask','问题怎么问',['导师在哪座城市工作？','带我的老师平常在哪儿上班？'])+
+ range('overlap','两名学生的键重叠度',.35,0,1,.05)+range('shift','改写时混入另一人的比例',.55,0,1,.05)+range('strength','城市写入强度',1,0,1,.05)+
+ '<label><input type="checkbox" id="oracle"> 诊断时直接给出正确导师</label><p>改写扰动只作用于第二种问法。勾选诊断会跳过第一跳，不能计入正常成绩。</p>'+btn('reset','从头写入'),63,
+ [['01　把事实写成矩阵','把两名学生表示为长度为 1 的键。按小林、小陈的顺序写入，导师目标分别为 (1,0) 和 (0,1)。更新 M ← M + β(v − Mk)kᵀ。若键重叠，第二次写入也会改变第一次的结果。'],
+ ['02　沿中间实体读出','把问题编码为 q，先算 M₁q，再把两项连续分数整个交给 M₂，不提前选择导师。第二张矩阵的列分别对应王老师、李老师，行分别对应杭州、苏州。两个读出都在一次计算内完成。'],
+ ['03　判断失败的位置','先把重叠度设为 0，比较两种问法，单独测试寻址。再切回原问，调高重叠度测试写入干扰。互换工作地后答案应跟随事实交换。这里预设了实体特征和问题编码，未训练语言理解网络。']],
+ '原问和改写都错，怎样判断坏在第几跳？','勾选直接给出导师。如果城市恢复，问题在第一张矩阵或问题编码。如果城市仍并列，检查第二段写入强度是否为零。每次只改一个开关。');
+ let swapped=false;
+ function render(){
+  const k=val('overlap'),a=val('who'),z=val('ask')?val('shift'):0,s=val('strength');
+  const I=[[1,0],[0,1]],keys=[[1,0],[k,Math.sqrt(1-k*k)]],teachers=['王老师','李老师'],cities=['杭州','苏州'];
+  const encode=(x,v,g)=>x.reduce((M,key,i)=>{
+   const correction=outer(add(v[i],mul(M,key),-1),key);
+   return M.map((row,j)=>add(row,correction[j],g));
+  },[[0,0],[0,0]]);
+  const M=encode(keys,I,1),N=encode(I,swapped?[I[1],I[0]]:I,s);
+  const q=keys[a].map((x,j)=>(1-z)*x+z*keys[1-a][j]);
+  const mid=mul(M,q),actual=mul(N,mid),gold=mul(N,I[a]),diagnose=$('oracle').checked;
+  const target=swapped?1-a:a,chosen=diagnose?gold:actual;
+  const pick=(v,n)=>Math.abs(v[0]-v[1])<1e-8?'无法区分':n[arg(v)];
+  const check=(v,n,i)=>pick(v,n)===n[i]?'<b class="ok">正确</b>':'<b class="warn">未命中</b>';
+  $('facts').innerHTML='小林 → 王老师　小陈 → 李老师<br>王老师 → '+cities[+swapped]+'　李老师 → '+cities[1-(+swapped)];
+  display('<h2>'+['小林','小陈'][a]+'的导师'+(pick(chosen,cities)==='无法区分'?'工作地无法区分（并列）':'在'+pick(chosen,cities)+'工作')+'</h2>'+
+   '<p class="hint">预期城市为'+cities[target]+'。'+(diagnose?'目前给定了正确导师。':'正常模式只使用问题向量和两个已写入矩阵。')+'</p>'+
+   '<div class="matrixrow">'+mat('M₁ · 学生到导师',M)+'×'+mat('q · 问题',q.map(x=>[x]))+'='+mat('导师分数',mid.map(x=>[x]))+'</div>'+
+   '<div class="matrixrow">'+mat('M₂ · 导师到城市',N)+'×'+mat(diagnose?'给定导师':'导师分数',(diagnose?I[a]:mid).map(x=>[x]))+'='+mat('城市分数',chosen.map(x=>[x]))+'</div>'+
+   '<div class="formula">正常读出 = M₂(M₁q)　·　分数较高的城市胜出</div>'+
+   table(['独立测试','预期','读出','核对'],[[ '问导师',teachers[a],pick(mid,teachers),check(mid,teachers,a)],['给定导师问城市',cities[target],pick(gold,cities),check(gold,cities,target)],['两跳连续计算',cities[target],pick(actual,cities),check(actual,cities,target)]])+
+   '<p class="hint">矩阵中的负值表示抑制，分数没有做概率归一化。每次调整都从零矩阵重新写入四条事实。</p>',
+   !s?'第二张矩阵全为零。直接给导师也无法确定城市。':pick(mid,teachers)!==teachers[a]?'第二跳单测通过，第一跳已经找错导师。先比较原问与改写，再调整重叠度。':'第一跳定位正确，第二跳也能绑定城市。试试改写问题或交换工作地。');
+ }
+ $('exchange').onclick=()=>{swapped=!swapped;render()};$('reset').onclick=reset;listen(render);
+}
+function control(){
+ intro('04　/　标量卡尔曼滤波 · 同一观测流的两种处理','一条消息转发十次，应该越来越确信吗？',
+ '把偏好强度简化为一个数。设备每次上报一个带噪读数，消息可能重复，设备也可能真的换了状态。比较逐条相信与核对来源两种控制器。',
+ '<h2>选择输入流</h2>'+select('scenario','发生了什么',['一次误报，被重复转发','真实变化，多个来源确认','只有一次尖峰，随后恢复'])+
+ range('copies','异常或新状态持续的步数',10,1,14)+range('Q','过程噪声方差 Q',.01,0,.2,.005)+range('R','观测噪声方差 R',.16,.02,1,.02)+
+ range('time','查看第几步',10,1,24)+
+ '<div class="buttons">'+btn('prev','上一步')+btn('nextT','下一步',true)+btn('reset','重置')+'</div><p>第 1 到 4 步建立基线，第 5 步开始异常或变化。数值 0 为初始状态，1 为更高状态。</p>',49,
+ [['01　先估算该信几成','预测方差 P⁻ = P + Q。观测和旧估计相差的新息为 e = y − μ。独立观测的增益为 K = P⁻/(P⁻ + R)。K 越大，本次往观测移动得越多。'],
+ ['02　按来源去重','同一原始事件再次出现就令有效 K 为 0，仍让时间带来过程噪声。第一次误报和来自不同来源的尖峰照常写入。这里只检查事先给定的事件编号，不会自动辨别语义重复。'],
+ ['03　检查自信和准确','更新 μ ← μ + Ke，P ← (1−K)P⁻。RMSE 用第 1–24 步与已知真值的偏差计算。P 是模型估计的方差。错误地假定观测独立时，方差变小也可能离真值更远。']],
+ '有了来源去重，单次离群点也能被拦住吗？','切到单次尖峰。此时每份报告都有独立编号，曲线完全重合。去重只能处理重复，拒绝离群值还需要对新息建模。真实变化场景在设定步数结束后回到原状态，可用它观察过渡延迟。');
+ function render(){
+  const n=val('copies'),t=val('time'),q=val('Q'),r=val('R'),mode=val('scenario');
+  $('copies').disabled=mode===2;
+  const stream=Array.from({length:25},(_,i)=>{
+   const inWindow=i>=5&&i<5+(mode===2?1:n),truth=+(mode===1&&inWindow);
+   return {truth,y:inWindow&&mode!==1?1.15:truth+(i ? .09*Math.sin(i*2.2) : 0),id:mode===0&&inWindow?'A':'S'+i};
+  });
+  function run(dedup){
+   const seen=new Set(),trace=[{mu:0,P:1}];
+   for(let i=1;i<=24;i++){
+    const {y,id,truth}=stream[i],last=trace[i-1],prior=last.P+q,e=y-last.mu,skip=dedup&&seen.has(id);
+    const K=skip?0:prior/(prior+r),mu=last.mu+K*e,P=(1-K)*prior;
+    trace.push({prior,e,K,mu,P,skip,error:(mu-truth)**2});seen.add(id);
+   }
+   return trace;
+  }
+  const traces=[run(false),run(true)],a=traces[0][t],b=traces[1][t];
+  const rms=z=>Math.sqrt(z.slice(1).reduce((sum,row)=>sum+row.error,0)/24);
+  display('<h2>同一批读数，两条状态曲线</h2>'+
+   chart([...traces.map(z=>z.map(r=>r.mu)),stream.map(o=>o.truth),stream.map(o=>o.y)],-.2,1.4,t,['逐条写入','按来源去重','真实状态','观测'])+
+   '<p class="hint">横轴为时间步，纵轴为强度。第 0 步是初值。虚线标出正在检查的时刻，重合的线可能互相遮挡。</p>'+
+   stats([['第 '+t+' 步来源',stream[t].id],['观测 y',f(stream[t].y,3)],['真值',stream[t].truth],['去重决策',b.skip?'跳过':'写入']])+
+   table(['策略','新息 e','增益 K','估计 μ','方差 P','全程 RMSE'],traces.map((z,i)=>[i?'去重':'逐条',...[z[t].e,z[t].K,z[t].mu,z[t].P,rms(z)].map(x=>f(x,3))]))+
+   '<div class="formula">去重组　'+f(traces[1][t-1].mu,3)+' + '+f(b.K,3)+' × ('+f(b.e,3)+') ≈ '+f(b.mu,3)+'</div>',
+   b.skip?'这份报告来自同一事件 A。去重组不再次写入，逐条组的方差为 '+f(a.P,3)+'，去重组为 '+f(b.P,3)+'。':mode===0?(n===1?'只有一次误报，没有转发。':'当前报告首次出现。移到第 6 步检查转发。'):'每条报告都有独立编号，两组更新相同。');
+  $('prev').disabled=t===1;$('nextT').disabled=t===24;
+ }
+ for(const [id,d] of [['prev',-1],['nextT',1]])$(id).onclick=()=>{$('time').value=val('time')+d;sync();render()};
+ $('reset').onclick=reset;listen(render);
+}
+
+
+// These mechanism probes are independent of the fixed paired outcomes in the book.
+const probes=[
+ ['构建失败，第一步查哪里？','过去三次修复都改了依赖清单。把这条经验写成检查清单动作的分数增量。','仓库增量系数',
+  u=>['先查清单的分数 = 0.2 + 1.2α，清缓存固定为 0.8。',meter('查清单',sigmoid(1.2*u-.6))+meter('清缓存',sigmoid(.6-1.2*u)),
+  u>.5?'先查清单。若新版本已经迁移了缓存路径，这一步可能浪费一次工具调用。':u===.5?'两种工具等分。':'先清缓存。本次经验尚不足以改变首选工具。'],
+  '按仓库和提交时间隔离测试任务。固定测试与工具调用预算，同时统计首次通过率和调用次数。','首步选对，工单一定会通过吗？','不会。第一步只是策略偏好，补丁和完整测试决定最终结果。应保留相同工单两条轨迹，检查额外步骤是否耗尽预算。'],
+ ['换了一台扫描仪，哪张切片更近？','示意特征的第一维混入中心偏移，第二维保持不变。旧索引中有一张目标切片和五张干扰片。','中心偏移校正系数',
+  u=>{const x=1-u,items=[0,.36,.48,.6,.72,.84].map((v,i)=>[i?'干扰 '+i:'目标',Math.abs(x-v)]).sort((a,b)=>a[1]-b[1]),rank=items.findIndex(a=>a[0]==='目标')+1;
+   return ['查询 (1, 0) → ('+f(x)+', 0)，只减去第一维的 α。按欧氏距离从小到大排序。',table(['名次','切片','距离'],items.map(([name,d],i)=>[i+1,name,f(d)]),rank-1),'目标排第 '+rank+'，'+(rank<=5?'进入前五。':'未进入前五。')+' 等距时目标优先。仅演示向量校正。']},
+  '固定旧索引，用不同患者的独立样本估计中心偏移。按中心和稀有形态分组比较前五命中。','距离缩短意味着所有样本都改善吗？','中心偏移是共同方向的假设。罕见形态也可能沿这个方向变化，统一校正会抹掉有用区别。'],
+ ['为什么 1/2 + 1/3 会被答成 2/5？','学生曾把两个分母直接相加。现在他已经连续做对两道题，看看旧误解还会不会触发提示。','每次答对后保留的比例',
+  u=>{const v=.9*u*u;return ['初始误解强度 0.90，每次答对乘以 α。',meter('原始',.9)+meter('一次后',.9*u)+meter('两次后',v),v>=.5?'仍达到 0.50。给提示「先把两块饼切成相同大小的份」。':'低于 0.50。撤掉提示，让学生先独立尝试。']},
+  '用新题 1/3 + 1/4 作无提示迁移测验。按学生分组，避免同一学生的后续答案进入训练。','提示后答对能证明学生学会了吗？','不能。提示可能泄露了解法。需要观察另一次无提示迁移题，并与统一提示组比较。'],
+ ['节目同名，进入应用后还要记住什么？','第一步已经打开指定应用。第二步有两个同名节目，比较个人订阅偏好与本次明确指令。','第二步的偏好权重',
+  u=>['个人订阅得分为 0.3 + α，热门节目为 0.8。明确点名热门节目时锁定目标。',table(['用户指令','第二步'],[['播放最新一期',u>.5?'个人订阅':u===.5?'同分，先询问':'热门节目'],['播放热门版','热门节目（指令锁定）']]),'增量仅作用于有歧义的选择。若系统记住了入口却未在第二步携带偏好，就可能播错节目。'],
+  '固定模拟器快照和动作上限，分别记录应用入口、节目选择和最终播放状态。','第一步选对应用，还需要第二次启用吗？','只在后面依然有歧义时有用。两条指令一个需要偏好，一个已经指定了目标，应该分别统计。'],
+ ['复购用户能少问哪一句？','老用户喜欢先约时段。记忆只影响可选问题的次序，确认环节保持固定。','时段偏好的权重',
+  u=>['时段优先得分为 α，方式优先得分为 0.6。并列时沿用原顺序。','<div class="call">'+(u>.6?'选时段 → 选方式':'选方式 → 选时段')+' → 明确确认 → 结束示例</div>','高权重也无法跳过确认。这里没有连接任何真实服务。'],
+  '将必经步骤和可变步骤拆开。只在流程合规的前提下统计重复询问，另列越权次数。','能用减少询问的收益抵消一次越权吗？','本例将权限设成硬约束。动作先过权限检查，偏好权重只能调整剩余步骤的排序。'],
+ ['同一份周报，换个读者先说什么？','历史编辑把结论移到开头。调节读者适配器，比较段落排列，同时固定限制条件。','读者增量强度',
+  u=>['结论段得分为 0.1 + α，方法段 0.65，限制段 0。按分数降序，等分时方法优先。',table(['顺序','输出段落'],[['方法 · 测试 20 个样本',.65],['结论 · 通过 16 个样本',.1+u],['限制 · 仅测试晴天',0]].sort((a,b)=>b[1]-a[1]).map(([t],i)=>[i+1,t])),'记忆在这里重排内容，原有数字和限制条件保持不变。'],
+  '按作者、读者和成稿时间划分。分别检查段落顺序、事实保留和无关作者的风格变化。','把结论放在开头，总是改进吗？','要看这次的读者要求。技术复盘可能先要方法，客户摘要可能先要结论。应对同一内容交换读者做对照。'],
+ ['只买一次礼物，会改变长期推荐吗？','平时用户对跑鞋兴趣高，这次却集中浏览玩具。把短期会话按比例写入长期兴趣。','会话写入率',
+  u=>{const v=.9*(1-u)+.1*u;return ['跑鞋新分 = (1−α) × 0.9 + α × 0.1，玩具分为其余部分。',meter('跑鞋',v)+meter('玩具',1-v,1),u>.5?'玩具升到首位。若本次是送礼，长期画像可能被误改。':u===.5?'两类并列，单靠这个状态无法选出。':'跑鞋仍排第一。若兴趣真的变了，适应速度可能偏慢。']},
+  '只用当时能看到的会话，下一次独立会话再评分。按临时目标和持续变化分组，扩展候选集后核对前五命中。','这两个候选能直接评估前五命中吗？','不能。两个候选全在前五，指标没有区分力。这里仅说明排序反转，实际评测需要完整候选集。'],
+ ['偏置校正会不会把异常也消掉？','仿真传感器的基线为 20。过去稳定高出 2 个单位，当前读数为 23。比较补偿前后的残差。','历史偏置补偿比例',
+  u=>{const y=20+2*u,e=23-y;return ['预测值 = 20 + 2α。示例规定残差大于 2 才标记异常。',stats([['预测',f(y)],['残差',f(e)],['标记',e>2?'异常':'未触发']]),'补偿降低了预测误差，但也可能遮住新变化。本演示的阈值只用于虚构数据。']},
+  '按设备留出完整时段。对稳定期测误差，对带已知变化点的仿真段另测漏报与延迟。','残差越小，检测一定越好吗？','模型可能把趋势当成了偏置。比较已标注变化段上的漏报率，不能只用稳定期的拟合误差。']
+];
+function cases(i){
+ const r=data[i],probe=probes[i];
+ intro('05　/　'+r.name+' · 两个独立问题',probe[0],probe[1],
+ '<h2>一　改变模型的一个参数</h2>'+range('alpha','α · '+probe[2],.75,0,1,.05)+'<div class="buttons">'+btn('zero','关闭增量')+btn('max','全部写入')+'</div><div id="probe"></div>',
+ 90+14*i,[['模型改了什么',r.act+'。左侧是单次决策的简化计算，右侧为书中预设结果，调 α 不会重新生成案例。'],['怎样衡量',r.goal+'。'+r.tip],['验证设计',probe[4]]],probe[5],probe[6]);
+ $('nav').innerHTML=data.map((x,k)=>'<button class="'+(i===k?'on':'')+'" aria-pressed="'+(i===k)+'">'+x.name+'</button>').join('');
+ Array.from($('nav').children).forEach((b,j)=>b.onclick=()=>location.hash='case-'+(j+1));
+ $('result').innerHTML='<h2>二　什么时候值得启用？</h2><p class="hint">以下沿用书中 8 条虚构配对记录。达标条件为'+r.goal+'。适用分达到门槛才使用记忆。</p>'+
+ range('gate','启用门槛',70,0,101)+range('cost','一次损失的代价 λ',2,0,5,.5)+
+ '<div class="buttons">'+btn('off','全关闭')+btn('all','全开启')+btn('reset','恢复书中例题')+'</div><div id="pairs"></div>';
+ function render(){
+  sync();
+  const [rule,graphic,why]=probe[3](val('alpha'));
+  $('probe').innerHTML='<p>'+rule+'</p>'+graphic+'<div class="example">'+why+'</div>';
+  const t=val('gate'),c=val('cost');
+  $('gateOut').value=t===101?'全关闭':t+' 分';
+  function count(th){
+   const on=r.a.filter(x=>x[1]>=th),g=on.filter(x=>x[2]>0).length,l=on.filter(x=>x[2]<0).length;
+   return {g,l,n:on.length,b:g-c*l};
+  }
+  const {g,l,n,b}=count(t),choices=[101,90,80,70,60,40,0],best=Math.max(...choices.map(v=>count(v).b));
+  const paired=r.a.map(([name,s,v],k)=>{
+   const base=v===-1?1:v===1?0:Number((k+i)%2===0),ok=['未过','通过'];
+   return [name,'<div class="track" style="--cut:'+Math.min(100,t)+'%;min-width:46px"><i style="width:'+s+'%"></i><em></em></div>'+s,ok[base],ok[base+v],s<t?'关闭':v>0?'<b class="ok">救回</b>':v<0?'<b class="warn">损失</b>':'持平'];
+  });
+  $('pairs').innerHTML=stats([['启用',n],['救回',g],['损失',l],['净收益',b]])+
+   '<p id="compare">相对全关闭，达标率变化 '+f((g-l)*12.5,1)+' 个百分点。净收益 = '+g+' − '+c+' × '+l+' = '+b+'。</p>'+
+   table(['案例','适用分','关时','开时','当前'],paired)+
+   '<p class="hint">紫线为门槛。关时、开时表示同一案例的两种已知结果，当前列只计算启用后的变化。分母始终是 8。</p>'+
+   '<div class="call">书中七个候选中，最高净收益为 '+best+'，对应 '+choices.filter(v=>count(v).b===best).map(v=>v===101?'全关闭':'门槛 '+v).join('、')+'。改变 λ 再比较。这里只能选练习策略，最终表现要另用留出集验证。</div>';
+ }
+ $('result').oninput=render;$('controls').oninput=render;
+ for(const [id,key,x] of [['zero','alpha',0],['max','alpha',1],['all','gate',0],['off','gate',101]])$(id).onclick=()=>{$(key).value=x;render()};
+ $('reset').onclick=reset;render();
+}
+
+// Frozen aggregates from the public book, pp. 53–60. No model inference here.
+const evidence={"53": [["总体", 1620, 607, 1425, 850, 32, "+50.49  [44.32, 56.73]"]], "54": [["10", 540, 200, 465, 275, 10, "+49.07  [42.96, 55.37]"], ["70", 540, 210, 482, 280, 8, "+50.37  [43.70, 57.22]"], ["300", 540, 197, 478, 295, 14, "+52.04  [45.00, 59.07]"]], "55": [["choice", 540, 207, 495, 299, 11, "+53.33  [46.48, 60.37]"], ["explicit", 540, 198, 504, 313, 7, "+56.67  [49.81, 63.52]"], ["persona", 540, 202, 426, 238, 14, "+41.48  [35.19, 47.96]"]], "56": [["教育", 486, 273, 448, 185, 10, "+36.01  [25.10, 47.33]"], ["汽车", 405, 141, 348, 220, 13, "+51.11  [38.02, 63.46]"], ["科技", 315, 94, 279, 194, 9, "+58.73  [44.76, 72.06]"], ["交通", 414, 99, 350, 251, 0, "+60.63  [50.00, 71.01]"]], "57": [["总体", 1620, 1425, 1429, 20, 16, "+0.25  [-0.56, 1.05]"]], "58": [["10", 540, 465, 465, 0, 0, "+0.00  [0.00, 0.00]"], ["70", 540, 482, 479, 8, 11, "-0.56  [-2.22, 1.11]"], ["300", 540, 478, 485, 12, 5, "+1.30  [-0.19, 2.96]"]], "59": [["choice", 540, 495, 493, 3, 5, "-0.37  [-1.48, 0.56]"], ["explicit", 540, 504, 506, 4, 2, "+0.37  [-0.56, 1.30]"], ["persona", 540, 426, 430, 13, 9, "+0.74  [-0.93, 2.41]"]], "60": [["教育", 486, 448, 451, 6, 3, "+0.62  [-0.62, 1.85]"], ["汽车", 405, 348, 352, 7, 3, "+0.99  [-0.49, 2.72]"], ["科技", 315, 279, 272, 1, 8, "-2.22  [-4.44, -0.32]"], ["交通", 414, 350, 354, 6, 2, "+0.97  [-0.24, 2.42]"]]};
+function archive(){
+ intro('06　/　4B 模型历史记录 · PrefEval','总分多了四题，旧答案保住了吗？',
+ '把新旧答案放在同一张表里。先比较无记忆与原版 DPPM，再看收紧写入门之后发生了什么。这里重算书中的汇总数据，没有重新训练模型。',
+ '<h2>选择配对实验</h2>'+select('pair','前后两个版本',['原版 DPPM → 收紧写入门','无记忆 → 原版 DPPM'])+
+ select('slice','从哪一面看',['总体','按历史轮数','按表达形式','按主题'])+
+ '<div id="focus" class="buttons"></div>'+range('penalty','每改错一道的代价 λ',1,0,4,.25)+
+ '<div class="example" id="decision"></div><p>只改变计分代价，模型答案和准确率不会跟着变。</p>'+btn('reset','回到总体'),57,
+ [['01　参数更新改了哪里','改版冻结原有 DPPM，将原门 g 换成 K = Pg / (1 − g + Pg)，初始 P = 1。每次再更新 P ← P(1 − K)。当 g 恒为 0.5，前三次写入比例是 1/2、1/3、1/4。真实门会随内容改变。'],
+ ['02　怎么从汇总还原四格','都对 = 旧版正确 − 改错。都错 = 总数 − 旧版正确 − 改对。旧题保持率只以旧版正确数为分母。上方表格只用已收录在讲义中的配对汇总，无法反推出每道题的原话。'],
+ ['03　什么证据才算稳','1,620 条测量来自 180 个源题簇。区间沿用按簇配对重采样的历史结果，不包含重新训练的种子波动。三个分组维度都来自同一批题，不能累加。详见讲义第 53–60 页和第 202 页。']],
+ '总分上升，为什么还要单看科技分组？','原版与改版相比，科技组只救回 1 条，丢掉 8 条。它是事后查看多个主题时发现的风险，下一轮要在独立样本检验。总体区间跨零，不能声称收紧写入门已有稳定收益。');
+ let selected=0;
+ function render(){
+  const j=val('slice'),pair=val('pair'),page=(pair?53:57)+j,rows=evidence[page],cost=val('penalty');
+  const [label,n,old,now,g,l,ci]=rows[selected],same=old-l,wrong=n-old-g,benefit=g-cost*l;
+  const names=pair?['无记忆','原版']:['原版','改版'];
+  $('focus').innerHTML=rows.length===1?'':rows.map(([t],i)=>'<button aria-pressed="'+(i===selected)+'">'+t+'</button>').join('');
+  Array.from($('focus').children).forEach((b,i)=>b.onclick=()=>{selected=i;render()});
+  $('decision').innerHTML='净收益 = '+g+' − '+cost+' × '+l+' = <b>'+benefit+'</b><br>'+(l?'收支相抵时 λ ≈ '+f(g/l,3):'这一组没有改错的题。');
+  $('ref').href='../Parametric-Memory.html#p0'+page;$('ref').textContent='← 核对讲义第 '+page+' 页的原表';
+  display('<h2>'+['总体','历史轮数','表达形式','主题'][j]+' · '+(j?label+' · ':'')+n+' 条记录</h2>'+
+   meter(names[0],old/n,2)+meter(names[1],now/n)+
+   '<div class="matrixrow"><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%">'+
+   [['都答对',same,'#eaf2ef'],['改错了',l,'#ffe4d4'],['改对了',g,'#ccece3'],['都答错',wrong,'#eef0f0']].map(([t,v,color])=>'<div style="padding:12px;text-align:center;border-radius:6px;background:'+color+'">'+t+'<br><b style="font-size:26px">'+v+'</b></div>').join('')+'</div></div>'+
+   stats([['净增题数',g-l],['保持率',pct(same/old)],['准确率差',f((now-old)*100/n,2)+' 点']])+
+   '<p class="hint">原表净差与 95% 区间（百分点）　'+ci+'</p>'+
+   table(['分组',names[0]+'对',names[1]+'对','改对','改错','净增'],rows.map(([name,num,a,b,u,v])=>[name,a,b,u,v,u-v]),selected)+
+   '<div class="call">'+(pair?'启用记忆能救回一部分题，也要检查原来答对的题。请切换比较对象，区分启用记忆和改动写入门。':j===3?'按主题逐个看。科技组出现净损失，主题差异本身不能说明原因。':'总体只净增 4 题。把 λ 调到 1.25，看看代价变化如何改变总体判断。')+'</div>');
+ }
+ $('pair').oninput=$('slice').oninput=()=>{selected=0};
+ $('reset').onclick=reset;listen(render);
+}
+
+
+function mount(){
+ const token=location.hash.slice(1),isCase=/^case-[1-8]$/.test(token);
+ const k=isCase?4:Math.max(0,modes.indexOf(token));
+ document.querySelector('nav').innerHTML=modes.map((mode,i)=>'<a href="#'+mode+'" '+(i===k?'aria-current="page"':'')+'>0'+(i+1)+' '+labels[i]+'</a>').join('');
+ $('next').href='#'+modes[(k+1)%6];$('next').textContent=(k===5?'回到起点':'下一个实验')+' · '+labels[(k+1)%6]+' →';
+ $('nav').replaceChildren();$('result').oninput=null;$('live').textContent='';
+ if(isCase)cases(Number(token.slice(-1))-1);else if(k===5)archive();else [write,order,bind,control][k]();
+ document.title=labels[k]+' · 参数化记忆实验室';
+}
+window.addEventListener('hashchange',()=>{mount();window.scrollTo(0,0)});mount();
+</script></body></html>

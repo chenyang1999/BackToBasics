@@ -76,7 +76,7 @@ function display(){
  if(c&&!c.seq[num-1])num=0
  $('home').hidden=$('hero').hidden=!!c;$('read').hidden=!c
  document.body.classList.toggle('large',load('large')==='1')
- if(!c){document.title='回归基本功 · Back to Basics';catalog();if(['books','catalog'].includes(token))$(token).scrollIntoView();else window.scrollTo(0,0);return}
+ if(!c){document.title='回归基本功 · Back to Basics';catalog();if(['books','catalog','memory'].includes(token))$(token).scrollIntoView();else window.scrollTo(0,0);return}
  let p=c.seq[num-1],next=index[index.indexOf(c)+1],label=num?p.name:c.title
  document.title=label+' · 回归基本功'
  if(num)save('last',c.id+'-'+num)

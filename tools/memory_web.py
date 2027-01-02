@@ -37,6 +37,10 @@ for (start, label), (end, _) in zip(chapters, chapters[1:]+[(203,'')]):
         body = parser.render(raw.replace(base+'labs/', 'labs/'))
         body = re.sub(r'<p><img src="(assets/memory/[^"]+)" alt="([^"]*)" /></p>', image, body)
         body = body.replace('<table>', '<div class="scroll" tabindex="0"><table>').replace('</table>', '</table></div>')
+        labs = {6: ('write','训练一步，再卸下增量'), 8: ('bind','改变输入重叠度'), 15: ('order','交换两段对话'), 16: ('order','调节写入门'), 17: ('order','比较校准前后'), 49: ('control','重放一次误报'), 53: ('evidence','复算改对与改错'), 57: ('evidence','检查旧题保留率'), 60: ('evidence','比较分组损失'), 63: ('bind','定位两跳读出错误'), 73: ('control','核对重复来源')}
+        if i in labs:
+            key, task = labs[i]
+            body += f'<blockquote><a href="labs/memory.html#{key}">动手实验 · {task} →</a></blockquote>'
         previous = f'<a href="#p{i-1:03}">← 上一页</a>' if i>1 else ''
         following = f'<a href="#p{i+1:03}">下一页 →</a>' if i<202 else '<a href="#p001">回到封面 ↑</a>'
         content.append(f'''<article id="p{i:03}">
@@ -116,7 +120,7 @@ aside{top:54px;width:min(88vw,340px);display:none}
 <body>
 <header><button id="menu" aria-controls="rail" aria-expanded="false">☰ 目录</button>
 <a class="brand" href="#p001"><strong>把经验写进模型</strong></a>
-<div class="links"><a href="./">回归基本功</a><a href="labs/memory.html">练习</a><a href="@repo@Parametric-Memory.md">Markdown</a><a href="Parametric-Memory.pdf">PDF</a></div></header>
+<div class="links"><a href="./">回归基本功</a><a href="labs/memory.html">实验</a><a href="@repo@Parametric-Memory.md">Markdown</a><a href="Parametric-Memory.pdf">PDF</a></div></header>
 <div id="shade"></div>
 <aside id="rail"><div class="search"><input type="search" id="query" placeholder="搜索全文或输入页码" aria-label="搜索全文或输入页码">
 <span id="status" role="status">全书目录 · 202 页</span></div>

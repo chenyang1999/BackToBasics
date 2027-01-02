@@ -16,8 +16,22 @@ main,footer{max-width:1160px;margin:auto;padding:0 20px}section{margin:50px auto
 @media(max-width:720px){body{font-size:16px}nav{padding:14px 16px;gap:10px}nav>a{font-size:18px}nav div{font-size:14px;gap:.95em}main,footer{padding:0 16px}#hero>div{display:flex;flex-direction:column-reverse;padding:25px 18px 29px;gap:1.25em}#hero img{width:min(67vw,255px)}#hero .eyebrow{font-size:12px}#hero h1{font-size:48px}#hero .hook{font-size:19px;margin-bottom:.5em}.btn{font-size:15px}.grid,.intro{grid-template-columns:1fr}.intro{gap:0}.art{padding:15px 0}.art h3{font-size:19px}section{margin:33px auto}.item{padding:.9em}.item strong{font-size:17px}#read{font-size:17px}#read h2{font-size:21px}.eq,details,.cue,.figure{padding:14px}.figure{padding:10px}.eq math{font-size:1.08em}#search{width:100%}#filters{margin:.9em 0}#filters button{font-size:13px;padding:6px 8px}#books a{display:block}}
 .partmark{display:inline-block;vertical-align:middle;width:57px;height:57px;margin-right:.75em;border-radius:8px;background-image:url(media/series.jpg);background-size:300% 300%;background-repeat:no-repeat}
 .group{display:flex;align-items:center}.group small{display:block;font-weight:400;letter-spacing:0;font-size:14px;margin-top:.38em;color:var(--mute)}
+
+#memory{scroll-margin-top:16px;margin:32px 0 0;padding:26px;background:#ecf3ee;border:1px solid #d1dfd7;border-radius:12px}
+#memory .feature{display:grid;grid-template-columns:1fr minmax(240px,30%);align-items:center;gap:28px}
+#memory img{width:100%;height:auto;display:block;border-radius:7px}
+#memory h2{margin:.15em 0}#memory p{margin:.45em 0 1em;color:#364f57;font-size:16px}
+#memory .formats{display:flex;flex-wrap:wrap;gap:10px}
+#memory .formats a{padding:7px 15px;border-radius:6px;background:white;border:1px solid #9bbdb6;font-weight:650;text-decoration:none;font-size:15px}
+#memory .formats a:first-child{background:var(--teal);border-color:var(--teal);color:white}
+#memory .formats a:hover{text-decoration:underline}
+#memory .probes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:25px}
+#memory .probes a{border-top:2px solid var(--teal);padding-top:10px;font-size:14px;line-height:1.6;color:var(--ink);text-decoration:none}
+#memory .probes b{display:block;color:var(--teal);font-size:16px;margin-bottom:5px}
+#memory .probes a:hover b{text-decoration:underline}
+@media(max-width:850px){#memory .probes{grid-template-columns:repeat(2,minmax(0,1fr))}#memory .feature{grid-template-columns:1fr}#memory img{display:none}#memory{padding:18px}#memory .formats a{font-size:14px;padding:6px 9px}#memory .formats{gap:6px}}
 </style></head><body>
-<nav><a href="#home"><i class="flame"></i>回归基本功</a><div><a href="#catalog">目录</a><a href="#books">下载</a><a href="https://github.com/chenyang1999/BackToBasics">GitHub ↗</a></div></nav>
+<nav><a href="#home"><i class="flame"></i>回归基本功</a><div><a href="#memory">参数化记忆</a><a href="#catalog">目录</a><a href="#books">下载</a><a href="https://github.com/chenyang1999/BackToBasics">GitHub ↗</a></div></nav>
 <div id="hero"><div><div><div class="eyebrow">Back to Basics　/　工科自学笔记</div><h1>回归基本功</h1><p class="hook">“按一下就着。”</p>
 <p>钻木取火一班毕业那天，面试官掏出了一只打火机。</p><p>现在 AI 都能画电路板了。可要是连一只电阻为什么放在那儿都讲不明白，它画错了，我怎么知道？</p>
 <a class="btn" href="#catalog">从目录开始读　↓</a><a class="btn outline" href="labs/dial.html">先玩一局</a></div>
@@ -25,6 +39,20 @@ main,footer{max-width:1160px;margin:auto;padding:0 20px}section{margin:50px auto
 <main>
 <div id="home">
 <a id="resume" hidden></a>
+<section id="memory" aria-labelledby="memoryTitle">
+<div class="feature"><div><div class="eyebrow">专题讲义　/　参数化记忆　·　202 页</div>
+<h2 id="memoryTitle">把经验写进模型</h2>
+<p>小林改喝茶，为什么小陈的咖啡也变了？从一次权重更新读起，跟着算例区分写入干扰、问法变化和读出错误。也可以直接挑一个实验，在浏览器里动手算。</p>
+<div class="formats"><a href="Parametric-Memory.html">在线阅读</a><a href="https://github.com/chenyang1999/BackToBasics/blob/main/Parametric-Memory.md">Markdown</a><a href="Parametric-Memory.pdf">PDF ↓</a></div></div>
+<img src="assets/memory/p001-1.png" width="1388" height="960" alt="对话与反馈经由可更新的参数影响后续决策"></div>
+<div class="probes">
+<a href="labs/memory.html#write"><b>01　低秩写入 ↗</b>训练一步，卸下增量，比较两个人的推荐结果。</a>
+<a href="labs/memory.html#order"><b>02　顺序与纠错 ↗</b>交换两天的对话，看哪些数字会随顺序改变。</a>
+<a href="labs/memory.html#bind"><b>03　跨事实读出 ↗</b>换个问法，再直接给出导师，定位哪一跳出了错。</a>
+<a href="labs/memory.html#control"><b>04　重复与噪声 ↗</b>把同一份误报转发十遍，观察增益和误差。</a>
+<a href="labs/memory.html#case-1"><b>05　八个应用 ↗</b>从代码排错到设备运维，试着选出启用记忆的时机。</a>
+<a href="labs/memory.html#evidence"><b>06　实测复盘 ↗</b>拆开 1,620 条 PrefEval 记录，找出总分提高时丢掉的旧题。</a>
+</div></section>
 <section><div class="eyebrow">先动手　/　三个小实验</div><h2>挑一个你想弄明白的问题</h2>
 <div class="intro"><a class="art" href="labs/dial.html"><span class="eyebrow">01　旋钮与控制</span><h3>松开手，为什么指针还会动？</h3><p>把指针停在青区，再加一点延迟。看看手比系统快时会发生什么。 →</p></a>
 <a class="art" href="labs/state.html"><span class="eyebrow">02　状态与离散化</span><h3>房间明明在升温，怎么忽冷忽热？</h3><p>把更新间隔从 0.2 分钟拖到 2.2 分钟，区分物理系统与算法的误差。 →</p></a>
@@ -33,7 +61,7 @@ main,footer{max-width:1160px;margin:auto;padding:0 20px}section{margin:50px auto
 <input id="search" type="search" placeholder="搜课名、知识点或正文，例如 量化" aria-label="搜索课程与内容"></div>
 <div id="filters"></div><div class="muted" id="info" role="status"></div><div id="list"></div></section>
 <section id="books"><h2>长图、书与代码</h2><p>总图列出了想学的范围。每章从一道小题切入，有算例、图和自测。把结论拿到另一个例子里试试，比记住章节名更有用。</p>
-<a href="media/project.jpg">项目介绍图 ↗</a><a href="media/framework.jpg">学科长图 ↗</a><a href="BackToBasics-Map.pdf">矢量总图 ↗</a><a href="BackToBasics.pdf">回归基本功 · 全书 PDF ↗</a><a href="Discrete.pdf">离散结构、概率与实验 · 577 页 ↗</a><a href="control.html#control">控制与系统导图 ↗</a><a href="BackToBasics-Notes.zip">Markdown 笔记与表格 ↓</a>
+<a href="#memory">把经验写进模型 · 三种版本与实验 ↑</a><a href="media/project.jpg">项目介绍图 ↗</a><a href="media/framework.jpg">学科长图 ↗</a><a href="BackToBasics-Map.pdf">矢量总图 ↗</a><a href="BackToBasics.pdf">回归基本功 · 全书 PDF ↗</a><a href="Discrete.pdf">离散结构、概率与实验 · 577 页 ↗</a><a href="control.html#control">控制与系统导图 ↗</a><a href="BackToBasics-Notes.zip">Markdown 笔记与表格 ↓</a>
 <a href="AI-Five-Tracks.pdf">大模型与生成式 AI · 196 页 ↗</a><a href="Engineering-Core.pdf">从一只旋钮学工科 ↗</a><a href="https://github.com/chenyang1999/BackToBasics">项目与代码 ↗</a></section>
 </div><article hidden id="read"></article><noscript>网页逐课阅读需要 JavaScript。也可以直接下载上列 PDF。</noscript>
 </main>
@@ -117,7 +145,7 @@ function display(){
  if(c&&!c.seq[num-1])num=0
  $('home').hidden=$('hero').hidden=!!c;$('read').hidden=!c
  document.body.classList.toggle('large',load('large')==='1')
- if(!c){document.title='回归基本功 · Back to Basics';catalog();if(['books','catalog'].includes(token))$(token).scrollIntoView();else window.scrollTo(0,0);return}
+ if(!c){document.title='回归基本功 · Back to Basics';catalog();if(['books','catalog','memory'].includes(token))$(token).scrollIntoView();else window.scrollTo(0,0);return}
  let p=c.seq[num-1],next=index[index.indexOf(c)+1],label=num?p.name:c.title
  document.title=label+' · 回归基本功'
  if(num)save('last',c.id+'-'+num)

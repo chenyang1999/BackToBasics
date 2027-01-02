@@ -21,5 +21,6 @@ memory_lab = P('交互式实验/记忆门槛.html')
 if memory_pdf.is_file() and memory_lab.is_file():
     shutil.copyfile(memory_pdf, P('release/Parametric-Memory.pdf'))
     P('release/labs/memory.html').write_text(
-        memory_lab.read_text().replace('../04-人工智能/Parametric-Memory.pdf', '../Parametric-Memory.pdf')
+        memory_lab.read_text().replace('../release/Parametric-Memory.html', '../Parametric-Memory.html')
+        .replace('../release/index.html', '../')
     )
