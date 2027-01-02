@@ -2,23 +2,24 @@
 
 [打开学习版](https://chenyang1999.github.io/BackToBasics/study/) · [按章检索](https://chenyang1999.github.io/BackToBasics/study/基础正文/全系列正文.html) · [编写进度与甘特图](https://chenyang1999.github.io/BackToBasics/study/编写进度.html) · [离散卷 PDF](../Discrete.pdf)
 
-共 568 章，约 290.9 万汉字。以下 PDF 页数含前置页。整册 PDF 已排 5 册，其他系列可读网页或下载 Markdown。
+共 568 章，约 291.0 万汉字。整册公式校读 PDF 共 7,761 页，正文 7,709 页。下表列出含封面和目录的整册页数。每册都能在线阅读或下载 Markdown。
 
 |系列|章节|网页|可编辑原文|公式校读 PDF|
 |---|---:|---|---|---|
 |01 数学与基础科学|45|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/01/正文.html)|[Markdown](基础正文/01/合订稿.md)|[750 页](基础正文/01/数学与基础科学-校读稿.pdf)|
-|02 计算机科学|65|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/02/正文.html)|[Markdown](基础正文/02/合订稿.md)|待排|
+|02 计算机科学|65|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/02/正文.html)|[Markdown](基础正文/02/合订稿.md)|[929 页](基础正文/02/计算机科学-校读稿.pdf)|
 |03 现代控制论|26|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/03/正文.html)|[Markdown](基础正文/03/合订稿.md)|[673 页](基础正文/03/现代控制论-校读稿.pdf)|
 |04 人工智能|53|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/04/正文.html)|[Markdown](基础正文/04/合订稿.md)|[806 页](基础正文/04/人工智能-校读稿.pdf)|
-|05 电子与芯片|70|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/05/正文.html)|[Markdown](基础正文/05/合订稿.md)|待排|
-|06 机械与工业设计|88|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/06/正文.html)|[Markdown](基础正文/06/合订稿.md)|待排|
+|05 电子与芯片|70|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/05/正文.html)|[Markdown](基础正文/05/合订稿.md)|[738 页](基础正文/05/电子与芯片-校读稿.pdf)|
+|06 机械与工业设计|88|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/06/正文.html)|[Markdown](基础正文/06/合订稿.md)|[922 页](基础正文/06/机械与工业设计-校读稿.pdf)|
 |07 游戏与图形学|40|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/07/正文.html)|[Markdown](基础正文/07/合订稿.md)|[650 页](基础正文/07/游戏与图形学-校读稿.pdf)|
-|08 量化金融|48|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/08/正文.html)|[Markdown](基础正文/08/合订稿.md)|待排|
+|08 量化金融|48|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/08/正文.html)|[Markdown](基础正文/08/合订稿.md)|[675 页](基础正文/08/量化金融-校读稿.pdf)|
 |09 认知与意识科学|25|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/09/正文.html)|[Markdown](基础正文/09/合订稿.md)|[653 页](基础正文/09/认知与意识科学-校读稿.pdf)|
-|10 其他交叉学科|108|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/10/正文.html)|[Markdown](基础正文/10/合订稿.md)|待排|
+|10 其他交叉学科|108|[阅读](https://chenyang1999.github.io/BackToBasics/study/基础正文/10/正文.html)|[Markdown](基础正文/10/合订稿.md)|[965 页](基础正文/10/其他交叉学科-校读稿.pdf)|
 
 ## 配套练习
 
+- [旋钮的力与行程](https://chenyang1999.github.io/BackToBasics/study/基础正文/旋钮的力与行程.html)　半径增大三倍，省下的力对应多走了多远？
 - [四步向右，三步向上](https://chenyang1999.github.io/BackToBasics/study/基础正文/四步向右，三步向上.html)　从 35 条路径开始，改变条件再数一次。
 - [一次迟到的读数](https://chenyang1999.github.io/BackToBasics/study/基础正文/一次迟到的读数.html)　追踪同一个时间戳在十个系列里的不同含义。
 - [动墙与闪光](https://chenyang1999.github.io/BackToBasics/study/基础正文/动墙与闪光.html)　一帧画面里，碰撞和察觉各发生在什么时候？

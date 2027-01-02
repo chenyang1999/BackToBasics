@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旋钮的力与行程 · 回归基本功</title>
+<style>
+:root {
+  --paper: #f5f4ef;
+  --ink: #123149;
+  --muted: #486376;
+  --teal: #006d63;
+  --rust: #ac4925;
+  --line: #dfe5e2;
+  --track: #e7edeb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 system-ui, sans-serif; }
+a { color: var(--teal); text-underline-offset: .2em; }
+header { background: #102d41; color: white; }
+.masthead, main, footer { width: min(100% - 36px, 1040px); margin-inline: auto; }
+.masthead { padding-block: 32px 28px; }
+.masthead small, .masthead a { color: #98e1d2; }
+h1 { margin: 6px 0 4px; font: 700 clamp(2rem, 5vw, 3.25rem)/1.25 serif; }
+h2 { margin: 0 0 .55em; font-size: clamp(1.25rem, 3vw, 1.6rem); }
+p { margin: .55em 0; }
+.masthead p { color: #e2ecf0; }
+nav { display: flex; gap: 8px 24px; flex-wrap: wrap; margin-top: 14px; font-size: .9rem; }
+main { margin-block: 22px; }
+.panel { background: white; border: 1px solid var(--line); border-radius: 6px; padding: clamp(14px, 3.6vw, 34px); margin-bottom: 16px; }
+.controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; padding: 16px; border-radius: 5px; background: #eaf5f1; }
+.control label { display: block; font-weight: 650; }
+.control output { color: var(--teal); white-space: nowrap; }
+input[type=range] { display: block; width: 100%; margin: 0; min-height: 36px; accent-color: var(--teal); }
+.bounds { color: var(--muted); display: flex; justify-content: space-between; font-size: .82rem; }
+button { justify-self: start; color: var(--teal); background: white; border: 1px solid var(--teal); border-radius: 4px; font: inherit; font-size: .9rem; padding: .4em .8em; cursor: pointer; min-height: 44px; }
+:focus-visible { outline: 2px solid #2664a9; outline-offset: 3px; }
+figure { margin: 18px 0; }
+figcaption, .note { color: var(--muted); font-size: .92rem; }
+.chart-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+.chart { border: 1px solid var(--line); border-radius: 4px; padding: 10px; }
+.chart h3 { font-size: 1rem; margin: 0 0 .5em; }
+.chart-label, .axis { display: flex; flex-wrap: wrap; column-gap: .35rem; justify-content: space-between; font-size: .85rem; }
+.chart-label { margin-top: .4em; align-items: baseline; }
+.chart-label span:nth-child(2), td, output, .axis { font-variant-numeric: tabular-nums; }
+.track { height: 9px; background: var(--track); border-radius: 2px; }
+.bar { display: block; height: 100%; border-radius: inherit; }
+.small { background: var(--teal); }
+.large { background: var(--rust); }
+.axis { padding-top: .25em; color: var(--muted); font-size: .78rem; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+caption { text-align: left; font-weight: 700; margin-bottom: 5px; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 4px; text-align: right; vertical-align: top; }
+thead th { background: #f1f5f6; }
+th:first-child { text-align: left; }
+.derivation { padding-inline-start: 1.4em; }
+.derivation li { padding: .18em 0; }
+.equation { white-space: nowrap; }
+details { border-top: 1px solid var(--line); padding: 10px 2px; }
+summary { color: var(--teal); font-weight: 650; cursor: pointer; }
+footer { color: var(--muted); padding-bottom: 28px; font-size: .88rem; }
+@media (max-width: 690px) {
+  .chart-group { grid-template-columns: 1fr; }
+}
+@media (max-width: 490px) {
+  .masthead, main, footer { width: calc(100% - 20px); }
+  .controls { grid-template-columns: 1fr; }
+  table { font-size: .84rem; }
+  th, td { padding-inline: 2px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="masthead">
+    <small>回归基本功　/　06 机械与工业设计　/　配套练习</small>
+    <h1>旋钮的力与行程</h1>
+    <p>同样转半弧度，换一个更大的旋钮，手指省多少力，又要多走多远？</p>
+    <nav aria-label="教材导航">
+      <a href="06/正文.html#ch2">第 2 章　静力矩</a>
+      <a href="全系列正文.html">十系列正文</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="panel" aria-labelledby="compare-heading">
+    <h2 id="compare-heading">拨动两个旋钮</h2>
+    <p>小旋钮半径固定为 15 毫米。两只旋钮沿边缘匀速转过同一角度，轴上的阻力矩恒为 0.18 N·m。手指沿切线施力，接触点沿边缘走过一段圆弧。</p>
+    <div class="controls">
+      <div class="control">
+        <label for="radius">大旋钮半径 <output id="radius-value" for="radius">45 毫米</output></label>
+        <input id="radius" type="range" min="15" max="90" step="1" value="45">
+        <div class="bounds" aria-hidden="true"><span>15 毫米</span><span>90 毫米</span></div>
+      </div>
+      <div class="control">
+        <label for="angle">共同转角 <output id="angle-value" for="angle">0.50 弧度</output></label>
+        <input id="angle" type="range" min="0" max="2" step="0.01" value="0.50">
+        <div class="bounds" aria-hidden="true"><span>0 弧度</span><span>2 弧度</span></div>
+      </div>
+      <button id="reset" type="button">恢复默认</button>
+    </div>
+    <noscript><p>下方显示默认值。启用 JavaScript 后可拖动滑块。</p></noscript>
+    <figure aria-labelledby="chart-caption">
+      <div class="chart-group" aria-hidden="true">
+        <div class="chart">
+          <h3>切向力（牛）</h3>
+          <div class="chart-label"><span>小旋钮</span><span id="small-force-chart">12.00</span></div>
+          <div class="track"><span id="small-force-bar" class="bar small" style="width:100%"></span></div>
+          <div class="chart-label"><span>大旋钮</span><span id="large-force-chart">4.00</span></div>
+          <div class="track"><span id="large-force-bar" class="bar large" style="width:33.3333%"></span></div>
+          <div class="axis"><span>0</span><span>12</span></div>
+        </div>
+        <div class="chart">
+          <h3>手指弧长（毫米）</h3>
+          <div class="chart-label"><span>小旋钮</span><span id="small-travel-chart">7.50</span></div>
+          <div class="track"><span id="small-travel-bar" class="bar small" style="width:4.1667%"></span></div>
+          <div class="chart-label"><span>大旋钮</span><span id="large-travel-chart">22.50</span></div>
+          <div class="track"><span id="large-travel-bar" class="bar large" style="width:12.5%"></span></div>
+          <div class="axis"><span>0</span><span>180</span></div>
+        </div>
+        <div class="chart">
+          <h3>手指做功（焦）</h3>
+          <div class="chart-label"><span>小旋钮</span><span id="small-work-chart">0.090</span></div>
+          <div class="track"><span id="small-work-bar" class="bar small" style="width:25%"></span></div>
+          <div class="chart-label"><span>大旋钮</span><span id="large-work-chart">0.090</span></div>
+          <div class="track"><span id="large-work-bar" class="bar large" style="width:25%"></span></div>
+          <div class="axis"><span>0</span><span>0.36</span></div>
+        </div>
+      </div>
+      <figcaption id="chart-caption">每组条形共用一把从零开始的尺，滑动时刻度固定。</figcaption>
+    </figure>
+    <table>
+      <caption>两次操作的读数</caption>
+      <thead>
+        <tr><th scope="col">量</th><th scope="col">小旋钮</th><th scope="col">大旋钮</th><th scope="col">大 ÷ 小</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">切向力（N）</th><td id="small-force">12.00</td><td id="large-force">4.00</td><td id="ratio-force">0.333</td></tr>
+        <tr><th scope="row">手指弧长（mm）</th><td id="small-travel">7.50</td><td id="large-travel">22.50</td><td id="ratio-travel">3.000</td></tr>
+        <tr><th scope="row">手指做功（J）</th><td id="small-work">0.090</td><td id="large-work">0.090</td><td id="ratio-work">1.000</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="comparison" role="status">两次操作的做功都是 0.090 J。</p>
+  </section>
+  <section class="panel" aria-labelledby="derive-heading">
+    <h2 id="derive-heading">从力矩算到做功</h2>
+    <ol class="derivation">
+      <li>匀速时，手指力矩平衡轴上的阻力矩 <var>M</var>。切向力 <var>F</var> 的力臂是旋钮半径 <var>r</var>，所以 <span class="equation"><var>F</var> = <var>M</var> ÷ <var>r</var></span>。代入前把半径换成米。</li>
+      <li>转角 <var>θ</var> 用弧度计，手指走过的弧长 <span class="equation"><var>s</var> = <var>r</var> × <var>θ</var></span>。例如 <span class="equation">45 mm × 0.50 = 22.5 mm</span>。</li>
+      <li>力沿着位移方向，所以手指做功 <span class="equation"><var>W</var> = <var>F</var> × <var>s</var></span>。以牛和米代入，单位是焦。把前两式相乘得到 <span class="equation"><var>W</var> = <var>M</var> × <var>θ</var></span>。当阻力矩和转角相同时，两次操作做功相同。</li>
+    </ol>
+    <p>默认大旋钮只需 4 N，手要走 0.0225 m，相乘是 0.090 J。小旋钮用 12 N 走 0.0075 m，结果也是 0.090 J。</p>
+  </section>
+  <section class="panel" aria-labelledby="quiz-heading">
+    <h2 id="quiz-heading">先算一遍，再拖动核对</h2>
+    <details>
+      <summary>半径改为 60 毫米，仍转 0.50 弧度。大旋钮的三个读数是多少？</summary>
+      <p>切向力是 0.18 ÷ 0.060 = 3 N，弧长是 60 × 0.50 = 30 mm，做功是 3 × 0.030 = 0.090 J。</p>
+    </details>
+    <details>
+      <summary>手指每次只走 7.5 毫米。15 和 45 毫米的旋钮分别转多少？</summary>
+      <p>用 <span class="equation"><var>θ</var> = <var>s</var> ÷ <var>r</var></span>。小旋钮转 0.50 弧度，大旋钮转 1/6 弧度。把比较条件改成相同弧长后，转角和做功都会随半径变化。</p>
+    </details>
+    <details>
+      <summary>共同转角为零，为什么有两个比值显示为破折号？</summary>
+      <p>两只旋钮的弧长和做功都为零，无法计算 0 ÷ 0。力栏仍给出平衡指定阻力矩所需的切向力。</p>
+    </details>
+  </section>
+</main>
+<footer>回归基本功 · <a href="../LICENSE">MITNC-1.1 许可</a></footer>
+<script>
+'use strict';
+
+const torque = 0.18;
+const smallRadius = 15;
+const radius = document.getElementById('radius');
+const angle = document.getElementById('angle');
+const comparison = document.getElementById('comparison');
+const scales = { force: 12, travel: 180, work: 0.36 };
+const digits = { force: 2, travel: 2, work: 3 };
+
+function measure(radiusMillimeters, radians) {
+  const radiusMeters = radiusMillimeters / 1000;
+  const force = torque / radiusMeters;
+  const travel = radiusMillimeters * radians;
+  return { force, travel, work: force * (travel / 1000) };
+}
+
+function render() {
+  const largeRadius = Number(radius.value);
+  const radians = Number(angle.value);
+  document.getElementById('radius-value').textContent = largeRadius + ' 毫米';
+  document.getElementById('angle-value').textContent = radians.toFixed(2) + ' 弧度';
+
+  const small = measure(smallRadius, radians);
+  const large = measure(largeRadius, radians);
+  for (const key of Object.keys(scales)) {
+    for (const [name, measurements] of [['small', small], ['large', large]]) {
+      const outputId = name + '-' + key;
+      const value = measurements[key];
+      const formatted = value.toFixed(digits[key]);
+      document.getElementById(outputId).textContent = formatted;
+      document.getElementById(outputId + '-chart').textContent = formatted;
+      const bar = document.getElementById(outputId + '-bar');
+      bar.style.width = (100 * (value / scales[key])) + '%';
+    }
+    document.getElementById('ratio-' + key).textContent =
+      small[key] === 0 ? '—' : (large[key] / small[key]).toFixed(3);
+  }
+
+  comparison.textContent = radians === 0
+    ? '转角为零，弧长和做功都为零，两个对应的比值无定义。'
+    : '两次操作的做功都是 ' + small.work.toFixed(3) + ' J。';
+}
+
+radius.addEventListener('input', render);
+angle.addEventListener('input', render);
+document.getElementById('reset').addEventListener('click', () => {
+  radius.value = radius.defaultValue;
+  angle.value = angle.defaultValue;
+  render();
+});
+render();
+</script>
+</body>
+</html>
